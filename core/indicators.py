@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 import streamlit as st
+from core.icons import info_banner, span
 from translations import t
 from core.constants import INVERSE_INDICATORS
 
@@ -103,5 +104,9 @@ def show_indicator_info(key: str, lang: str) -> None:
     desc = indicator_info(key, lang, "desc")
     tip = indicator_info(key, lang, "tip")
     if not desc: return
-    content = f"ℹ️ {desc}" + (f" &nbsp;·&nbsp; 📌 {tip}" if tip else "")
-    st.markdown(f'<div class="indicator-banner">{content}</div>', unsafe_allow_html=True)
+    if tip:
+        content = (f'{span("info", 14, margin_right=8)}<span>{desc}'
+                   f' &nbsp;<span class="banner-pin">{span("pin", 13, margin_right=4)}</span>{tip}</span>')
+        st.markdown(f'<div class="indicator-banner">{content}</div>', unsafe_allow_html=True)
+    else:
+        st.markdown(info_banner(desc), unsafe_allow_html=True)

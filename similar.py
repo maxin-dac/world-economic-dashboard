@@ -9,13 +9,13 @@ from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from translations import t as tr
-from core.theme import style_plotly
-from core.theme import render_table
+from core.icons import info_banner
+from core.theme import html_table, style_plotly
 
 L = {
     "en": {
         "title": "Similar Countries (PCA + clustering)",
-        "tip": "ℹ️ Exploratory view: countries are positioned by standardized structural indicators (log GDP/cap, growth, inflation, debt, trade, sector mix, human development). Proximity = structural similarity, not causal equivalence.",
+        "tip": "Exploratory view: countries are positioned by standardized structural indicators (log GDP/cap, growth, inflation, debt, trade, sector mix, human development). Proximity = structural similarity, not causal equivalence.",
         "target": "Reference country", "clusters": "Number of clusters",
         "scatter": "Structural map (PCA)", "similar": "Most structurally similar countries",
         "similarity": "Similarity", "pca1": "PCA axis 1", "pca2": "PCA axis 2",
@@ -24,7 +24,7 @@ L = {
     },
     "fr": {
         "title": "Pays similaires (PCA + clustering)",
-        "tip": "ℹ️ Vue exploratoire : les pays sont positionnés selon des indicateurs structurels standardisés (log PIB/hab, croissance, inflation, dette, commerce, mix sectoriel, développement humain). Proximité = similarité structurelle, pas équivalence causale.",
+        "tip": "Vue exploratoire : les pays sont positionnés selon des indicateurs structurels standardisés (log PIB/hab, croissance, inflation, dette, commerce, mix sectoriel, développement humain). Proximité = similarité structurelle, pas équivalence causale.",
         "target": "Pays de référence", "clusters": "Nombre de groupes",
         "scatter": "Carte structurelle (PCA)", "similar": "Pays structurellement les plus similaires",
         "similarity": "Similarité", "pca1": "Axe PCA 1", "pca2": "Axe PCA 2",
@@ -43,7 +43,7 @@ def _t(lang, k):
 def render(df_all, lang, default_country=None, theme_mode="dark"):
     st.divider()
     st.markdown(f'<div class="section-head"><span class="sh-num">03</span><span class="sh-title">{_t(lang, "title")}</span></div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="indicator-banner">{_t(lang, "tip")}</div>', unsafe_allow_html=True)
+    st.markdown(info_banner(_t(lang, "tip")), unsafe_allow_html=True)
 
     year = int(df_all["year"].max())
     countries = sorted(df_all["country"].unique())
@@ -51,7 +51,7 @@ def render(df_all, lang, default_country=None, theme_mode="dark"):
     c1, c2 = st.columns([2, 1])
     with c1:
         target = st.selectbox(_t(lang, "target"), countries, index=default_idx,
-                              key="sim_target", format_func=lambda n: tr(n, lang))
+                              key=f"sim_target_{lang}", format_func=lambda n: tr(n, lang))
     with c2:
         k = st.selectbox(_t(lang, "clusters"), [3, 4, 5, 6], index=1, key="sim_k")
 
@@ -112,8 +112,11 @@ def render(df_all, lang, default_country=None, theme_mode="dark"):
         life_val = dfy.iloc[i].get("life_expectancy", None)
         rows.append({
             _t(lang, "country"): tr(dfy.index[i], lang),
-            _t(lang, "similarity"): round(float(sim[i]), 1),
-            _t(lang, "gdp_cap"): round(float(gdp_val), 0) if pd.notna(gdp_val) else "-",
-            _t(lang, "life_exp"): round(float(life_val), 1) if pd.notna(life_val) else "-",
+            _t(lang, "similarity"): f"{sim[i]:.1f}",
+            _t(lang, "gdp_cap"): f"{gdp_val:,.0f}" if pd.notna(gdp_val) else "-",
+            _t(lang, "life_exp"): f"{life_val:.1f}" if pd.notna(life_val) else "-",
         })
-    render_table(pd.DataFrame(rows), theme_mode, hide_index=True)
+    sim_col = _t(lang, "similarity")
+    sim_styles = [f"color: {'#1d9e75' if float(r[sim_col]) >= 85 else '#d97706'}; font-weight: 700;"
+                  for _, r in pd.DataFrame(rows).iterrows()]
+    html_table(pd.DataFrame(rows), cell_styles={sim_col: sim_styles}, max_height=420)

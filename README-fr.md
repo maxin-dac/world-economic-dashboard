@@ -54,6 +54,12 @@ Plateforme bilingue intégrée (EN/FR) analysant les économies mondiales selon 
 - **Structure & Résilience économique** - Treemap sectoriel, violin plot log du PIB/hab., analyse de la résilience et des chocs.
 - **Explorateur de données & Audit Qualité** - Jeu de données filtrable avec audit des données manquantes, mise en forme conditionnelle null-safe, export Excel (.xlsx) en un clic.
 
+**Fonctionnalités plateforme :**
+
+- **Mode clair / sombre** - Bascule en un clic dans la barre latérale (persistée dans l'URL via `?theme=light`, les liens partagés conservent le choix). Tous les graphiques se re-thèment, couleurs Plotly comprises.
+- **Favoris de pays** - Étoilez n'importe quel pays sur sa fiche ; un menu « Mes pays » dans la barre latérale donne un accès en un clic, des puces de changement rapide sur la fiche, et la sélection survit aux rechargements/partages via les paramètres d'URL.
+- **Actualisation mensuelle des données (CI silencieuse)** - Le pipeline GitHub Actions (`update-data.yml`, premier lundi à 06 h UTC) actualise les données en arrière-plan ; l'interface reste volontairement exempte de détails techniques pour le grand public.
+
 ## Le jumeau Power BI
 
 Un miroir Power BI complet du dashboard est maintenu en parallèle (en français uniquement).
@@ -102,7 +108,8 @@ world-economic-dashboard/
 │ └── world_economic.parquet  # Cache Parquet (chargement rapide)
 ├── docs/
 │ └── screenshots/            # Captures d'aperçu du dashboard (FR + EN)
-├── app.py                    # Point d'entrée Streamlit (6 onglets)
+├── app.py                    # Point d'entrée Streamlit (navigation latérale)
+├── views/                    # Un module par page analytique + contexte partagé
 ├── dataquality.py            # Module d'audit de qualité et de couverture
 ├── exports.py                # Moteur d'export Excel (.xlsx)
 ├── resilience.py             # Module d'analyse de résilience économique

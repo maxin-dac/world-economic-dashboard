@@ -54,6 +54,12 @@ An integrated bilingual platform (EN/FR) analyzing global economies using a PEST
 - **Economic Structure & Resilience** - Sectoral treemap, log-scale violin plot of GDP/capita, resilience & shock analysis.
 - **Data Explorer & Quality Audit** - Filterable dataset with missingness audit, null-safe conditional formatting, one-click Excel (.xlsx) export.
 
+**Platform features:**
+
+- **Light / dark mode** - One-click theme toggle in the sidebar (persisted to the URL via `?theme=light`, so shared links keep the choice). Every chart re-themes itself, including Plotly colors.
+- **Country favorites** - Star any country on its profile; a "My countries" menu in the sidebar gives one-click access, quick-switch chips on the profile page, and the selection survives reloads/share via URL params.
+- **Monthly data refresh (headless CI)** - The GitHub Actions pipeline (`update-data.yml`, first Monday 06:00 UTC) refreshes the dataset in the background; the UI intentionally stays free of technical pipeline details for a general audience.
+
 ## Power BI Twin
 
 A complete Power BI mirror of this dashboard is maintained in parallel (french only).
@@ -102,7 +108,8 @@ world-economic-dashboard/
 │ └── world_economic.parquet    # Parquet cache for fast local loading
 ├── docs/
 │ └── screenshots/              # Dashboard overview captures (EN + FR)
-├── app.py                      # Streamlit entry point (6 tabs)
+├── app.py                      # Streamlit entry point (sidebar navigation)
+├── views/                      # One module per analytical page + shared context
 ├── dataquality.py              # Data quality auditing & coverage reporting
 ├── exports.py                  # Excel (.xlsx) export engine
 ├── resilience.py               # Economic resilience & vulnerability module

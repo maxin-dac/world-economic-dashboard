@@ -4,8 +4,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from translations import t as tr
-from core.theme import style_plotly
-from core.theme import render_table
+from core.icons import info_banner
+from core.theme import html_table, style_plotly
 
 META = {"iso3", "country", "region", "income_group", "capital", "latitude",
         "longitude", "year", "gdp_total_bn", "population_mn"}
@@ -13,7 +13,7 @@ META = {"iso3", "country", "region", "income_group", "capital", "latitude",
 L = {
     "en": {
         "title": "Data Quality & Coverage",
-        "tip": "ℹ️ Transparency layer: how complete and fresh the dataset is, and which values are statistical anomalies.",
+        "tip": "Transparency layer: how complete and fresh the dataset is, and which values are statistical anomalies.",
         "kpi_cov": "Overall coverage", "kpi_full": "Indicators >=95% complete",
         "kpi_lag": "Indicators lagging >=2 yrs", "kpi_anom": "Anomalies (|z| > 4)",
         "cov_title": "Coverage per indicator (2000-2024)",
@@ -27,7 +27,7 @@ L = {
     },
     "fr": {
         "title": "Qualité & couverture des données",
-        "tip": "ℹ️ Couche de transparence : complétude et fraîcheur du jeu de données, et valeurs statistiquement anormales.",
+        "tip": "Couche de transparence : complétude et fraîcheur du jeu de données, et valeurs statistiquement anormales.",
         "kpi_cov": "Couverture globale", "kpi_full": "Indicateurs complets >=95%",
         "kpi_lag": "Indicateurs en retard >=2 ans", "kpi_anom": "Anomalies (|z| > 4)",
         "cov_title": "Couverture par indicateur (2000-2024)",
@@ -55,7 +55,7 @@ def render(df_all, lang, theme_mode="dark"):
     t = lambda k: L[lang][k]
     st.divider()
     st.markdown(f'<div class="section-head"><span class="sh-num">02</span><span class="sh-title">{t("title")}</span></div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="indicator-banner">{t("tip")}</div>', unsafe_allow_html=True)
+    st.markdown(info_banner(t("tip")), unsafe_allow_html=True)
 
     inds = _inds(df_all)
     latest = int(df_all["year"].max())
@@ -97,7 +97,8 @@ def render(df_all, lang, theme_mode="dark"):
     else:
         fd = old.reset_index()
         fd.columns = [t("indicator"), t("latest")]
-        render_table(fd, theme_mode, hide_index=True)
+        fd[t("latest")] = fd[t("latest")].map(lambda v: str(int(v)))
+        html_table(fd, max_height=380)
 
     st.markdown(f"**{t('anom_title')}**")
     if anom.empty:
@@ -106,4 +107,10 @@ def render(df_all, lang, theme_mode="dark"):
         ad = anom.sort_values("z", key=abs, ascending=False).head(30)
         ad = ad.rename(columns={"country": t("country"), "indicator": t("indicator"),
                                 "value": t("value"), "z": t("z")})
-        render_table(ad, theme_mode, hide_index=True)
+        z_col, v_col = t("z"), t("value")
+        disp = ad.copy()
+        disp[v_col] = disp[v_col].map(lambda v: f"{v:,.2f}")
+        disp[z_col] = disp[z_col].map(lambda v: f"{v:+.1f}")
+        html_table(disp, cell_styles={
+            z_col: ["color: #dc2626; font-weight: 700;"] * len(disp),
+        }, max_height=420)

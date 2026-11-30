@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "refreshed_at_utc": "2026-11-30T12:32:07Z",
+  "source": "local",
+  "schedule": {
+    "cron": "0 6 * * 1",
+    "gate": "first Monday of the month (day <= 7)",
+    "human_en": "first Monday of the month, 06:00 UTC",
+    "human_fr": "premier lundi du mois, 06 h UTC"
+  },
+  "next_scheduled_utc": "2026-12-07T06:00:00Z",
+  "dataset": {
+    "rows": 5425,
+    "countries": 217,
+    "indicators": 58,
+    "latest_year": 2024,
+    "null_rate_pct": 23.4
+  },
+  "pipeline": {
+    "tests": "pass",
+    "steps": [
+      "tests",
+      "fetch_worldbank_owid",
+      "changelog_entry",
+      "powerbi_star_schema",
+      "refresh_meta"
+    ]
+  },
+  "git": {
+    "commit": null,
+    "branch": null
+  },
+  "links": {
+    "run_url": null,
+    "repo_url": null
+  }
+}
