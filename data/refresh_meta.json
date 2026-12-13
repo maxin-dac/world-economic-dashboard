@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "refreshed_at_utc": "2026-11-30T12:32:07Z",
-  "source": "local",
+  "refreshed_at_utc": "2026-12-07T19:02:40Z",
+  "source": "github-actions",
   "schedule": {
     "cron": "0 6 * * 1",
     "gate": "first Monday of the month (day <= 7)",
     "human_en": "first Monday of the month, 06:00 UTC",
     "human_fr": "premier lundi du mois, 06 h UTC"
   },
-  "next_scheduled_utc": "2026-12-07T06:00:00Z",
+  "next_scheduled_utc": "2027-01-04T06:00:00Z",
   "dataset": {
     "rows": 5425,
     "countries": 217,
     "indicators": 58,
     "latest_year": 2024,
-    "null_rate_pct": 23.4
+    "null_rate_pct": 23.2
   },
   "pipeline": {
     "tests": "pass",
@@ -27,11 +27,11 @@
     ]
   },
   "git": {
-    "commit": null,
-    "branch": null
+    "commit": "f8d9db31e8",
+    "branch": "main"
   },
   "links": {
-    "run_url": null,
-    "repo_url": null
+    "run_url": "https://github.com/maxin-dac/world-economic-dashboard/actions/runs/47896789913",
+    "repo_url": "https://github.com/maxin-dac/world-economic-dashboard"
   }
 }
