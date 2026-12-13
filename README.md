@@ -1,230 +1,97 @@
-# 🌍 Global Economic Intelligence Dashboard
+# Global Economic Intelligence Dashboard
 
-An integrated bilingual platform (EN/FR) analyzing global economies using a PESTEL approach. 217 countries · 2000-2024 · 58 structured World Bank indicators.
+This Streamlit app lets you explore 58 indicators for 217 countries and economies from 2000 to 2024. The indicators cover six PESTEL areas. The app is available in English and French; data availability varies by country, indicator and year.
 
-> **Documentation en version française :** [README-fr.md](README-fr.md)
+Most indicators come from the World Bank. The Human Development Index and Corruption Perceptions Index come from Our World in Data; the latter is based on Transparency International data.
 
-<p align="left">
+> **Version française :** [README-fr.md](README-fr.md)
+
+<p>
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python" />
 <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit" />
-<img src="https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=white" alt="Render" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white" alt="Docker" />
-<img src="https://img.shields.io/badge/Plotly-3F4F75?style=flat&logo=plotly&logoColor=white" alt="Plotly" />
-<img src="https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white" alt="Pandas" />
-<img src="https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white" alt="NumPy" />
-<img src="https://img.shields.io/badge/Matplotlib-11557C?style=flat&logo=matplotlib&logoColor=white" alt="Matplotlib" />
-<img src="https://img.shields.io/badge/Statsmodels-4B3F72?style=flat" alt="Statsmodels" />
-<img src="https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white" alt="pytest" />
-<img src="https://img.shields.io/badge/Power_BI-F2C811?style=flat&logo=powerbi&logoColor=white" alt="Power BI" />
-<img src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" alt="Git" />
-<img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-<img src="https://img.shields.io/badge/API_Banque_Mondiale-0072BC?style=flat" alt="API Banque Mondiale" />
-<img src="https://img.shields.io/badge/Licence_MIT-green?style=flat" alt="Licence MIT" />
+<img src="https://img.shields.io/badge/License-MIT-green?style=flat" alt="MIT License" />
 </p>
 
-![Overview](docs/screenshots/overview.jpeg)
+![Dashboard overview](docs/screenshots/overview.jpeg)
 
 
 
-## Table of Contents
+## What you can explore
 
-- [Features](#features)
-- [Power BI Twin](#power-bi-twin)
-- [PESTEL Coverage](#pestel-coverage-58-indicators)
-- [Project Architecture](#project-architecture)
-- [Quick Start & Installation](#quick-start--installation)
-  - [Option 1: Live Demo](#option-1-live-demo)
-  - [Option 2: Local Setup](#option-2-local-setup)
-  - [Option 3: Docker Setup](#option-3-docker-setup)
-- [Documentation](#documentation)
-  - [User guide](#user-guide---interpreting-the-scores-and-views)
-  - [Technical & API documentation](#technical--api-documentation)
-- [Known issues & troubleshooting](#known-issues--troubleshooting)
-- [Author](#author)
-- [License](#license)
+- **World map:** View a selected indicator across countries and compare regional values.
+- **Trends:** Follow regional or income-group medians over time, with reference lines for 2008, 2020 and 2022. The scatter plot lets you compare two indicators for a selected year.
+- **Country profile:** Review key indicators, a PESTEL radar, sector composition, historical trends and countries with similar profiles.
+- **Country comparison:** Compare up to 12 countries for a selected indicator.
+- **Economic structure:** Compare sector shares and indicator medians across regions and income groups, view country rankings and explore GDP per capita and recovery from economic shocks.
+- **Data explorer:** Filter the dataset, review its coverage and freshness, inspect potential outliers and export the selected data to Excel.
 
-## Features
+Use the shared filters, switch between light and dark themes, and save favorite countries from the sidebar.
 
-**6 specialized analytical modules:**
+## Power BI report
 
-- **World Map** - Choropleth + bubble maps, percentile clipping, regional median cards.
-- **Trends & Correlations** - Time series by region/income, annotated shock lines (2008, 2020, 2022), OLS scatter plots.
-- **Country Profile** - PESTEL radar, 10-year normalized heatmap, dual-axis GDP/inflation, trade balance waterfall.
-- **Country Comparison & Similarity** - Multi-country benchmarking (up to 12 countries) and peer similarity matching engine.
-- **Economic Structure & Resilience** - Sectoral treemap, log-scale violin plot of GDP/capita, resilience & shock analysis.
-- **Data Explorer & Quality Audit** - Filterable dataset with missingness audit, null-safe conditional formatting, one-click Excel (.xlsx) export.
+A companion Power BI report is available at `powerbi/GEID.pbix`. Its data model and supporting files are in the `powerbi/` directory.
 
-**Platform features:**
+![overview](docs/screenshots/PowerBI-overview.png)
 
-- **Light / dark mode** - One-click theme toggle in the sidebar (persisted to the URL via `?theme=light`, so shared links keep the choice). Every chart re-themes itself, including Plotly colors.
-- **Country favorites** - Star any country on its profile; a "My countries" menu in the sidebar gives one-click access, quick-switch chips on the profile page, and the selection survives reloads/share via URL params.
-- **Monthly data refresh (headless CI)** - The GitHub Actions pipeline (`update-data.yml`, first Monday 06:00 UTC) refreshes the dataset in the background; the UI intentionally stays free of technical pipeline details for a general audience.
+## Data and methodology
 
-## Power BI Twin
-
-A complete Power BI mirror of this dashboard is maintained in parallel (french only).
-
-![PowerBI-overview](docs/screenshots/PowerBI-overview.png)
-
-| Item | Path |
-|---|---|
-| Report | `data/powerbi/world-economic-dashboard.pbix` |
-| Model (parquet) | generated by `scripts/prep_powerbi.py` |
-| World TopoJSON (choropleth) | `data/powerbi/world.topo.json` |
-
-**Pages**: World Map (quintile choropleth) · Trends · Country Profile (drillthrough) · Compare Countries · Economic Structure.
-
-## PESTEL Coverage (58 indicators)
-
-| Pillar | # | Examples |
+| Area | Indicators | Examples |
 | --- | --- | --- |
 | Political | 4 | Military expenditure, Government Effectiveness, Political Stability (WGI) |
 | Economic | 20 | GDP, GDP/capita, Growth, Inflation, Public Debt, Trade Openness, FDI, Current Account |
 | Social | 16 | Population, Life Expectancy, HDI, Gini, Unemployment, Literacy, Infant Mortality |
 | Technological | 7 | R&D, Researchers, High-tech exports, Internet users, Mobile subscriptions |
 | Environmental | 4 | PM2.5, Electricity access, Power losses, Cereal yield |
-| Legal & Governance | 7 | Corruption Control, Rule of Law, Regulatory Quality, CPI, Transparency score |
+| Legal and governance | 7 | Corruption, rule of law, regulatory quality, transparency |
 
-## Project Architecture
+The dataset includes missing values; comparisons should be read alongside the coverage information in the app.
 
-```
-world-economic-dashboard/
-├── .github/
-│ ├── workflows/                # CI/CD pipelines (lint, security scan, data refresh)
-│ └── dependabot.yml            # Automated dependency updates (pip, GitHub Actions, Docker)
-├── .streamlit/
-│ └── config.toml               # Streamlit theme & UI settings
-├── assets/
-│ ├── style.css                 # Custom blue/navy theme CSS
-│ └── globe.png                 # Globe watermark (app background)
-├── core/                       # Core modular Python package
-│ ├── constants.py              # PESTEL schemas, palettes, inverse indicators
-│ ├── data.py                   # Cached data loading (CSV + Parquet)
-│ ├── indicators.py             # Indicator metadata & interpretation
-│ └── labels.py                 # Multilingual label resolvers
-├── data/
-│ ├── fetch_data.py             # World Bank + OWID data ingestion pipeline
-│ ├── world_economic.csv        # Aggregated dataset (217 countries × 2000-2024)
-│ └── world_economic.parquet    # Parquet cache for fast local loading
-├── docs/
-│ └── screenshots/              # Dashboard overview captures (EN + FR)
-├── app.py                      # Streamlit entry point (sidebar navigation)
-├── views/                      # One module per analytical page + shared context
-├── dataquality.py              # Data quality auditing & coverage reporting
-├── exports.py                  # Excel (.xlsx) export engine
-├── resilience.py               # Economic resilience & vulnerability module
-├── similar.py                  # Country similarity algorithm (PCA-based)
-├── translations.py             # Multilingual (EN/FR) translation matrix
-├── Dockerfile                  # Production Docker container
-├── .dockerignore               # Docker build optimization
-├── requirements.txt            # Python dependencies
-├── SECURITY.md                 # Security policy & vulnerability reporting
-├── LICENSE                     # MIT License
-├── README.md                   # English documentation
-└── README-fr.md                # French documentation
+Group summaries use medians where indicated in the charts. PESTEL scores are relative: each available indicator is normalized against the global minimum and maximum for the selected year, inverse indicators are adjusted, and the resulting values are averaged within each pillar. A score is a comparison aid, not an absolute rating. Similarity and correlation views are descriptive and do not establish cause and effect.
+
+## Project layout
+
+- `app.py` starts the Streamlit app.
+- `views/` contains the dashboard pages.
+- `core/` contains shared data, indicator and display logic.
+- `data/world_economic.csv` is the dataset used by the app.
+- `powerbi/` contains the companion report and its build files.
+
+## Try the dashboard
+
+- [Open the Streamlit demo](https://world-bi-dashboard.streamlit.app/)
+- [Open the Render deployment](https://world-economic-dashboard.onrender.com/)
+
+## Run locally
+
+Python 3.11 or later is required.
+
+```powershell
+git clone https://github.com/maxin-dac/world-economic-dashboard.git
+cd world-economic-dashboard
+python -m venv .venv
 ```
 
-## Quick Start & Installation
+Activate the environment with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS and Linux, then run:
 
-### Option 1: Live Demo
+```sh
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-- Click on the button below to use the dashboard, hosted on **Streamlit Cloud**.
+To run the tests, use `python -m pytest -q`.
 
-<p align="left">
-<a href="https://world-bi-dashboard.streamlit.app/">
-<img src="https://img.shields.io/badge/Live_Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Demo" />
-</a>
-</p>
+You can also run the app with Docker:
 
-- For redundancy needs, the app is also hosted on **Render**.
+```bash
+docker build -t world-economic-dashboard .
+docker run -p 8501:8501 world-economic-dashboard
+```
 
-<p align="left">
-  <a href="https://world-economic-dashboard.onrender.com/">
-    <img src="https://img.shields.io/badge/Live Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo">
-  </a>
-</p>
-
-### Option 2: Local Setup
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/maxin-dac/world-economic-dashboard.git
-   cd world-economic-dashboard
-   ```
-
-2. **Install dependencies:**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the Streamlit application:**
-
-   ```bash
-   streamlit run app.py
-   ```
-
-### Option 3: Docker Setup
-
-1. **Build the Docker image:**
-
-   ```bash
-   docker build -t world-economic-dashboard .
-   ```
-
-2. **Run the container:**
-
-   ```bash
-   docker run -p 8501:8501 world-economic-dashboard
-   ```
-
-3. Open `http://localhost:8501` in your web browser.
-
-## Documentation
-
-### User guide - Interpreting the scores and views
-
-#### Global settings
-
-The sidebar lets you choose the interface language (English or French), together with the years, regions and income levels to analyse. These filters apply to every view, and medians as well as rankings are recomputed on the fly over the selected subset. 
-
-#### PESTEL radar (Country profile)
-
-Each pillar receives a 0-100 score equal to the median of the pillar's indicators, min-max normalized against the world and corrected for inverse indicators. A score of **50** therefore corresponds to the world median position; above **70** the country sits in the top tier; below **30** it is in a fragile situation. Compare the **shapes** of the radars rather than absolute values: the three displayed areas represent the country, its regional median and the world median.
-
-#### Similar countries
-
-Similarity is computed over normalized indicators (sector structure, GDP per capita, macroeconomic variables). It is a **peer-benchmarking** tool, not a causal comparison.
-
-#### Data explorer and quality audit
-
-In the explorer, per-column gradients show whether a high value is favorable (blue) or concerning (red/orange for inverse indicators). The quality audit reports overall coverage, the number of indicators at least 95% complete, the freshness lag and the statistical anomalies.
-
-#### Best practices and limitations
-
-- Correlation does not imply causation (OLS trendlines are descriptive).
-- **Central tendency**: medians by default (robust to outliers such as micro-states and hyperinflations). Means are never used for displayed aggregates; dispersion is measured with standard deviations.
-- 2024 is the latest validated year (12–18 month publication lag).
-- Finally, **PESTEL scores are relative**: 60/100 means "60% of the world min-max gap", not an absolute grade.
-
-## Known issues & troubleshooting
-
-### The *"Failed to fetch dynamically imported module"* when launching the app on Streamlit Cloud
-
-This message may appear immediately **after a redeployment** (push or reboot on Streamlit Cloud). **It is not an application bug**: on every update, the frontend JavaScript files change their fingerprint (hash). A tab left open - or a stale browser cache - still references the old addresses and receives errors, which each widget displays in its own red box. The Python server, meanwhile, runs normally.
-
-**What to do:**
-
-1. Refresh the page, or use the keyboard shortcut `Ctrl+Shift+R` (or `Ctrl+F5`).
-2. If the message persists, open the app in private browsing or clear the site data (DevTools → Application → Clear site data).
-3. After a push, wait 1–2 minutes for the deployment to finish before reloading the page.
-
-A visitor arriving once the deployment is complete never encounters this message: it is merely a post-update reload artifact.
+Then open `http://localhost:8501`.
 
 ## Author
 
-**Maxime NDACLEU** - Data Analyst & Business Intelligence Analyst
+Maxime NDACLEU
 
 <p>
 <a href="https://github.com/maxin-dac"><img src="https://img.shields.io/badge/GitHub-maxin--dac-181717?style=flat&logo=github&logoColor=white" alt="GitHub" /></a>
@@ -233,5 +100,4 @@ A visitor arriving once the deployment is complete never encounters this message
 
 ## License
 
-Distributed under the **MIT License** (see [LICENSE](LICENSE)).
-Data provided by the **World Bank** (Open Data License) and **Our World in Data** (CC BY).
+The application code is distributed under the [MIT License](LICENSE). Data remain subject to the terms of their original sources: [World Bank Open Data](https://data.worldbank.org/) and [Our World in Data](https://ourworldindata.org/).

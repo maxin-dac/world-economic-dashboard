@@ -1,4 +1,4 @@
-"""Compare Countries page: multi-country trend lines, latest ranking and summary table."""
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st

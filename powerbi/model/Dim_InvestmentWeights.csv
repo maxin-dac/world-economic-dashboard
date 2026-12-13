@@ -1,0 +1,9 @@
+﻿indicator_id,weight,rationale_en,label_en
+gdp_growth_pct,0.2,Growth momentum,GDP Growth (%)
+political_stability_index,0.2,Stability of the business climate,Political Stability (WGI)
+control_of_corruption,0.15,Institutional quality,Control of Corruption (WGI)
+inflation,0.15,Macroeconomic discipline (lower is better),Inflation (%)
+debt_pct_gdp,0.1,Fiscal headroom (lower is better),Public Debt (% GDP)
+trade_openness_pct_gdp,0.1,Market openness,Trade openness (% GDP)
+electricity_access_pct,0.05,Basic infrastructure,Access to Electricity (%)
+internet_users_pct,0.05,Digital readiness,Internet users (%)

@@ -478,7 +478,8 @@ h4 { font-weight: 600 !important; text-transform: uppercase; color: var(--text-s
   align-items: center;
   gap: 8px;
 }
-.sector-card .sc-dot {
+.sector-card .sc-dot,
+.income-stat .sc-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;

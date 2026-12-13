@@ -8,6 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from translations import t
+from core.constants import INCOME_ORDER as CORE_INCOME_ORDER, REGION_COLORS
 from core.theme import html_table, style_plotly
 from views.common import metric_card, render_metric_row
 
@@ -36,6 +37,12 @@ L = {
         "median_drop": "median drop", "median_rec": "median recovery time",
         "cap_not_rec": "Not recovered by 2024",
         "baseline": "Pre-shock peak = 100",
+        "grp_title": "Resilience by income group or region",
+        "grp_by": "Group by",
+        "grp_income": "Income group",
+        "grp_region": "Region",
+        "grp_drop20": "Median 2020 GDP drop (%)",
+        "grp_rec_rate": "Recovered by 2024 (%)",
     },
     "fr": {
         "title": "Résilience aux chocs économiques",
@@ -61,6 +68,12 @@ L = {
         "median_drop": "chute médiane", "median_rec": "temps de récupération médian",
         "cap_not_rec": "Non rétabli en 2024",
         "baseline": "Pic d'avant-choc = 100",
+        "grp_title": "Résilience par groupe de revenu ou par région",
+        "grp_by": "Grouper par",
+        "grp_income": "Groupe de revenu",
+        "grp_region": "Région",
+        "grp_drop20": "Chute médiane du PIB en 2020 (%)",
+        "grp_rec_rate": "Taux de rétablissement en 2024 (%)",
     },
 }
 INCOME_COLORS = {"High income": "#059669", "Upper middle income": "#2563eb",
@@ -124,12 +137,14 @@ def _tier(score):
     return "high" if score >= 60 else ("low" if score < 40 else "mid")
 
 
-def render(df_all, lang, theme_mode="dark"):
+def render(df_all, lang, theme_mode="dark", countries=None):
     st.divider()
     st.markdown(f'<div class="section-head"><span class="sh-num">04</span><span class="sh-title">{_t(lang, "title")}</span></div>', unsafe_allow_html=True)
     st.markdown(f'<div class="indicator-banner">{_t(lang, "tip")}</div>', unsafe_allow_html=True)
 
     df = compute_resilience(df_all)
+    if countries is not None:
+        df = df[df["country"].isin(countries)].copy()
     df["_cname"] = df["country"].map(lambda n: t(n, lang))
     if df.empty:
         st.info("-")
@@ -145,14 +160,17 @@ def render(df_all, lang, theme_mode="dark"):
     ]
     render_metric_row(kpis)
 
-    # Scatter with plain-language quadrant labels
+    
     med_x = df["drop_2020"].median()
     med_y = df["rec_2020"].fillna(NOT_RECOVERED_CAP).median()
     fig = go.Figure()
-    for inc, grp in df.groupby("income_group"):
+    for inc in ["High income", "Upper middle income", "Lower middle income", "Low income"]:
+        grp = df[df["income_group"] == inc]
+        if grp.empty:
+            continue
         y_vals = grp["rec_2020"].fillna(NOT_RECOVERED_CAP)
         fig.add_trace(go.Scatter(
-            x=grp["drop_2020"], y=y_vals, mode="markers", name=inc,
+            x=grp["drop_2020"], y=y_vals, mode="markers", name=t(inc, lang),
             marker=dict(size=10, color=INCOME_COLORS.get(inc, "#64748b"), opacity=.85),
             customdata=grp["rec_2020"].isna().map({True: _t(lang, "cap_not_rec"), False: ""}),
             text=grp["_cname"],
@@ -189,7 +207,7 @@ def render(df_all, lang, theme_mode="dark"):
     for c in disp.columns:
         if c != country_lbl:
             disp_fmt[c] = disp[c].map(lambda v: "-" if pd.isna(v) else f"{v:.1f}")
-    # Tier-tinted rows via themed inline styles (works in dark AND light mode)
+    
     col_tier_rows = []
     for _, r in disp.iterrows():
         val = pd.to_numeric(r[score_col], errors="coerce")
@@ -214,20 +232,86 @@ def render(df_all, lang, theme_mode="dark"):
         html_table(disp_fmt.tail(10).reset_index(drop=True), cell_styles={
             k: v[-10:] for k, v in cell_styles.items()}, max_height=460)
 
-    st.markdown(f"**{_t(lang, 'traj')}**")
-    sel = st.selectbox(_t(lang, "select"), sorted(df["country"].unique()), key=f"resil_ctry_{lang}",
-                       format_func=lambda n: t(n, lang))
-    idx = df[df["country"] == sel].iloc[0]["_idx"]
-    ys = sorted(idx)
-    fig2 = go.Figure(go.Scatter(x=ys, y=[idx[y] for y in ys], mode="lines+markers",
-                                line=dict(color="#0067C0", width=2.2),
-                                hovertemplate="%{x}: %{y:.1f}<extra></extra>"))
-    fig2.add_hline(y=100, line_dash="dot", line_color="#64748b",
-                   annotation=dict(text=_t(lang, "baseline"), font=dict(size=10, color="#94a3b8"),
-                                   xanchor="right", yshift=-10))
-    for peak, col in [(2008, "#dc2626"), (2019, "#e8871e")]:
-        if peak in idx:
-            fig2.add_vline(x=peak, line_width=1.5, line_color=col)
-    fig2.update_layout(height=360, margin=dict(t=30, b=20, l=10, r=10),
-                       yaxis_title="Index (first year = 100)")
-    st.plotly_chart(style_plotly(fig2, theme_mode), width="stretch", theme="streamlit")
+    st.markdown(f"**{_t(lang, 'grp_title')}**")
+    grp_col = (
+        st.segmented_control(
+            _t(lang, "grp_by"),
+            ["income_group", "region"],
+            format_func=lambda x: _t(lang, "grp_income" if x == "income_group" else "grp_region"),
+            default="income_group",
+            key="resil_group_by",
+        )
+        or "income_group"
+    )
+    if grp_col in df.columns:
+        grp_stats = (
+            df.dropna(subset=[grp_col])
+            .assign(_rec=lambda d_: d_["rec_2020"].notna().astype(float) * 100.0)
+            .groupby(grp_col, observed=True)
+            .agg(drop_med=("drop_2020", "median"), rec_pct=("_rec", "mean"), n=("country", "count"))
+            .reset_index()
+        )
+        if not grp_stats.empty:
+            if grp_col == "income_group":
+                order_map = {ig: i for i, ig in enumerate(CORE_INCOME_ORDER)}
+                grp_stats["_o"] = grp_stats[grp_col].astype(str).map(order_map).fillna(99)
+                grp_stats = grp_stats.sort_values("_o", ascending=False).drop(columns="_o")
+                grp_colors = [INCOME_COLORS.get(str(v), "#3b82f6") for v in grp_stats[grp_col]]
+            else:
+                grp_stats = grp_stats.sort_values("rec_pct", ascending=True)
+                grp_colors = [REGION_COLORS.get(str(v), "#3b82f6") for v in grp_stats[grp_col]]
+
+            grp_labels = [t(str(v), lang) for v in grp_stats[grp_col]]
+            g1, g2 = st.columns(2)
+            with g1:
+                lo_d = float(min(0.0, grp_stats["drop_med"].min()))
+                hi_d = float(max(0.0, grp_stats["drop_med"].max()))
+                span_d = max(hi_d - lo_d, 1.0)
+                fig_d = go.Figure(
+                    go.Bar(
+                        x=grp_stats["drop_med"],
+                        y=grp_labels,
+                        orientation="h",
+                        marker=dict(color=grp_colors),
+                        text=[f"{v:.1f}%" for v in grp_stats["drop_med"]],
+                        textposition="outside",
+                        textfont=dict(size=11),
+                        customdata=grp_stats["n"],
+                        hovertemplate="<b>%{y}</b><br>%{x:.1f}% (n=%{customdata})<extra></extra>",
+                    )
+                )
+                fig_d.update_layout(
+                    title=dict(text=_t(lang, "grp_drop20"), font=dict(size=13)),
+                    showlegend=False,
+                    height=320,
+                    margin=dict(t=45, b=20, l=10, r=45),
+                    xaxis=dict(
+                        range=[lo_d - 0.22 * span_d, hi_d + 0.18 * span_d],
+                        ticksuffix="%",
+                        zeroline=True,
+                        zerolinewidth=1.5,
+                    ),
+                )
+                st.plotly_chart(style_plotly(fig_d, theme_mode), width="stretch", theme="streamlit")
+            with g2:
+                fig_r = go.Figure(
+                    go.Bar(
+                        x=grp_stats["rec_pct"],
+                        y=grp_labels,
+                        orientation="h",
+                        marker=dict(color=grp_colors),
+                        text=[f"{v:.0f}%" for v in grp_stats["rec_pct"]],
+                        textposition="outside",
+                        textfont=dict(size=11),
+                        customdata=grp_stats["n"],
+                        hovertemplate="<b>%{y}</b><br>%{x:.0f}% (n=%{customdata})<extra></extra>",
+                    )
+                )
+                fig_r.update_layout(
+                    title=dict(text=_t(lang, "grp_rec_rate"), font=dict(size=13)),
+                    showlegend=False,
+                    height=320,
+                    margin=dict(t=45, b=20, l=10, r=45),
+                    xaxis=dict(range=[0, 115], ticksuffix="%"),
+                )
+                st.plotly_chart(style_plotly(fig_r, theme_mode), width="stretch", theme="streamlit")

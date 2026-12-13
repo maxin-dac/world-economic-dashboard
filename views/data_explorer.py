@@ -1,4 +1,4 @@
-"""Data Explorer page: filterable dataset with quality formatting + Excel export + quality audit."""
+
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -51,7 +51,7 @@ label_mapping = {k: ind_label(k, lang) for k in g["indicator_keys"]}
 label_mapping.update({"country": t("col_country", lang), "region": t("col_region", lang),
                       "income_group": t("income_level", lang)})
 
-# --- Sorting (replaces the dataframe widget's click-to-sort, kept in HTML table) ---
+
 sort_keys = [k for k in (["country", "region", "income_group"] + selected_keys) if k in df_view.columns]
 sort_default = "gdp_per_capita" if "gdp_per_capita" in sort_keys else sort_keys[0]
 s1, s2, s3 = st.columns([1.6, 1, 1.4])
@@ -62,7 +62,7 @@ with s2:
     sort_dir = st.radio(t("sort_order", lang), ["desc", "asc"],
                         format_func=lambda x: t(f"sort_{x}", lang), horizontal=True, key="dt_sort_dir")
 with s3:
-    st.write("")  # keep the row height aligned with the widgets
+    st.write("")  
     st.caption(t("sort_hint", lang))
 
 df_view = df_view.sort_values(sort_key, ascending=(sort_dir == "asc"), na_position="last")
@@ -70,8 +70,7 @@ df_display = df_view[display_cols].rename(columns=label_mapping).reset_index(dro
 country_col = t("col_country", lang)
 if country_col in df_display.columns:
     df_display[country_col] = df_display[country_col].map(lambda n: cname(n, lang))
-# Localize the region / income-group labels for the target audience (the raw
-# dataset values are English-only).
+
 for _col in (t("col_region", lang), t("income_level", lang)):
     if _col in df_display.columns:
         df_display[_col] = df_display[_col].map(lambda v: t(v, lang))
@@ -151,9 +150,7 @@ def style_income_group(val) -> str:
 def style_text_cells(val) -> str:
     return NULL_STYLE if _is_null(val) else ""
 
-# Build the themed HTML table: per-cell inline styles (gradients, income badges,
-# null treatment) + display-ready strings. Rendered inline so it follows BOTH
-# themes (st.dataframe iframes stay locked to the dark base theme).
+
 cell_styles = {}
 for col in pos_cols:
     cell_styles[col] = gradient_skip_nulls(df_display[col], cmap="YlGnBu")

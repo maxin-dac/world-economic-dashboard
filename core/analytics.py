@@ -1,5 +1,4 @@
-"""Analytical helpers: PESTEL scoring only.
-Extracted from app.py so they can be unit-tested independently."""
+
 import numpy as np
 import streamlit as st
 import pandas as pd

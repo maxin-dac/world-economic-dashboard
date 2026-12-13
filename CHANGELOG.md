@@ -2,6 +2,11 @@
 
 Monthly data refreshes are appended below automatically by the GitHub Actions pipeline.
 
+## 2026-12-13 - v3.3.2 Economic Structure: sector mix by region, medians only
+- Section 01 of the Economic Structure page: the world sector-mix donut is replaced by "Sector mix by region" - horizontal stacked bars of the median Agriculture/Industry/Services shares for each region, ordered by agriculture share (descending) like the Power BI report page, next to the existing income-group chart. Long region names wrap on two lines; values stay available on hover (no in-bar labels), mirroring the Power BI visual.
+- Median/Mean aggregation choice removed from the page: sector mixes are now computed with medians only, and every related caption states it. Dead translation keys (donut, aggregation control, mean label) removed from both languages.
+- Bilingual labels for the new chart; 12/12 tests pass.
+
 ## 2026-11-30 - v3.3.1 Fix: KPI accent bar overflowing the rounded corners
 - The blue-to-violet gradient bar on top of every KPI card (metric_card) was drawn as a square-cornered ::before overlay, so it poked past the card's rounded corners at the top-left/top-right. It is now painted as a background layer of the card itself: backgrounds are always clipped to the rounded border box, so the bar follows the corners exactly - same clean edge as the income-group stat cards, whose colored top line is a real border. overflow:hidden could not be used on .kpi-card because the "?" tooltip must be allowed to escape the card. The bar keeps its 3px visible thickness (painted 4px, 1px under the translucent top border). Applies to every KPI strip (World Map, Country Profile, region medians, resilience) in both themes.
 

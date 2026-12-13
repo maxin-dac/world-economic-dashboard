@@ -1,11 +1,7 @@
-"""Central SVG icon registry (Lucide-style, stroke-based).
 
-Emojis are banned from the UI: every decorative glyph must come from here so
-icons stay crisp, theme-aware (currentColor) and identical in both modes.
-"""
 import html
 
-# ---------------------------------------------------------------- registry ---
+# registry
 ICONS = {
     "globe": ('<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 24 24" '
               'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
@@ -53,7 +49,7 @@ ICONS = {
 
 
 def svg(name: str, size: int = 18) -> str:
-    """Render a registry icon at the requested size (inherits currentColor)."""
+    
     template = ICONS.get(name)
     if not template:
         return ""
@@ -61,18 +57,18 @@ def svg(name: str, size: int = 18) -> str:
 
 
 def span(name: str, size: int = 18, cls: str = "", margin_right: int = 6) -> str:
-    """Icon wrapped in an inline-flex span (aligns with adjacent text)."""
+   
     style = f"display:inline-flex;align-items:center;vertical-align:middle;margin-right:{margin_right}px;"
     css = f' class="{cls}"' if cls else ""
     return f'<span{css} style="{style}">{svg(name, size)}</span>'
 
 
 def info_banner(text_html: str, icon: str = "info") -> str:
-    """Themed banner with an SVG icon prefix (replaces the old emoji banners)."""
+    
     return (f'<div class="indicator-banner">{span(icon, 14, margin_right=8)}'
             f'<span>{text_html}</span></div>')
 
 
 def esc(text) -> str:
-    """Escape untrusted text before embedding in HTML snippets."""
+    
     return html.escape(str(text))

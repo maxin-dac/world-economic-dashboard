@@ -1,15 +1,4 @@
-"""Country favorites: starred countries with a sidebar menu and quick switching.
 
-State model
-- `st.session_state["fav_iso3"]`: list of ISO3 codes (single source of truth).
-- Mirrored to the URL as `?fav=FRA&fav=JPN` so the selection survives a page
-  reload and can be shared as a link.
-
-UI surfaces
-- render_favorites_menu(lang): sidebar menu (under the brand card).
-- favorite_star(lang, country): star toggle used on the Country Profile page.
-- render_favorite_chips(lang, current): quick-switch chips on the profile page.
-"""
 import streamlit as st
 
 from core.data import load_data
@@ -24,7 +13,7 @@ PROFILE_PAGE = "views/country_profile.py"
 
 @st.cache_data(show_spinner=False)
 def _country_index() -> dict:
-    """ISO3 -> country name (plus the reverse), built once from the dataset."""
+    
     df = load_data()
     pairs = (df[["iso3", "country"]].dropna().drop_duplicates("iso3"))
     fwd = dict(zip(pairs["iso3"], pairs["country"]))
@@ -32,7 +21,7 @@ def _country_index() -> dict:
 
 
 def get_favorites() -> list:
-    """Favorites as ISO3 codes, initialized from the URL query params once."""
+    
     if FAV_KEY not in st.session_state:
         try:
             raw = st.query_params.get_all("fav")
@@ -59,7 +48,7 @@ def _sync_query_params(favs: list) -> None:
 
 
 def toggle_favorite(country_name: str) -> None:
-    """Add/remove a country (by dataset name) and keep the URL in sync."""
+    
     iso3 = _country_index()["by_name"].get(country_name)
     if not iso3:
         return
@@ -75,12 +64,12 @@ def remove_favorite(iso3: str) -> None:
     _sync_query_params(favs)
 
 
-# ---------------------------------------------------------------- sidebar menu
+# sidebar menu
 def render_favorites_menu(lang: str) -> None:
     """Sidebar section listing starred countries; click opens Country Profile."""
     favs = get_favorites()
     idx = _country_index()["by_iso3"]
-    from views.common import svg_icon  # local import keeps module import graph flat
+    from views.common import svg_icon  
 
     st.markdown(
         f'<div class="fav-head"><span class="fav-head-icon">{svg_icon("star", 14)}</span>'
@@ -108,7 +97,7 @@ def render_favorites_menu(lang: str) -> None:
                 st.rerun()
 
 
-# ------------------------------------------------------------- profile widgets
+# profile widgets
 def favorite_star(lang: str, country_name: str) -> None:
     """Star toggle button shown next to the country selector on the profile."""
     starred = is_favorite(country_name)
@@ -152,8 +141,8 @@ def consume_pending_country(lang: str, all_countries: list) -> str | None:
     """
     pending = st.session_state.pop(PENDING_KEY, None)
     if pending and pending in all_countries:
-        st.session_state.pop(f"cp_country_{lang}", None)   # drop old widget state
-        st.session_state[TOKEN_KEY] = pending              # rotate the widget key
+        st.session_state.pop(f"cp_country_{lang}", None)   
+        st.session_state[TOKEN_KEY] = pending              
         return pending
     st.session_state.setdefault(TOKEN_KEY, "base")
     return None

@@ -1,0 +1,1712 @@
+﻿iso3,score_type,score,score_type_fr,score_type_sort
+ABW,political,79.45890828000532,Politique,1
+ABW,economic,44.58594603966336,Économique,2
+ABW,social,68.62406628585777,Social,3
+ABW,technological,34.61962877393956,Technologique,4
+ABW,environmental,100.0,Environnemental,5
+ABW,legal,77.51623362672906,Légal,6
+ABW,investment,74.2422252406457,Score d'investissement,7
+ABW,red_flags,0.0,Signaux d'alerte,8
+AFG,political,41.20197395480065,Politique,1
+AFG,economic,22.878763153811864,Économique,2
+AFG,social,32.12668196689539,Social,3
+AFG,technological,3.984761644731332,Technologique,4
+AFG,environmental,65.78284614385271,Environnemental,5
+AFG,legal,12.577015285411258,Légal,6
+AFG,investment,37.86272571373061,Score d'investissement,7
+AFG,red_flags,1.0,Signaux d'alerte,8
+AGO,political,71.32057252069588,Politique,1
+AGO,economic,32.625752972457256,Économique,2
+AGO,social,36.75972190605946,Social,3
+AGO,technological,5.7787653121188525,Technologique,4
+AGO,environmental,67.37165583482971,Environnemental,5
+AGO,legal,32.56809626956186,Légal,6
+AGO,investment,46.68902786006934,Score d'investissement,7
+AGO,red_flags,1.0,Signaux d'alerte,8
+ALB,political,74.23744278841076,Politique,1
+ALB,economic,36.013768505117795,Économique,2
+ALB,social,71.45705721869622,Social,3
+ALB,technological,9.40771187428499,Technologique,4
+ALB,environmental,78.76016768353271,Environnemental,5
+ALB,legal,50.19838532496897,Légal,6
+ALB,investment,59.94680768427071,Score d'investissement,7
+ALB,red_flags,0.0,Signaux d'alerte,8
+AND,political,88.10853587115973,Politique,1
+AND,economic,23.776544785145695,Économique,2
+AND,social,86.97600073072157,Social,3
+AND,technological,29.640444054720593,Technologique,4
+AND,environmental,96.58566677655782,Environnemental,5
+AND,legal,76.09170209763867,Légal,6
+AND,investment,75.9553194929792,Score d'investissement,7
+AND,red_flags,0.0,Signaux d'alerte,8
+ARE,political,67.66301265319572,Politique,1
+ARE,economic,49.13135288964435,Économique,2
+ARE,social,88.82730837976378,Social,3
+ARE,technological,30.714452107581742,Technologique,4
+ARE,environmental,86.1844467103201,Environnemental,5
+ARE,legal,73.83721205875646,Légal,6
+ARE,investment,74.78328822493577,Score d'investissement,7
+ARE,red_flags,0.0,Signaux d'alerte,8
+ARG,political,79.09454291294094,Politique,1
+ARG,economic,16.501265557631175,Économique,2
+ARG,social,74.23491320922672,Social,3
+ARG,technological,18.95260259130769,Technologique,4
+ARG,environmental,76.18895403102653,Environnemental,5
+ARG,legal,45.39117263151818,Légal,6
+ARG,investment,38.9346679221809,Score d'investissement,7
+ARG,red_flags,1.0,Signaux d'alerte,8
+ARM,political,54.04823129241032,Politique,1
+ARM,economic,39.81879200638028,Économique,2
+ARM,social,68.78711749006077,Social,3
+ARM,technological,27.64199562785789,Technologique,4
+ARM,environmental,83.29830847848226,Environnemental,5
+ARM,legal,54.72750409527962,Légal,6
+ARM,investment,61.28941311420482,Score d'investissement,7
+ARM,red_flags,1.0,Signaux d'alerte,8
+ASM,political,80.30468534335944,Politique,1
+ASM,economic,20.5612551329531,Économique,2
+ASM,social,63.40133915885207,Social,3
+ASM,technological,3.3208362456010296,Technologique,4
+ASM,environmental,97.46551641785169,Environnemental,5
+ASM,legal,76.72717562144011,Légal,6
+ASM,investment,60.31648903403026,Score d'investissement,7
+ASM,red_flags,0.0,Signaux d'alerte,8
+ATG,political,74.70752492437545,Politique,1
+ATG,economic,24.205751837844137,Économique,2
+ATG,social,77.43537630159975,Social,3
+ATG,technological,41.84929762693109,Technologique,4
+ATG,environmental,93.61130609999509,Environnemental,5
+ATG,legal,64.98704791754413,Légal,6
+ATG,investment,65.36390436336643,Score d'investissement,7
+ATG,red_flags,1.0,Signaux d'alerte,8
+AUS,political,90.29670980885788,Politique,1
+AUS,economic,34.739415021515065,Économique,2
+AUS,social,86.2244699115347,Social,3
+AUS,technological,58.88407833788435,Technologique,4
+AUS,environmental,93.98756974434963,Environnemental,5
+AUS,legal,88.57608451068924,Légal,6
+AUS,investment,69.58657992460228,Score d'investissement,7
+AUS,red_flags,0.0,Signaux d'alerte,8
+AUT,political,91.10196798760751,Politique,1
+AUT,economic,33.31115251530476,Économique,2
+AUT,social,82.97405584924057,Social,3
+AUT,technological,51.24893529764346,Technologique,4
+AUT,environmental,93.07145061814114,Environnemental,5
+AUT,legal,77.86057237743972,Légal,6
+AUT,investment,67.35476921703012,Score d'investissement,7
+AUT,red_flags,0.0,Signaux d'alerte,8
+AZE,political,62.87480759770785,Politique,1
+AZE,economic,36.05972208072031,Économique,2
+AZE,social,70.59763563451094,Social,3
+AZE,technological,27.591947423677627,Technologique,4
+AZE,environmental,83.23919996390326,Environnemental,5
+AZE,legal,32.62745098039216,Légal,6
+AZE,investment,59.51313355573862,Score d'investissement,7
+AZE,red_flags,0.0,Signaux d'alerte,8
+BDI,political,48.034005482285046,Politique,1
+BDI,economic,20.8943305829119,Économique,2
+BDI,social,30.10821888669069,Social,3
+BDI,technological,0.7025826875303944,Technologique,4
+BDI,environmental,15.53911205073996,Environnemental,5
+BDI,legal,18.905521353008233,Légal,6
+BDI,investment,37.57017410919245,Score d'investissement,7
+BDI,red_flags,2.0,Signaux d'alerte,8
+BEL,political,87.94565229582835,Politique,1
+BEL,economic,41.19124573835374,Économique,2
+BEL,social,84.86522166851525,Social,3
+BEL,technological,51.51992176409351,Technologique,4
+BEL,environmental,93.42525631920623,Environnemental,5
+BEL,legal,79.90632808731115,Légal,6
+BEL,investment,67.88054809919016,Score d'investissement,7
+BEL,red_flags,0.0,Signaux d'alerte,8
+BEN,political,72.55811999488965,Politique,1
+BEN,economic,44.64604188982844,Économique,2
+BEN,social,23.118978467355827,Social,3
+BEN,technological,27.775369987827077,Technologique,4
+BEN,environmental,30.710607003626983,Environnemental,5
+BEN,legal,41.98070243206333,Légal,6
+BEN,investment,51.12457178949039,Score d'investissement,7
+BEN,red_flags,1.0,Signaux d'alerte,8
+BFA,political,48.788955497665164,Politique,1
+BFA,economic,41.53074014015758,Économique,2
+BFA,social,22.404491811995076,Social,3
+BFA,technological,2.996358113122875,Technologique,4
+BFA,environmental,48.30154642118089,Environnemental,5
+BFA,legal,36.46578796607825,Légal,6
+BFA,investment,43.97870258013429,Score d'investissement,7
+BFA,red_flags,0.0,Signaux d'alerte,8
+BGD,political,61.4643949594079,Politique,1
+BGD,economic,32.02425702563805,Économique,2
+BGD,social,60.70296246150135,Social,3
+BGD,technological,14.528717584769545,Technologique,4
+BGD,environmental,61.57080145639773,Environnemental,5
+BGD,legal,30.271947172339697,Légal,6
+BGD,investment,48.24188964861476,Score d'investissement,7
+BGD,red_flags,1.0,Signaux d'alerte,8
+BGR,political,77.47015248959582,Politique,1
+BGR,economic,30.283252322024666,Économique,2
+BGR,social,72.62429672555966,Social,3
+BGR,technological,15.703299114502434,Technologique,4
+BGR,environmental,86.72541218439042,Environnemental,5
+BGR,legal,47.07586245420001,Légal,6
+BGR,investment,59.651613266331296,Score d'investissement,7
+BGR,red_flags,0.0,Signaux d'alerte,8
+BHR,political,69.84216167288363,Politique,1
+BHR,economic,43.5051828246232,Économique,2
+BHR,social,84.07507375557091,Social,3
+BHR,technological,22.55768807470016,Technologique,4
+BHR,environmental,95.69328364431652,Environnemental,5
+BHR,legal,54.27776366697673,Légal,6
+BHR,investment,59.894067887223365,Score d'investissement,7
+BHR,red_flags,1.0,Signaux d'alerte,8
+BHS,political,76.65538323345258,Politique,1
+BHS,economic,24.581336464073654,Économique,2
+BHS,social,74.06508327812946,Social,3
+BHS,technological,28.09978950606456,Technologique,4
+BHS,environmental,96.56469075576801,Environnemental,5
+BHS,legal,64.03532722001614,Légal,6
+BHS,investment,69.1589866422245,Score d'investissement,7
+BHS,red_flags,2.0,Signaux d'alerte,8
+BIH,political,75.66888633731372,Politique,1
+BIH,economic,35.48336999709096,Économique,2
+BIH,social,69.55324013877548,Social,3
+BIH,technological,15.403282078941839,Technologique,4
+BIH,environmental,82.12219940438706,Environnemental,5
+BIH,legal,41.2370497778892,Légal,6
+BIH,investment,58.747123643700185,Score d'investissement,7
+BIH,red_flags,0.0,Signaux d'alerte,8
+BLR,political,71.12605398307011,Politique,1
+BLR,economic,38.06460979167562,Économique,2
+BLR,social,80.55344624227476,Social,3
+BLR,technological,30.752368952482872,Technologique,4
+BLR,environmental,89.88776944364045,Environnemental,5
+BLR,legal,26.599086377098935,Légal,6
+BLR,investment,59.46221202168238,Score d'investissement,7
+BLR,red_flags,0.0,Signaux d'alerte,8
+BLZ,political,86.00815347973334,Politique,1
+BLZ,economic,29.247923155612572,Économique,2
+BLZ,social,56.87176050763454,Social,3
+BLZ,technological,17.295873928475356,Technologique,4
+BLZ,environmental,85.74439253326759,Environnemental,5
+BLZ,legal,43.57356515282152,Légal,6
+BLZ,investment,63.13609421934895,Score d'investissement,7
+BLZ,red_flags,0.0,Signaux d'alerte,8
+BMU,political,85.06492542353061,Politique,1
+BMU,economic,37.1128041917346,Économique,2
+BMU,social,80.81818857868788,Social,3
+BMU,technological,16.721472694927034,Technologique,4
+BMU,environmental,98.5871737138505,Environnemental,5
+BMU,legal,73.22436257661816,Légal,6
+BMU,investment,63.6898863822131,Score d'investissement,7
+BMU,red_flags,0.0,Signaux d'alerte,8
+BOL,political,73.90157520832032,Politique,1
+BOL,economic,36.36291137446785,Économique,2
+BOL,social,65.32755378515753,Social,3
+BOL,technological,11.069300808332704,Technologique,4
+BOL,environmental,80.34384784529553,Environnemental,5
+BOL,legal,24.5977636025325,Légal,6
+BOL,investment,49.89038024095503,Score d'investissement,7
+BOL,red_flags,0.0,Signaux d'alerte,8
+BRA,political,74.38812931623143,Politique,1
+BRA,economic,33.6359034160419,Économique,2
+BRA,social,72.36940326929816,Social,3
+BRA,technological,18.734187198334336,Technologique,4
+BRA,environmental,82.30134433363364,Environnemental,5
+BRA,legal,39.49536708400686,Légal,6
+BRA,investment,54.15726206626097,Score d'investissement,7
+BRA,red_flags,1.0,Signaux d'alerte,8
+BRB,political,77.49633490543314,Politique,1
+BRB,economic,17.765582102440636,Économique,2
+BRB,social,68.79194630872483,Social,3
+BRB,technological,48.07362885033525,Technologique,4
+BRB,environmental,91.26313180877077,Environnemental,5
+BRB,legal,71.34054166296026,Légal,6
+BRB,investment,69.58942437302763,Score d'investissement,7
+BRB,red_flags,2.0,Signaux d'alerte,8
+BRN,political,81.86977639897071,Politique,1
+BRN,economic,40.35875325388299,Économique,2
+BRN,social,70.58709132539252,Social,3
+BRN,technological,10.135786432146896,Technologique,4
+BRN,environmental,86.91341235921492,Environnemental,5
+BRN,legal,65.22305848746863,Légal,6
+BRN,investment,73.47825917073291,Score d'investissement,7
+BRN,red_flags,0.0,Signaux d'alerte,8
+BTN,political,79.57033860155802,Politique,1
+BTN,economic,34.36214922347312,Économique,2
+BTN,social,55.77184097860379,Social,3
+BTN,technological,5.245681310702953,Technologique,4
+BTN,environmental,73.20406631410809,Environnemental,5
+BTN,legal,71.70818452749332,Légal,6
+BTN,investment,70.64809355765125,Score d'investissement,7
+BTN,red_flags,2.0,Signaux d'alerte,8
+BWA,political,86.0251088860777,Politique,1
+BWA,economic,28.96628569802485,Économique,2
+BWA,social,54.191290595426786,Social,3
+BWA,technological,13.36425732247109,Technologique,4
+BWA,environmental,70.59855560272216,Environnemental,5
+BWA,legal,59.667407403525694,Légal,6
+BWA,investment,65.86021332272789,Score d'investissement,7
+BWA,red_flags,1.0,Signaux d'alerte,8
+CAF,political,46.2205741550098,Politique,1
+CAF,economic,31.51387661662849,Économique,2
+CAF,social,10.346641074575064,Social,3
+CAF,technological,5.674259918601579,Technologique,4
+CAF,environmental,13.530655391120508,Environnemental,5
+CAF,legal,19.056491550504717,Légal,6
+CAF,investment,33.83222272995172,Score d'investissement,7
+CAF,red_flags,0.0,Signaux d'alerte,8
+CAN,political,92.49805376750352,Politique,1
+CAN,economic,37.60571228660966,Économique,2
+CAN,social,81.97490800567901,Social,3
+CAN,technological,76.37443623834557,Technologique,4
+CAN,environmental,94.23120801919214,Environnemental,5
+CAN,legal,83.44658021848335,Légal,6
+CAN,investment,68.27927591138622,Score d'investissement,7
+CAN,red_flags,0.0,Signaux d'alerte,8
+CHE,political,95.05321961575466,Politique,1
+CHE,economic,38.85521921526522,Économique,2
+CHE,social,87.4438584243181,Social,3
+CHE,technological,50.72226253194108,Technologique,4
+CHE,environmental,92.89602286629497,Environnemental,5
+CHE,legal,91.31990083199206,Légal,6
+CHE,investment,76.00388602106385,Score d'investissement,7
+CHE,red_flags,0.0,Signaux d'alerte,8
+CHI,economic,7.401791867677463,Économique,2
+CHI,social,82.51317293667793,Social,3
+CHI,environmental,100.0,Environnemental,5
+CHI,investment,45.31811546148765,Score d'investissement,7
+CHI,red_flags,0.0,Signaux d'alerte,8
+CHL,political,80.80017938682072,Politique,1
+CHL,economic,31.594001066048282,Économique,2
+CHL,social,74.02599331828374,Social,3
+CHL,technological,17.537818870024434,Technologique,4
+CHL,environmental,84.95703439139571,Environnemental,5
+CHL,legal,68.3536869763778,Légal,6
+CHL,investment,68.25997934657973,Score d'investissement,7
+CHL,red_flags,0.0,Signaux d'alerte,8
+CHN,political,78.4710189122413,Politique,1
+CHN,economic,44.1137648156299,Économique,2
+CHN,social,79.13984485961673,Social,3
+CHN,technological,40.55648443168555,Technologique,4
+CHN,environmental,83.35527426588982,Environnemental,5
+CHN,legal,42.15462576388693,Légal,6
+CHN,investment,58.88703239778077,Score d'investissement,7
+CHN,red_flags,0.0,Signaux d'alerte,8
+CIV,political,67.69472927278439,Politique,1
+CIV,economic,33.41512713019775,Économique,2
+CIV,social,33.37029033720348,Social,3
+CIV,technological,6.147562738056359,Technologique,4
+CIV,environmental,74.57515780845642,Environnemental,5
+CIV,legal,44.02802353242303,Légal,6
+CIV,investment,49.192245094919976,Score d'investissement,7
+CIV,red_flags,0.0,Signaux d'alerte,8
+CMR,political,59.990660890624305,Politique,1
+CMR,economic,31.198988040701543,Économique,2
+CMR,social,38.79687025757333,Social,3
+CMR,technological,12.971538472550042,Technologique,4
+CMR,environmental,54.288296453810815,Environnemental,5
+CMR,legal,27.04159148271029,Légal,6
+CMR,investment,40.72427801733552,Score d'investissement,7
+CMR,red_flags,0.0,Signaux d'alerte,8
+COD,political,49.29211280570969,Politique,1
+COD,economic,34.36880957178281,Économique,2
+COD,social,29.301589490574955,Social,3
+COD,technological,3.6920896586274816,Technologique,4
+COD,environmental,42.93577411508437,Environnemental,5
+COD,legal,17.28735619712629,Légal,6
+COD,investment,42.15047761365443,Score d'investissement,7
+COD,red_flags,0.0,Signaux d'alerte,8
+COG,political,70.06410141759706,Politique,1
+COG,economic,32.35655840044884,Économique,2
+COG,social,35.45472956697924,Social,3
+COG,technological,6.121999345517932,Technologique,4
+COG,environmental,33.04005840849481,Environnemental,5
+COG,legal,22.854174782495843,Légal,6
+COG,investment,50.01872647870511,Score d'investissement,7
+COG,red_flags,1.0,Signaux d'alerte,8
+COL,political,65.17293459062812,Politique,1
+COL,economic,33.91104042385029,Économique,2
+COL,social,70.93407434843061,Social,3
+COL,technological,25.27686914205664,Technologique,4
+COL,environmental,85.47806270400704,Environnemental,5
+COL,legal,43.52274947511127,Légal,6
+COL,investment,52.07963489997849,Score d'investissement,7
+COL,red_flags,1.0,Signaux d'alerte,8
+COM,political,41.566351037306134,Politique,1
+COM,economic,32.92735163790734,Économique,2
+COM,social,39.69348235676564,Social,3
+COM,technological,23.180156113336988,Technologique,4
+COM,environmental,91.2262156448203,Environnemental,5
+COM,legal,26.143790849673255,Légal,6
+COM,investment,48.5811740265249,Score d'investissement,7
+COM,red_flags,0.0,Signaux d'alerte,8
+CPV,political,88.7904861509558,Politique,1
+CPV,economic,26.555149741092247,Économique,2
+CPV,social,64.7681498180963,Social,3
+CPV,technological,7.621160941157309,Technologique,4
+CPV,environmental,82.51382727384262,Environnemental,5
+CPV,legal,65.85365853658537,Légal,6
+CPV,investment,68.32672077591636,Score d'investissement,7
+CPV,red_flags,0.0,Signaux d'alerte,8
+CRI,political,96.07346448552119,Politique,1
+CRI,economic,25.092181531294187,Économique,2
+CRI,social,74.67947586182993,Social,3
+CRI,technological,26.728176468664667,Technologique,4
+CRI,environmental,84.45682887430341,Environnemental,5
+CRI,legal,64.87010555032793,Légal,6
+CRI,investment,69.13554888092108,Score d'investissement,7
+CRI,red_flags,0.0,Signaux d'alerte,8
+CUB,political,65.82406180827233,Politique,1
+CUB,economic,32.688521384035305,Économique,2
+CUB,social,73.24483136348486,Social,3
+CUB,technological,16.516598774254888,Technologique,4
+CUB,environmental,83.13249343035463,Environnemental,5
+CUB,legal,39.625154104957,Légal,6
+CUB,investment,51.46058761441894,Score d'investissement,7
+CUB,red_flags,0.0,Signaux d'alerte,8
+CUW,economic,32.3349360587171,Économique,2
+CUW,social,70.15880986755384,Social,3
+CUW,technological,56.38987606400644,Technologique,4
+CUW,environmental,91.19581338599244,Environnemental,5
+CUW,investment,63.932883636552894,Score d'investissement,7
+CUW,red_flags,1.0,Signaux d'alerte,8
+CYM,political,86.5622048080868,Politique,1
+CYM,economic,36.16468708402189,Économique,2
+CYM,social,81.30374741070871,Social,3
+CYM,technological,86.69594344789343,Technologique,4
+CYM,environmental,100.0,Environnemental,5
+CYM,legal,74.10189901487418,Légal,6
+CYM,investment,70.2580115867926,Score d'investissement,7
+CYM,red_flags,1.0,Signaux d'alerte,8
+CYP,political,81.56109583211497,Politique,1
+CYP,economic,39.90909270863599,Économique,2
+CYP,social,84.2809530424298,Social,3
+CYP,technological,21.937927608390208,Technologique,4
+CYP,environmental,90.0307734062144,Environnemental,5
+CYP,legal,63.89811745362755,Légal,6
+CYP,investment,67.21899966424772,Score d'investissement,7
+CYP,red_flags,1.0,Signaux d'alerte,8
+CZE,political,89.42303666572326,Politique,1
+CZE,economic,36.43449986392735,Économique,2
+CZE,social,82.52007129690286,Social,3
+CZE,technological,28.827407804662613,Technologique,4
+CZE,environmental,91.42633678633747,Environnemental,5
+CZE,legal,72.74724868663978,Légal,6
+CZE,investment,69.39717521740023,Score d'investissement,7
+CZE,red_flags,0.0,Signaux d'alerte,8
+DEU,political,89.12181834056415,Politique,1
+DEU,economic,33.53721618053929,Économique,2
+DEU,social,82.45125559648298,Social,3
+DEU,technological,49.65156629546674,Technologique,4
+DEU,environmental,92.61237777240146,Environnemental,5
+DEU,legal,85.24453575296953,Légal,6
+DEU,investment,66.13682278150719,Score d'investissement,7
+DEU,red_flags,0.0,Signaux d'alerte,8
+DJI,political,59.6669693304469,Politique,1
+DJI,economic,27.473914324870506,Économique,2
+DJI,social,29.034871447072963,Social,3
+DJI,technological,4.529458749913127,Technologique,4
+DJI,environmental,63.56925058905099,Environnemental,5
+DJI,legal,28.514590662498996,Légal,6
+DJI,investment,56.25143952572418,Score d'investissement,7
+DJI,red_flags,1.0,Signaux d'alerte,8
+DMA,political,73.48663436914184,Politique,1
+DMA,economic,20.43308829904548,Économique,2
+DMA,social,63.869863013698634,Social,3
+DMA,technological,29.055106468172564,Technologique,4
+DMA,environmental,90.68971138048907,Environnemental,5
+DMA,legal,63.3435094314453,Légal,6
+DMA,investment,72.8183984280113,Score d'investissement,7
+DMA,red_flags,1.0,Signaux d'alerte,8
+DNK,political,91.62914290332783,Politique,1
+DNK,economic,36.83262493031666,Économique,2
+DNK,social,84.85208472169907,Social,3
+DNK,technological,48.74184719463991,Technologique,4
+DNK,environmental,92.03155524563535,Environnemental,5
+DNK,legal,99.15178369426147,Légal,6
+DNK,investment,74.76142555783201,Score d'investissement,7
+DNK,red_flags,0.0,Signaux d'alerte,8
+DOM,political,84.12216065370008,Politique,1
+DOM,economic,21.629228957337343,Économique,2
+DOM,social,67.0561643603289,Social,3
+DOM,technological,15.19319441622669,Technologique,4
+DOM,environmental,88.10094562832664,Environnemental,5
+DOM,legal,52.13738747989811,Légal,6
+DOM,investment,61.298909538197734,Score d'investissement,7
+DOM,red_flags,0.0,Signaux d'alerte,8
+DZA,political,50.087793813665535,Politique,1
+DZA,economic,40.871278194488376,Économique,2
+DZA,social,65.72710482143134,Social,3
+DZA,technological,23.918404372160527,Technologique,4
+DZA,environmental,85.84767718882857,Environnemental,5
+DZA,legal,31.268048179536002,Légal,6
+DZA,investment,51.68593484223446,Score d'investissement,7
+DZA,red_flags,0.0,Signaux d'alerte,8
+ECU,political,67.85990050111698,Politique,1
+ECU,economic,23.35422299006621,Économique,2
+ECU,social,68.57508484585175,Social,3
+ECU,technological,11.736009173239314,Technologique,4
+ECU,environmental,78.124138083554,Environnemental,5
+ECU,legal,32.24488077994818,Légal,6
+ECU,investment,50.09458738743828,Score d'investissement,7
+ECU,red_flags,0.0,Signaux d'alerte,8
+EGY,political,70.09625265481164,Politique,1
+EGY,economic,28.66956307991531,Économique,2
+EGY,social,60.71311649635891,Social,3
+EGY,technological,20.990526302079672,Technologique,4
+EGY,environmental,64.23695499687473,Environnemental,5
+EGY,legal,32.292834958387544,Légal,6
+EGY,investment,45.09904705570907,Score d'investissement,7
+EGY,red_flags,3.0,Signaux d'alerte,8
+ERI,political,8.26787748279977,Politique,1
+ERI,economic,5.334902076078729,Économique,2
+ERI,social,23.293186046068787,Social,3
+ERI,technological,8.463511880372998,Technologique,4
+ERI,environmental,61.28759539612814,Environnemental,5
+ERI,legal,6.097560975609756,Légal,6
+ERI,investment,40.87529325792664,Score d'investissement,7
+ERI,red_flags,1.0,Signaux d'alerte,8
+ESP,political,85.68667994689132,Politique,1
+ESP,economic,31.001916471873948,Économique,2
+ESP,social,74.04231200450081,Social,3
+ESP,technological,23.46335846556674,Technologique,4
+ESP,environmental,89.36695200648622,Environnemental,5
+ESP,legal,66.79306045572922,Légal,6
+ESP,investment,60.731472766056235,Score d'investissement,7
+ESP,red_flags,1.0,Signaux d'alerte,8
+EST,political,82.98316389590661,Politique,1
+EST,economic,34.145839044070385,Économique,2
+EST,social,76.51478278053419,Social,3
+EST,technological,28.90769424902994,Technologique,4
+EST,environmental,82.5066117287279,Environnemental,5
+EST,legal,84.2023096114223,Légal,6
+EST,investment,71.16878703009843,Score d'investissement,7
+EST,red_flags,0.0,Signaux d'alerte,8
+ETH,political,62.217859525739506,Politique,1
+ETH,economic,30.50523190045249,Économique,2
+ETH,social,28.628665386718616,Social,3
+ETH,technological,5.186469226938677,Technologique,4
+ETH,environmental,60.178977778579814,Environnemental,5
+ETH,legal,35.36585365853659,Légal,6
+ETH,investment,44.00506374773251,Score d'investissement,7
+ETH,red_flags,1.0,Signaux d'alerte,8
+FIN,political,92.60148777712331,Politique,1
+FIN,economic,34.448124734812914,Économique,2
+FIN,social,85.24854892521444,Social,3
+FIN,technological,48.70358686393893,Technologique,4
+FIN,environmental,95.77276393656433,Environnemental,5
+FIN,legal,97.4416936766865,Légal,6
+FIN,investment,71.79498583572814,Score d'investissement,7
+FIN,red_flags,0.0,Signaux d'alerte,8
+FJI,political,86.1896553756853,Politique,1
+FJI,economic,31.794141578519124,Économique,2
+FJI,social,58.73287671232876,Social,3
+FJI,technological,38.03955545533796,Technologique,4
+FJI,environmental,95.46519753946403,Environnemental,5
+FJI,legal,59.74079323785262,Légal,6
+FJI,investment,65.74022152464606,Score d'investissement,7
+FJI,red_flags,1.0,Signaux d'alerte,8
+FRA,political,85.84766734657012,Politique,1
+FRA,economic,34.728962541436935,Économique,2
+FRA,social,76.57990623090892,Social,3
+FRA,technological,34.26338370295593,Technologique,4
+FRA,environmental,91.4315754163998,Environnemental,5
+FRA,legal,75.66266270162232,Légal,6
+FRA,investment,62.28037929430895,Score d'investissement,7
+FRA,red_flags,0.0,Signaux d'alerte,8
+FRO,economic,28.62267593817789,Économique,2
+FRO,social,75.56188027910392,Social,3
+FRO,technological,29.41937806418228,Technologique,4
+FRO,environmental,100.0,Environnemental,5
+FRO,investment,49.77797947547691,Score d'investissement,7
+FRO,red_flags,0.0,Signaux d'alerte,8
+FSM,political,71.64730199540861,Politique,1
+FSM,economic,19.985747967842713,Économique,2
+FSM,social,43.39297445880973,Social,3
+FSM,technological,9.541955432713307,Technologique,4
+FSM,environmental,88.26638477801268,Environnemental,5
+FSM,legal,67.15730440803777,Légal,6
+FSM,investment,68.06223893473037,Score d'investissement,7
+FSM,red_flags,0.0,Signaux d'alerte,8
+GAB,political,70.89610071411752,Politique,1
+GAB,economic,29.375,Économique,2
+GAB,social,46.165027104182585,Social,3
+GAB,technological,15.177092004803844,Technologique,4
+GAB,environmental,70.780554457121,Environnemental,5
+GAB,legal,30.257073434826133,Légal,6
+GAB,investment,53.110460384345615,Score d'investissement,7
+GAB,red_flags,1.0,Signaux d'alerte,8
+GBR,political,83.6172962383156,Politique,1
+GBR,economic,26.076241922701627,Économique,2
+GBR,social,81.21905516369343,Social,3
+GBR,technological,58.40598840551156,Technologique,4
+GBR,environmental,88.3676202342671,Environnemental,5
+GBR,legal,82.22487106584866,Légal,6
+GBR,investment,61.82815473114878,Score d'investissement,7
+GBR,red_flags,1.0,Signaux d'alerte,8
+GEO,political,73.72647096733006,Politique,1
+GEO,economic,27.602821506251562,Économique,2
+GEO,social,66.86908388542611,Social,3
+GEO,technological,31.606275028820143,Technologique,4
+GEO,environmental,85.68955388369515,Environnemental,5
+GEO,legal,55.881374014176444,Légal,6
+GEO,investment,62.61688192774108,Score d'investissement,7
+GEO,red_flags,1.0,Signaux d'alerte,8
+GHA,political,81.06943833073593,Politique,1
+GHA,economic,21.880285559189783,Économique,2
+GHA,social,45.18988424330538,Social,3
+GHA,technological,8.927379469471207,Technologique,4
+GHA,environmental,78.24445741600331,Environnemental,5
+GHA,legal,47.41285291526154,Légal,6
+GHA,investment,56.70166275582239,Score d'investissement,7
+GHA,red_flags,1.0,Signaux d'alerte,8
+GIB,economic,0.0005315369414115186,Économique,2
+GIB,social,76.07418288652221,Social,3
+GIB,technological,96.08962192594896,Technologique,4
+GIB,environmental,86.5552814657489,Environnemental,5
+GIB,investment,98.04481096297448,Score d'investissement,7
+GIB,red_flags,0.0,Signaux d'alerte,8
+GIN,political,57.00925496947824,Politique,1
+GIN,economic,31.884991349480963,Économique,2
+GIN,social,20.11770274839555,Social,3
+GIN,technological,19.51761597678861,Technologique,4
+GIN,environmental,51.162790697674424,Environnemental,5
+GIN,legal,27.242474698860352,Légal,6
+GIN,investment,44.044814722048045,Score d'investissement,7
+GIN,red_flags,0.0,Signaux d'alerte,8
+GMB,political,79.61684982103378,Politique,1
+GMB,economic,43.7300365720121,Économique,2
+GMB,social,40.56429682852231,Social,3
+GMB,technological,3.914233626230411,Technologique,4
+GMB,environmental,65.48426169219357,Environnemental,5
+GMB,legal,40.48222424180976,Légal,6
+GMB,investment,53.300633626551985,Score d'investissement,7
+GMB,red_flags,1.0,Signaux d'alerte,8
+GNB,political,68.75491380973186,Politique,1
+GNB,economic,26.455363714601898,Économique,2
+GNB,social,36.45740086629734,Social,3
+GNB,technological,13.826028902016812,Technologique,4
+GNB,environmental,40.486257928118405,Environnemental,5
+GNB,legal,16.32597043913052,Légal,6
+GNB,investment,43.21226958060741,Score d'investissement,7
+GNB,red_flags,1.0,Signaux d'alerte,8
+GNQ,political,74.21780031584626,Politique,1
+GNQ,economic,21.71069479908607,Économique,2
+GNQ,social,48.972602739726035,Social,3
+GNQ,technological,10.831158132499889,Technologique,4
+GNQ,environmental,63.107822410147996,Environnemental,5
+GNQ,legal,14.518073586879055,Légal,6
+GNQ,investment,48.08044883868572,Score d'investissement,7
+GNQ,red_flags,0.0,Signaux d'alerte,8
+GRC,political,77.90884235874398,Politique,1
+GRC,economic,27.74803914064097,Économique,2
+GRC,social,72.14586024934016,Social,3
+GRC,technological,29.136320964874102,Technologique,4
+GRC,environmental,86.17210429793015,Environnemental,5
+GRC,legal,56.07560873603974,Légal,6
+GRC,investment,61.51970741877473,Score d'investissement,7
+GRC,red_flags,1.0,Signaux d'alerte,8
+GRD,political,71.19087144715357,Politique,1
+GRD,economic,21.472454576057974,Économique,2
+GRD,social,59.24398542888909,Social,3
+GRD,technological,38.29624592440102,Technologique,4
+GRD,environmental,91.14676251597945,Environnemental,5
+GRD,legal,58.54235480073292,Légal,6
+GRD,investment,71.44435892700776,Score d'investissement,7
+GRD,red_flags,1.0,Signaux d'alerte,8
+GRL,political,86.70678880666343,Politique,1
+GRL,economic,25.816185827282425,Économique,2
+GRL,social,58.481343027662916,Social,3
+GRL,technological,26.524399037780206,Technologique,4
+GRL,environmental,100.0,Environnemental,5
+GRL,legal,88.34052159265926,Légal,6
+GRL,investment,62.76373688767093,Score d'investissement,7
+GRL,red_flags,0.0,Signaux d'alerte,8
+GTM,political,76.7574882369495,Politique,1
+GTM,economic,38.26584883283343,Économique,2
+GTM,social,52.69252430682037,Social,3
+GTM,technological,9.587114539769608,Technologique,4
+GTM,environmental,76.10597823929528,Environnemental,5
+GTM,legal,30.150962309719397,Légal,6
+GTM,investment,55.14103484122306,Score d'investissement,7
+GTM,red_flags,0.0,Signaux d'alerte,8
+GUM,political,83.46668352818273,Politique,1
+GUM,economic,16.891742295814012,Économique,2
+GUM,social,77.55619877277266,Social,3
+GUM,technological,5.948331317705787,Technologique,4
+GUM,environmental,99.13567917363144,Environnemental,5
+GUM,legal,76.00437332371645,Légal,6
+GUM,investment,61.8855936522586,Score d'investissement,7
+GUM,red_flags,0.0,Signaux d'alerte,8
+GUY,political,79.8288621629841,Politique,1
+GUY,economic,44.83909733811821,Économique,2
+GUY,social,65.97224234346479,Social,3
+GUY,technological,27.574009840883623,Technologique,4
+GUY,environmental,85.57330265883473,Environnemental,5
+GUY,legal,44.964878996312656,Légal,6
+GUY,investment,73.66649526063512,Score d'investissement,7
+GUY,red_flags,0.0,Signaux d'alerte,8
+HKG,political,80.85589650541165,Politique,1
+HKG,economic,37.042613223528086,Économique,2
+HKG,social,89.8702797818711,Social,3
+HKG,technological,88.36276677146813,Technologique,4
+HKG,environmental,93.41313440182908,Environnemental,5
+HKG,legal,80.48780487804879,Légal,6
+HKG,investment,77.98474394612788,Score d'investissement,7
+HKG,red_flags,0.0,Signaux d'alerte,8
+HND,political,70.37249746086263,Politique,1
+HND,economic,33.47085440511046,Économique,2
+HND,social,52.696177704563155,Social,3
+HND,technological,6.009588433058398,Technologique,4
+HND,environmental,60.492999617858835,Environnemental,5
+HND,legal,35.46142726922131,Légal,6
+HND,investment,50.694262104121755,Score d'investissement,7
+HND,red_flags,0.0,Signaux d'alerte,8
+HRV,political,85.48576445493303,Politique,1
+HRV,economic,28.79640702085916,Économique,2
+HRV,social,76.89002762550265,Social,3
+HRV,technological,21.769140982365375,Technologique,4
+HRV,environmental,83.6174426603486,Environnemental,5
+HRV,legal,55.4311689340766,Légal,6
+HRV,investment,64.10884621113078,Score d'investissement,7
+HRV,red_flags,0.0,Signaux d'alerte,8
+HTI,political,65.70854862541464,Politique,1
+HTI,economic,34.939160488704246,Économique,2
+HTI,social,45.28374873986544,Social,3
+HTI,technological,21.448625063542227,Technologique,4
+HTI,environmental,63.194667128362944,Environnemental,5
+HTI,legal,14.285714285714285,Légal,6
+HTI,investment,35.84534025896181,Score d'investissement,7
+HTI,red_flags,1.0,Signaux d'alerte,8
+HUN,political,83.528467979991,Politique,1
+HUN,economic,35.16524382628223,Économique,2
+HUN,social,75.41528239202657,Social,3
+HUN,technological,26.395766750600103,Technologique,4
+HUN,environmental,88.63195030139049,Environnemental,5
+HUN,legal,52.65194796481847,Légal,6
+HUN,investment,63.24122132255838,Score d'investissement,7
+HUN,red_flags,1.0,Signaux d'alerte,8
+IDN,political,73.34808010887184,Politique,1
+IDN,economic,36.30482151209552,Économique,2
+IDN,social,69.81581727368672,Social,3
+IDN,technological,10.18558808196252,Technologique,4
+IDN,environmental,86.08459700024038,Environnemental,5
+IDN,legal,47.70735150560926,Légal,6
+IDN,investment,55.145348264235416,Score d'investissement,7
+IDN,red_flags,0.0,Signaux d'alerte,8
+IMN,economic,6.064782908339076,Économique,2
+IMN,social,82.33565919941242,Social,3
+IMN,environmental,100.0,Environnemental,5
+IMN,investment,40.9261673307204,Score d'investissement,7
+IMN,red_flags,0.0,Signaux d'alerte,8
+IND,political,73.50186240319644,Politique,1
+IND,economic,41.808621216563715,Économique,2
+IND,social,61.70745976491215,Social,3
+IND,technological,10.447098881821134,Technologique,4
+IND,environmental,63.499345385294184,Environnemental,5
+IND,legal,47.72958446516327,Légal,6
+IND,investment,55.13339404029418,Score d'investissement,7
+IND,red_flags,0.0,Signaux d'alerte,8
+IRL,political,93.19829558657835,Politique,1
+IRL,economic,41.1452276024182,Économique,2
+IRL,social,86.79684112321459,Social,3
+IRL,technological,58.01631083788044,Technologique,4
+IRL,environmental,90.68483597703442,Environnemental,5
+IRL,legal,86.62674635495992,Légal,6
+IRL,investment,74.73839372640523,Score d'investissement,7
+IRL,red_flags,0.0,Signaux d'alerte,8
+IRN,political,54.733138022894636,Politique,1
+IRN,economic,44.07008877933374,Économique,2
+IRN,social,71.44645374266562,Social,3
+IRN,technological,24.569203261607868,Technologique,4
+IRN,environmental,73.67313922783651,Environnemental,5
+IRN,legal,18.23736970085037,Légal,6
+IRN,investment,44.25904185510201,Score d'investissement,7
+IRN,red_flags,1.0,Signaux d'alerte,8
+IRQ,political,57.04689550978139,Politique,1
+IRQ,economic,35.16292527917034,Économique,2
+IRQ,social,55.831397903458694,Social,3
+IRQ,technological,14.743365241897061,Technologique,4
+IRQ,environmental,32.18642028325659,Environnemental,5
+IRQ,legal,23.56657402887859,Légal,6
+IRQ,investment,46.330945653308774,Score d'investissement,7
+IRQ,red_flags,1.0,Signaux d'alerte,8
+ISL,political,95.40524320381661,Politique,1
+ISL,economic,31.058774742068852,Économique,2
+ISL,social,88.97678146722205,Social,3
+ISL,technological,63.10834387843147,Technologique,4
+ISL,environmental,96.21547971169655,Environnemental,5
+ISL,legal,86.52362105170685,Légal,6
+ISL,investment,70.61569156146142,Score d'investissement,7
+ISL,red_flags,1.0,Signaux d'alerte,8
+ISR,political,67.23851713273619,Politique,1
+ISR,economic,35.711097820927726,Économique,2
+ISR,social,77.54604591642419,Social,3
+ISR,technological,69.74306371968304,Technologique,4
+ISR,environmental,86.01700530730531,Environnemental,5
+ISR,legal,68.02966146513496,Légal,6
+ISR,investment,55.8475422408068,Score d'investissement,7
+ISR,red_flags,0.0,Signaux d'alerte,8
+ITA,political,82.72584598683265,Politique,1
+ITA,economic,32.98015021790389,Économique,2
+ITA,social,71.81271884455893,Social,3
+ITA,technological,21.6609356762043,Technologique,4
+ITA,environmental,88.3796485405687,Environnemental,5
+ITA,legal,62.74413662083761,Légal,6
+ITA,investment,62.34565417913714,Score d'investissement,7
+ITA,red_flags,0.0,Signaux d'alerte,8
+JAM,political,82.44188133992492,Politique,1
+JAM,economic,33.89909995570406,Économique,2
+JAM,social,54.56990598513478,Social,3
+JAM,technological,21.722982763440143,Technologique,4
+JAM,environmental,69.4350920958615,Environnemental,5
+JAM,legal,47.984862477493735,Légal,6
+JAM,investment,63.1049444179107,Score d'investissement,7
+JAM,red_flags,1.0,Signaux d'alerte,8
+JOR,political,62.514344234355136,Politique,1
+JOR,economic,37.47615149144253,Économique,2
+JOR,social,61.19944394636923,Social,3
+JOR,technological,12.604618841486074,Technologique,4
+JOR,environmental,76.54113034522389,Environnemental,5
+JOR,legal,51.85572130995848,Légal,6
+JOR,investment,58.70795843891889,Score d'investissement,7
+JOR,red_flags,3.0,Signaux d'alerte,8
+JPN,political,94.47156184478432,Politique,1
+JPN,economic,34.057857423348935,Économique,2
+JPN,social,90.2095791790092,Social,3
+JPN,technological,54.184043660683315,Technologique,4
+JPN,environmental,91.75020903741088,Environnemental,5
+JPN,legal,79.38637161998763,Légal,6
+JPN,investment,68.66097909810556,Score d'investissement,7
+JPN,red_flags,0.0,Signaux d'alerte,8
+KAZ,political,76.63071844112135,Politique,1
+KAZ,economic,36.773398664547045,Économique,2
+KAZ,social,69.66392632439727,Social,3
+KAZ,technological,27.508496087933576,Technologique,4
+KAZ,environmental,84.85954616159589,Environnemental,5
+KAZ,legal,41.08696421503292,Légal,6
+KAZ,investment,61.715719430061775,Score d'investissement,7
+KAZ,red_flags,0.0,Signaux d'alerte,8
+KEN,political,68.80042707536636,Politique,1
+KEN,economic,23.49046746248013,Économique,2
+KEN,social,52.81421621343579,Social,3
+KEN,technological,16.383009171929228,Technologique,4
+KEN,environmental,66.7867128524295,Environnemental,5
+KEN,legal,41.262981787965884,Légal,6
+KEN,investment,44.131966839403354,Score d'investissement,7
+KEN,red_flags,0.0,Signaux d'alerte,8
+KGZ,political,67.37681879026168,Politique,1
+KGZ,economic,35.54917690257381,Économique,2
+KGZ,social,59.14555432215896,Social,3
+KGZ,technological,13.420268702749555,Technologique,4
+KGZ,environmental,75.99972928944933,Environnemental,5
+KGZ,legal,33.11546840958604,Légal,6
+KGZ,investment,59.75298561974287,Score d'investissement,7
+KGZ,red_flags,1.0,Signaux d'alerte,8
+KHM,political,72.93697771787835,Politique,1
+KHM,economic,41.44086892793602,Économique,2
+KHM,social,53.30334324075168,Social,3
+KHM,technological,7.4457693673684915,Technologique,4
+KHM,environmental,83.37923554111342,Environnemental,5
+KHM,legal,21.333333333333332,Légal,6
+KHM,investment,59.12228701773139,Score d'investissement,7
+KHM,red_flags,0.0,Signaux d'alerte,8
+KIR,political,65.61398041885984,Politique,1
+KIR,economic,34.96652872766,Économique,2
+KIR,social,53.32354021300036,Social,3
+KIR,technological,3.0062317636063765,Technologique,4
+KIR,environmental,97.73332164169679,Environnemental,5
+KIR,legal,63.785788446402634,Légal,6
+KIR,investment,68.4166157001804,Score d'investissement,7
+KIR,red_flags,1.0,Signaux d'alerte,8
+KNA,political,75.63267758625305,Politique,1
+KNA,economic,27.883205898136374,Économique,2
+KNA,social,77.3972602739726,Social,3
+KNA,technological,65.46216245254016,Technologique,4
+KNA,environmental,96.59145726828005,Environnemental,5
+KNA,legal,61.08781745708447,Légal,6
+KNA,investment,68.66818633759418,Score d'investissement,7
+KNA,red_flags,1.0,Signaux d'alerte,8
+KOR,political,81.65073025295293,Politique,1
+KOR,economic,37.966229970053654,Économique,2
+KOR,social,84.46670929670734,Social,3
+KOR,technological,77.87990157418216,Technologique,4
+KOR,environmental,88.11348857370598,Environnemental,5
+KOR,legal,70.61795891079173,Légal,6
+KOR,investment,67.8750000775622,Score d'investissement,7
+KOR,red_flags,0.0,Signaux d'alerte,8
+KWT,political,75.21255775751244,Politique,1
+KWT,economic,33.602299538968026,Économique,2
+KWT,social,80.61311643430614,Social,3
+KWT,technological,11.926688847929945,Technologique,4
+KWT,environmental,68.34280749354281,Environnemental,5
+KWT,legal,49.42144703769939,Légal,6
+KWT,investment,61.5094982815929,Score d'investissement,7
+KWT,red_flags,0.0,Signaux d'alerte,8
+LAO,political,86.20920232802031,Politique,1
+LAO,economic,38.12042310821806,Économique,2
+LAO,social,53.90103553248964,Social,3
+LAO,technological,9.388646161590732,Technologique,4
+LAO,environmental,84.16693668378421,Environnemental,5
+LAO,legal,34.01925416341626,Légal,6
+LAO,investment,54.9502576658866,Score d'investissement,7
+LAO,red_flags,1.0,Signaux d'alerte,8
+LBN,political,50.284432504734156,Politique,1
+LBN,economic,23.137889625013315,Économique,2
+LBN,social,65.69221547495788,Social,3
+LBN,technological,11.958498974639266,Technologique,4
+LBN,environmental,78.98945606457279,Environnemental,5
+LBN,legal,21.83394470626011,Légal,6
+LBN,investment,39.913834721909936,Score d'investissement,7
+LBN,red_flags,2.0,Signaux d'alerte,8
+LBR,political,75.84790430489444,Politique,1
+LBR,economic,38.2501332204054,Économique,2
+LBR,social,24.839500870250102,Social,3
+LBR,technological,4.426122120184103,Technologique,4
+LBR,environmental,31.183932346723047,Environnemental,5
+LBR,legal,29.701042787024473,Légal,6
+LBR,investment,50.06690183482762,Score d'investissement,7
+LBR,red_flags,0.0,Signaux d'alerte,8
+LBY,political,53.36181795365549,Politique,1
+LBY,economic,37.17208614214355,Économique,2
+LBY,social,54.381217416203256,Social,3
+LBY,technological,21.513154807010427,Technologique,4
+LBY,environmental,71.6169308785702,Environnemental,5
+LBY,legal,12.065095810097045,Légal,6
+LBY,investment,43.13149704597017,Score d'investissement,7
+LBY,red_flags,1.0,Signaux d'alerte,8
+LCA,political,72.25196253329871,Politique,1
+LCA,economic,18.377307145613937,Économique,2
+LCA,social,60.08132956270351,Social,3
+LCA,technological,25.548762296083936,Technologique,4
+LCA,environmental,95.85873072204227,Environnemental,5
+LCA,legal,62.19512195121951,Légal,6
+LCA,investment,71.32165785945494,Score d'investissement,7
+LCA,red_flags,0.0,Signaux d'alerte,8
+LIE,political,94.47180895489107,Politique,1
+LIE,economic,22.615552487929655,Économique,2
+LIE,social,82.40243811848558,Social,3
+LIE,technological,94.69935960124924,Technologique,4
+LIE,environmental,100.0,Environnemental,5
+LIE,legal,87.88147532561081,Légal,6
+LIE,investment,80.11127390912345,Score d'investissement,7
+LIE,red_flags,0.0,Signaux d'alerte,8
+LKA,political,71.44798150695284,Politique,1
+LKA,economic,26.297772771542483,Économique,2
+LKA,social,64.26396138244338,Social,3
+LKA,technological,15.209340009125306,Technologique,4
+LKA,environmental,82.52921391611387,Environnemental,5
+LKA,legal,41.04456047343309,Légal,6
+LKA,investment,53.85344364639168,Score d'investissement,7
+LKA,red_flags,1.0,Signaux d'alerte,8
+LSO,political,77.33445089075376,Politique,1
+LSO,economic,42.11081229974666,Économique,2
+LSO,social,37.93758610178119,Social,3
+LSO,technological,1.394996687592669,Technologique,4
+LSO,environmental,58.35095137420719,Environnemental,5
+LSO,legal,40.25300946168869,Légal,6
+LSO,investment,60.23805131669794,Score d'investissement,7
+LSO,red_flags,1.0,Signaux d'alerte,8
+LTU,political,84.49159950200729,Politique,1
+LTU,economic,38.372733549772754,Économique,2
+LTU,social,75.66595467655276,Social,3
+LTU,technological,20.423403312859797,Technologique,4
+LTU,environmental,87.50106155638892,Environnemental,5
+LTU,legal,73.48496133365636,Légal,6
+LTU,investment,70.03703947691349,Score d'investissement,7
+LTU,red_flags,0.0,Signaux d'alerte,8
+LUX,political,96.6542591539419,Politique,1
+LUX,economic,36.93346135848273,Économique,2
+LUX,social,81.83293251818155,Social,3
+LUX,technological,33.7674357606306,Technologique,4
+LUX,environmental,94.56225540190772,Environnemental,5
+LUX,legal,92.75623438546069,Légal,6
+LUX,investment,80.80452441076254,Score d'investissement,7
+LUX,red_flags,0.0,Signaux d'alerte,8
+LVA,political,83.08046932526965,Politique,1
+LVA,economic,33.6155310490411,Économique,2
+LVA,social,74.39313770278615,Social,3
+LVA,technological,20.450808290529118,Technologique,4
+LVA,environmental,90.07117425690984,Environnemental,5
+LVA,legal,70.79556812757795,Légal,6
+LVA,investment,67.57662535283454,Score d'investissement,7
+LVA,red_flags,0.0,Signaux d'alerte,8
+MAC,political,80.5218001014728,Politique,1
+MAC,economic,45.675326620254495,Économique,2
+MAC,social,90.8930249327029,Social,3
+MAC,technological,41.97467495401471,Technologique,4
+MAC,environmental,100.0,Environnemental,5
+MAC,legal,66.8028711434886,Légal,6
+MAC,investment,70.73438627423234,Score d'investissement,7
+MAC,red_flags,0.0,Signaux d'alerte,8
+MAF,economic,4.788382743330228,Économique,2
+MAF,social,80.98361684765553,Social,3
+MAF,environmental,100.0,Environnemental,5
+MAF,investment,55.214128677961774,Score d'investissement,7
+MAF,red_flags,0.0,Signaux d'alerte,8
+MAR,political,66.78791361012077,Politique,1
+MAR,economic,33.179864850722296,Économique,2
+MAR,social,55.77382776845925,Social,3
+MAR,technological,16.385739739203103,Technologique,4
+MAR,environmental,77.24086993882435,Environnemental,5
+MAR,legal,39.0861950856676,Légal,6
+MAR,investment,57.18996593090105,Score d'investissement,7
+MAR,red_flags,0.0,Signaux d'alerte,8
+MCO,political,91.37437812497048,Politique,1
+MCO,economic,30.474060566542825,Économique,2
+MCO,social,99.3875765529309,Social,3
+MCO,technological,12.819809384883838,Technologique,4
+MCO,environmental,95.41015483681544,Environnemental,5
+MCO,legal,78.92391197238257,Légal,6
+MCO,investment,78.57819056726562,Score d'investissement,7
+MCO,red_flags,0.0,Signaux d'alerte,8
+MDA,political,76.2189529312608,Politique,1
+MDA,economic,27.099445477686885,Économique,2
+MDA,social,74.39482433886009,Social,3
+MDA,technological,15.18869233090436,Technologique,4
+MDA,environmental,85.85295699895997,Environnemental,5
+MDA,legal,48.96901365238979,Légal,6
+MDA,investment,57.77533827665767,Score d'investissement,7
+MDA,red_flags,1.0,Signaux d'alerte,8
+MDG,political,70.78455645960248,Politique,1
+MDG,economic,32.820637836193654,Économique,2
+MDG,social,25.020678807644188,Social,3
+MDG,technological,1.1211400578108133,Technologique,4
+MDG,environmental,64.54383095379738,Environnemental,5
+MDG,legal,31.46412421747285,Légal,6
+MDG,investment,44.40113766055112,Score d'investissement,7
+MDG,red_flags,0.0,Signaux d'alerte,8
+MDV,political,54.203169032963174,Politique,1
+MDV,economic,33.24033309198856,Économique,2
+MDV,social,72.29700709797007,Social,3
+MDV,technological,35.290290968100265,Technologique,4
+MDV,environmental,91.0234367112526,Environnemental,5
+MDV,legal,42.66543952704699,Légal,6
+MDV,investment,60.93874436481948,Score d'investissement,7
+MDV,red_flags,1.0,Signaux d'alerte,8
+MEX,political,70.47098416352682,Politique,1
+MEX,economic,28.56406518386748,Économique,2
+MEX,social,66.97343638829581,Social,3
+MEX,technological,22.57136455847639,Technologique,4
+MEX,environmental,83.83472437463996,Environnemental,5
+MEX,legal,36.23856385162338,Légal,6
+MEX,investment,53.844458238780255,Score d'investissement,7
+MEX,red_flags,0.0,Signaux d'alerte,8
+MHL,political,68.29880720300375,Politique,1
+MHL,economic,39.23297554435557,Économique,2
+MHL,social,59.07534246575342,Social,3
+MHL,technological,7.227310862232169,Technologique,4
+MHL,environmental,97.35854160117195,Environnemental,5
+MHL,legal,63.51290195649919,Légal,6
+MHL,investment,63.413841592176055,Score d'investissement,7
+MHL,red_flags,0.0,Signaux d'alerte,8
+MKD,political,79.43720023762005,Politique,1
+MKD,economic,33.949960074527546,Économique,2
+MKD,social,64.64343053861406,Social,3
+MKD,technological,18.464884270845918,Technologique,4
+MKD,environmental,77.71334351031366,Environnemental,5
+MKD,legal,52.832251812279466,Légal,6
+MKD,investment,61.43484019482496,Score d'investissement,7
+MKD,red_flags,0.0,Signaux d'alerte,8
+MLI,political,42.55254104525938,Politique,1
+MLI,economic,30.910300771892462,Économique,2
+MLI,social,22.676964310501084,Social,3
+MLI,technological,7.412872222877747,Technologique,4
+MLI,environmental,46.61733615221988,Environnemental,5
+MLI,legal,28.23622667672528,Légal,6
+MLI,investment,36.11941057390104,Score d'investissement,7
+MLI,red_flags,0.0,Signaux d'alerte,8
+MLT,political,90.88112058808315,Politique,1
+MLT,economic,43.5986348253098,Économique,2
+MLT,social,88.70904327043105,Social,3
+MLT,technological,52.826779275355996,Technologique,4
+MLT,environmental,87.17903800706449,Environnemental,5
+MLT,legal,57.88671701794481,Légal,6
+MLT,investment,70.75840663866194,Score d'investissement,7
+MLT,red_flags,0.0,Signaux d'alerte,8
+MMR,political,23.17713140705794,Politique,1
+MMR,economic,29.7,Économique,2
+MMR,social,56.540142304242735,Social,3
+MMR,technological,6.080125944710862,Technologique,4
+MMR,environmental,73.8897800359738,Environnemental,5
+MMR,legal,14.285714285714285,Légal,6
+MMR,investment,40.427265814498995,Score d'investissement,7
+MMR,red_flags,0.0,Signaux d'alerte,8
+MNE,political,80.67797811608185,Politique,1
+MNE,economic,25.84340932407121,Économique,2
+MNE,social,72.17287975503115,Social,3
+MNE,technological,34.16633027252817,Technologique,4
+MNE,environmental,81.32298548173705,Environnemental,5
+MNE,legal,50.461177757574035,Légal,6
+MNE,investment,61.660395714449635,Score d'investissement,7
+MNE,red_flags,1.0,Signaux d'alerte,8
+MNG,political,85.90131029349234,Politique,1
+MNG,economic,38.22407716460456,Économique,2
+MNG,social,65.37494159901414,Social,3
+MNG,technological,28.348200323331273,Technologique,4
+MNG,environmental,70.04670698613668,Environnemental,5
+MNG,legal,48.564987422387,Légal,6
+MNG,investment,64.20012142974028,Score d'investissement,7
+MNG,red_flags,1.0,Signaux d'alerte,8
+MNP,economic,10.402612878757424,Économique,2
+MNP,social,76.30406126420188,Social,3
+MNP,technological,26.85310664034673,Technologique,4
+MNP,environmental,99.50910663713934,Environnemental,5
+MNP,investment,48.76849055396434,Score d'investissement,7
+MNP,red_flags,0.0,Signaux d'alerte,8
+MOZ,political,60.387482205950406,Politique,1
+MOZ,economic,33.730601660728226,Économique,2
+MOZ,social,29.41486042185203,Social,3
+MOZ,technological,4.244770585196354,Technologique,4
+MOZ,environmental,54.95301081651623,Environnemental,5
+MOZ,legal,28.57142857142857,Légal,6
+MOZ,investment,40.896266631674244,Score d'investissement,7
+MOZ,red_flags,2.0,Signaux d'alerte,8
+MRT,political,62.47500390283288,Politique,1
+MRT,economic,39.28894203147534,Économique,2
+MRT,social,40.49832517937981,Social,3
+MRT,technological,10.502458383144821,Technologique,4
+MRT,environmental,49.47145877378436,Environnemental,5
+MRT,legal,32.71496259523201,Légal,6
+MRT,investment,48.27554713677722,Score d'investissement,7
+MRT,red_flags,1.0,Signaux d'alerte,8
+MUS,political,91.39681362462187,Politique,1
+MUS,economic,37.46192634284245,Économique,2
+MUS,social,64.31838663810969,Social,3
+MUS,technological,25.01337375385827,Technologique,4
+MUS,environmental,89.66794296598808,Environnemental,5
+MUS,legal,62.88746270976348,Légal,6
+MUS,investment,67.14967437672762,Score d'investissement,7
+MUS,red_flags,1.0,Signaux d'alerte,8
+MWI,political,74.02912515575053,Politique,1
+MWI,economic,25.912626527279915,Économique,2
+MWI,social,41.96747317127155,Social,3
+MWI,technological,2.5864828455077196,Technologique,4
+MWI,environmental,10.782241014799155,Environnemental,5
+MWI,legal,36.273238650490796,Légal,6
+MWI,investment,45.13886441720097,Score d'investissement,7
+MWI,red_flags,2.0,Signaux d'alerte,8
+MYS,political,81.17501147776356,Politique,1
+MYS,economic,39.906984286340176,Économique,2
+MYS,social,72.32961520776733,Social,3
+MYS,technological,24.32993862319723,Technologique,4
+MYS,environmental,87.78843259029831,Environnemental,5
+MYS,legal,56.40628482102961,Légal,6
+MYS,investment,66.08025896342515,Score d'investissement,7
+MYS,red_flags,0.0,Signaux d'alerte,8
+NAM,political,81.15325322928992,Politique,1
+NAM,economic,31.889039384098915,Économique,2
+NAM,social,46.15077790818548,Social,3
+NAM,technological,8.666573137170955,Technologique,4
+NAM,environmental,63.99812092559281,Environnemental,5
+NAM,legal,57.728667311064186,Légal,6
+NAM,investment,64.21248456209489,Score d'investissement,7
+NAM,red_flags,2.0,Signaux d'alerte,8
+NCL,political,68.94196675770775,Politique,1
+NCL,economic,30.007565222292655,Économique,2
+NCL,social,66.17528362849194,Social,3
+NCL,technological,29.024324855193974,Technologique,4
+NCL,environmental,71.00881240613069,Environnemental,5
+NCL,legal,58.21958608848543,Légal,6
+NCL,investment,54.6723145576098,Score d'investissement,7
+NCL,red_flags,1.0,Signaux d'alerte,8
+NER,political,48.471605044425935,Politique,1
+NER,economic,22.912499999999998,Économique,2
+NER,social,4.797591653782997,Social,3
+NER,technological,2.138526208248017,Technologique,4
+NER,environmental,28.441199801100165,Environnemental,5
+NER,legal,32.06232662768427,Légal,6
+NER,investment,37.992053362074955,Score d'investissement,7
+NER,red_flags,1.0,Signaux d'alerte,8
+NGA,political,60.72748795876877,Politique,1
+NGA,economic,41.57352183327466,Économique,2
+NGA,social,36.53619998277705,Social,3
+NGA,technological,4.416706179999349,Technologique,4
+NGA,environmental,49.97665429947028,Environnemental,5
+NGA,legal,29.11464447128657,Légal,6
+NGA,investment,40.300713157960935,Score d'investissement,7
+NGA,red_flags,1.0,Signaux d'alerte,8
+NIC,political,78.18808281120636,Politique,1
+NIC,economic,37.99574128293851,Économique,2
+NIC,social,54.45205479452054,Social,3
+NIC,technological,10.270032810552799,Technologique,4
+NIC,environmental,69.37519070809557,Environnemental,5
+NIC,legal,14.548777482732667,Légal,6
+NIC,investment,51.67572921346425,Score d'investissement,7
+NIC,red_flags,0.0,Signaux d'alerte,8
+NLD,political,91.48251963946747,Politique,1
+NLD,economic,42.51899768471561,Économique,2
+NLD,social,92.07213629856912,Social,3
+NLD,technological,36.19693044942408,Technologique,4
+NLD,environmental,93.76776720728326,Environnemental,5
+NLD,legal,89.79868595336988,Légal,6
+NLD,investment,71.61004744179924,Score d'investissement,7
+NLD,red_flags,0.0,Signaux d'alerte,8
+NOR,political,91.88266823250653,Politique,1
+NOR,economic,43.03188095219156,Économique,2
+NOR,social,84.57353849388329,Social,3
+NOR,technological,41.09125941738023,Technologique,4
+NOR,environmental,94.27893120222632,Environnemental,5
+NOR,legal,90.95748285336285,Légal,6
+NOR,investment,71.84743585462279,Score d'investissement,7
+NOR,red_flags,0.0,Signaux d'alerte,8
+NPL,political,72.56829432772396,Politique,1
+NPL,economic,46.88847702800041,Économique,2
+NPL,social,58.290773473414646,Social,3
+NPL,technological,11.408933154093996,Technologique,4
+NPL,environmental,64.80610980551563,Environnemental,5
+NPL,legal,45.154701682904225,Légal,6
+NPL,investment,54.881752773614565,Score d'investissement,7
+NPL,red_flags,0.0,Signaux d'alerte,8
+NRU,political,69.19999063423383,Politique,1
+NRU,economic,38.26632527964936,Économique,2
+NRU,social,53.93835616438356,Social,3
+NRU,technological,24.625109246762015,Technologique,4
+NRU,environmental,98.49122444684735,Environnemental,5
+NRU,legal,57.94464166226221,Légal,6
+NRU,investment,68.39046829306014,Score d'investissement,7
+NRU,red_flags,0.0,Signaux d'alerte,8
+NZL,political,93.9956642998088,Politique,1
+NZL,economic,30.359347467567787,Économique,2
+NZL,social,82.06640999697778,Social,3
+NZL,technological,29.975306639186933,Technologique,4
+NZL,environmental,92.1612589242364,Environnemental,5
+NZL,legal,92.58804628426117,Légal,6
+NZL,investment,71.6216429476113,Score d'investissement,7
+NZL,red_flags,0.0,Signaux d'alerte,8
+OMN,political,69.50455177684238,Politique,1
+OMN,economic,35.488593694527744,Économique,2
+OMN,social,75.91353643364907,Social,3
+OMN,technological,19.394629799034583,Technologique,4
+OMN,environmental,90.33978570869867,Environnemental,5
+OMN,legal,58.207457756903345,Légal,6
+OMN,investment,65.67141298667336,Score d'investissement,7
+OMN,red_flags,0.0,Signaux d'alerte,8
+PAK,political,54.7415761175063,Politique,1
+PAK,economic,29.362323350656066,Économique,2
+PAK,social,38.364112143839954,Social,3
+PAK,technological,2.850865812883514,Technologique,4
+PAK,environmental,60.95225361631904,Environnemental,5
+PAK,legal,27.887679747725258,Légal,6
+PAK,investment,41.86940947547889,Score d'investissement,7
+PAK,red_flags,1.0,Signaux d'alerte,8
+PAN,political,85.35885007157455,Politique,1
+PAN,economic,25.978066053467742,Économique,2
+PAN,social,72.81510542076927,Social,3
+PAN,technological,32.44984079991857,Technologique,4
+PAN,environmental,76.00931519836756,Environnemental,5
+PAN,legal,39.944506488640585,Légal,6
+PAN,investment,57.96301924787196,Score d'investissement,7
+PAN,red_flags,0.0,Signaux d'alerte,8
+PER,political,70.6906062321555,Politique,1
+PER,economic,41.86185103764052,Économique,2
+PER,social,73.875954979647,Social,3
+PER,technological,18.506193403909105,Technologique,4
+PER,environmental,76.7422100057233,Environnemental,5
+PER,legal,47.09785449510409,Légal,6
+PER,investment,56.148154480349724,Score d'investissement,7
+PER,red_flags,0.0,Signaux d'alerte,8
+PHL,political,71.56229026080328,Politique,1
+PHL,economic,38.28106564612013,Économique,2
+PHL,social,55.31706102527155,Social,3
+PHL,technological,14.294995602376897,Technologique,4
+PHL,environmental,82.38826725127821,Environnemental,5
+PHL,legal,41.146473830594644,Légal,6
+PHL,investment,54.0894619860383,Score d'investissement,7
+PHL,red_flags,0.0,Signaux d'alerte,8
+PLW,political,71.04069323251537,Politique,1
+PLW,economic,16.758762786584985,Économique,2
+PLW,social,65.72696677244396,Social,3
+PLW,technological,55.46319987525099,Technologique,4
+PLW,environmental,98.44292141072681,Environnemental,5
+PLW,legal,60.65111165339836,Légal,6
+PLW,investment,69.02984067224286,Score d'investissement,7
+PLW,red_flags,2.0,Signaux d'alerte,8
+PNG,political,72.09303645755931,Politique,1
+PNG,economic,34.017206200597414,Économique,2
+PNG,social,40.557110472024064,Social,3
+PNG,technological,0.415736072632725,Technologique,4
+PNG,environmental,40.063424947145876,Environnemental,5
+PNG,legal,29.0558275520308,Légal,6
+PNG,investment,49.376949427357104,Score d'investissement,7
+PNG,red_flags,0.0,Signaux d'alerte,8
+POL,political,81.11182894270516,Politique,1
+POL,economic,32.32659346488032,Économique,2
+POL,social,78.38393686872536,Social,3
+POL,technological,24.435471150509482,Technologique,4
+POL,environmental,89.03594680404214,Environnemental,5
+POL,legal,65.65974117871477,Légal,6
+POL,investment,66.34522343146362,Score d'investissement,7
+POL,red_flags,0.0,Signaux d'alerte,8
+PRI,political,57.801107235311335,Politique,1
+PRI,economic,29.194241826027344,Économique,2
+PRI,social,83.67959350843087,Social,3
+PRI,technological,33.32150199398809,Technologique,4
+PRI,environmental,94.1545310337835,Environnemental,5
+PRI,legal,65.47619047619048,Légal,6
+PRI,investment,57.003109141511445,Score d'investissement,7
+PRI,red_flags,0.0,Signaux d'alerte,8
+PRK,political,42.451721715870455,Politique,1
+PRK,social,80.52860866401015,Social,3
+PRK,technological,0.7592066355276275,Technologique,4
+PRK,environmental,67.01190640352924,Environnemental,5
+PRK,legal,10.008698491478729,Légal,6
+PRK,investment,38.94626257542415,Score d'investissement,7
+PRK,red_flags,0.0,Signaux d'alerte,8
+PRT,political,85.27885370773257,Politique,1
+PRT,economic,30.5301737848189,Économique,2
+PRT,social,82.14512509920064,Social,3
+PRT,technological,32.99715226121438,Technologique,4
+PRT,environmental,88.84987850114581,Environnemental,5
+PRT,legal,66.10109909318234,Légal,6
+PRT,investment,65.8178134737377,Score d'investissement,7
+PRT,red_flags,0.0,Signaux d'alerte,8
+PRY,political,76.52852904308301,Politique,1
+PRY,economic,32.84625879559533,Économique,2
+PRY,social,63.84989563165361,Social,3
+PRY,technological,23.054276056358074,Technologique,4
+PRY,environmental,80.32335351105596,Environnemental,5
+PRY,legal,37.843343833046895,Légal,6
+PRY,investment,55.23604804427538,Score d'investissement,7
+PRY,red_flags,0.0,Signaux d'alerte,8
+PSE,political,19.19164304401911,Politique,1
+PSE,economic,20.311595925063234,Économique,2
+PSE,social,52.08672966660697,Social,3
+PSE,technological,13.038020116340507,Technologique,4
+PSE,environmental,80.43972219671997,Environnemental,5
+PSE,legal,31.871296003056283,Légal,6
+PSE,investment,34.50968904994337,Score d'investissement,7
+PSE,red_flags,3.0,Signaux d'alerte,8
+PYF,political,86.74146287883589,Politique,1
+PYF,economic,26.370789998108563,Économique,2
+PYF,social,61.48919195446374,Social,3
+PYF,technological,44.76457171174852,Technologique,4
+PYF,environmental,100.0,Environnemental,5
+PYF,legal,77.08306719168418,Légal,6
+PYF,investment,55.11021739435956,Score d'investissement,7
+PYF,red_flags,0.0,Signaux d'alerte,8
+QAT,political,74.31280003132679,Politique,1
+QAT,economic,39.31848189445142,Économique,2
+QAT,social,86.39914812423096,Social,3
+QAT,technological,21.224725371821,Technologique,4
+QAT,environmental,72.51759461694944,Environnemental,5
+QAT,legal,63.39888271887646,Légal,6
+QAT,investment,68.09395732083246,Score d'investissement,7
+QAT,red_flags,0.0,Signaux d'alerte,8
+ROU,political,78.99009216298089,Politique,1
+ROU,economic,30.91536704241811,Économique,2
+ROU,social,68.97884249106414,Social,3
+ROU,technological,15.726430588561726,Technologique,4
+ROU,environmental,85.32182872538093,Environnemental,5
+ROU,legal,52.80001983389432,Légal,6
+ROU,investment,59.92556269476904,Score d'investissement,7
+ROU,red_flags,1.0,Signaux d'alerte,8
+RUS,political,51.87387138825923,Politique,1
+RUS,economic,41.971689101947646,Économique,2
+RUS,social,73.43238735920824,Social,3
+RUS,technological,48.7325533818218,Technologique,4
+RUS,environmental,88.88940690672993,Environnemental,5
+RUS,legal,24.16692303779567,Légal,6
+RUS,investment,54.798928105585965,Score d'investissement,7
+RUS,red_flags,0.0,Signaux d'alerte,8
+RWA,political,75.9188116715525,Politique,1
+RWA,economic,27.774820335373967,Économique,2
+RWA,social,43.44381889576715,Social,3
+RWA,technological,10.167648391276883,Technologique,4
+RWA,environmental,69.00719730037987,Environnemental,5
+RWA,legal,59.756097560975604,Légal,6
+RWA,investment,57.3485047125871,Score d'investissement,7
+RWA,red_flags,1.0,Signaux d'alerte,8
+SAU,political,64.06915932911309,Politique,1
+SAU,economic,43.537499999999994,Économique,2
+SAU,social,76.41390998681815,Social,3
+SAU,technological,33.51514000839993,Technologique,4
+SAU,environmental,58.83229318714077,Environnemental,5
+SAU,legal,60.787569113130814,Légal,6
+SAU,investment,61.91049763042433,Score d'investissement,7
+SAU,red_flags,0.0,Signaux d'alerte,8
+SDN,political,37.47052613057388,Politique,1
+SDN,economic,5.554938072453505,Économique,2
+SDN,social,28.035743464123296,Social,3
+SDN,technological,7.287996338170262,Technologique,4
+SDN,environmental,56.4103161060004,Environnemental,5
+SDN,legal,10.376917615014372,Légal,6
+SDN,investment,15.554334689673121,Score d'investissement,7
+SDN,red_flags,1.0,Signaux d'alerte,8
+SEN,political,72.30486759968076,Politique,1
+SEN,economic,33.45185152916138,Économique,2
+SEN,social,43.199979677323576,Social,3
+SEN,technological,13.128117236097362,Technologique,4
+SEN,environmental,67.75168882897864,Environnemental,5
+SEN,legal,50.332458530672874,Légal,6
+SEN,investment,56.490394750496456,Score d'investissement,7
+SEN,red_flags,1.0,Signaux d'alerte,8
+SGP,political,91.86955621341585,Politique,1
+SGP,economic,42.29495714787013,Économique,2
+SGP,social,92.19741665900162,Social,3
+SGP,technological,69.48963931717725,Technologique,4
+SGP,environmental,100.0,Environnemental,5
+SGP,legal,90.13878298608277,Légal,6
+SGP,investment,73.59134706045377,Score d'investissement,7
+SGP,red_flags,1.0,Signaux d'alerte,8
+SLB,political,55.67510905928118,Politique,1
+SLB,economic,39.494526588439825,Économique,2
+SLB,social,46.180683070143225,Social,3
+SLB,technological,8.764116169363573,Technologique,4
+SLB,environmental,80.44397463002115,Environnemental,5
+SLB,legal,44.216248837458394,Légal,6
+SLB,investment,62.27159350739859,Score d'investissement,7
+SLB,red_flags,0.0,Signaux d'alerte,8
+SLE,political,70.7407484353575,Politique,1
+SLE,economic,32.488502361492706,Économique,2
+SLE,social,29.49051472098904,Social,3
+SLE,technological,18.061572547225904,Technologique,4
+SLE,environmental,35.729386892177594,Environnemental,5
+SLE,legal,32.33002098845357,Légal,6
+SLE,investment,43.74149242286444,Score d'investissement,7
+SLE,red_flags,2.0,Signaux d'alerte,8
+SLV,political,78.15288708710173,Politique,1
+SLV,economic,35.13969412173342,Économique,2
+SLV,social,60.074456270183816,Social,3
+SLV,technological,22.385959486711123,Technologique,4
+SLV,environmental,79.36509045298064,Environnemental,5
+SLV,legal,38.23345819350923,Légal,6
+SLV,investment,54.77506640005691,Score d'investissement,7
+SLV,red_flags,1.0,Signaux d'alerte,8
+SMR,political,82.99304131415107,Politique,1
+SMR,economic,37.34053225196611,Économique,2
+SMR,social,89.83157803389695,Social,3
+SMR,technological,58.69250995597233,Technologique,4
+SMR,environmental,94.77028379008941,Environnemental,5
+SMR,legal,74.62273962287753,Légal,6
+SMR,investment,73.41399967851378,Score d'investissement,7
+SMR,red_flags,1.0,Signaux d'alerte,8
+SOM,political,30.80380195680743,Politique,1
+SOM,economic,38.17699027479573,Économique,2
+SOM,social,13.141023792840661,Social,3
+SOM,technological,13.62447018500667,Technologique,4
+SOM,environmental,51.79704016913319,Environnemental,5
+SOM,legal,7.6719718587161285,Légal,6
+SOM,investment,33.00183174935631,Score d'investissement,7
+SOM,red_flags,1.0,Signaux d'alerte,8
+SRB,political,72.72174628341243,Politique,1
+SRB,economic,32.978440244876225,Économique,2
+SRB,social,70.65913085480254,Social,3
+SRB,technological,51.037621324312035,Technologique,4
+SRB,environmental,83.07730917722415,Environnemental,5
+SRB,legal,46.70050076123009,Légal,6
+SRB,investment,57.36168114549367,Score d'investissement,7
+SRB,red_flags,0.0,Signaux d'alerte,8
+SSD,political,26.76326482687259,Politique,1
+SSD,economic,15.068909360390304,Économique,2
+SSD,social,9.236797954374754,Social,3
+SSD,technological,1.9215482523819636,Technologique,4
+SSD,environmental,41.253584479287966,Environnemental,5
+SSD,legal,3.2202765226516314,Légal,6
+SSD,investment,24.390903345542572,Score d'investissement,7
+SSD,red_flags,1.0,Signaux d'alerte,8
+STP,political,54.15128723312457,Politique,1
+STP,economic,15.509990931584861,Économique,2
+STP,social,45.73307514230173,Social,3
+STP,technological,22.928775213985187,Technologique,4
+STP,environmental,76.42706131078224,Environnemental,5
+STP,legal,45.1219512195122,Légal,6
+STP,investment,56.620390081200554,Score d'investissement,7
+STP,red_flags,2.0,Signaux d'alerte,8
+SUR,political,58.24791894678994,Politique,1
+SUR,economic,33.54913915019314,Économique,2
+SUR,social,58.537977682712494,Social,3
+SUR,technological,26.492603497268203,Technologique,4
+SUR,environmental,84.00423661212369,Environnemental,5
+SUR,legal,42.857142857142854,Légal,6
+SUR,investment,58.01576809954294,Score d'investissement,7
+SUR,red_flags,2.0,Signaux d'alerte,8
+SVK,political,84.37302750097942,Politique,1
+SVK,economic,39.433058291189774,Économique,2
+SVK,social,75.5541831465251,Social,3
+SVK,technological,19.33536607189964,Technologique,4
+SVK,environmental,90.30220773433108,Environnemental,5
+SVK,legal,54.14480321125805,Légal,6
+SVK,investment,65.4933886451132,Score d'investissement,7
+SVK,red_flags,0.0,Signaux d'alerte,8
+SVN,political,88.51833544203225,Politique,1
+SVN,economic,40.56428001064678,Économique,2
+SVN,social,82.77634961439588,Social,3
+SVN,technological,33.56194201709833,Technologique,4
+SVN,environmental,90.83716958595431,Environnemental,5
+SVN,legal,65.34477801852657,Légal,6
+SVN,investment,68.49577260872614,Score d'investissement,7
+SVN,red_flags,0.0,Signaux d'alerte,8
+SWE,political,91.82145721895752,Politique,1
+SWE,economic,29.09162333233397,Économique,2
+SWE,social,80.83138007554372,Social,3
+SWE,technological,56.684595728571885,Technologique,4
+SWE,environmental,93.96205570609376,Environnemental,5
+SWE,legal,90.79223398950838,Légal,6
+SWE,investment,70.7249706952193,Score d'investissement,7
+SWE,red_flags,0.0,Signaux d'alerte,8
+SWZ,political,68.25712319685562,Politique,1
+SWZ,economic,31.44896976446209,Économique,2
+SWZ,social,46.18866080380044,Social,3
+SWZ,technological,6.14340687052846,Technologique,4
+SWZ,environmental,67.22550065325458,Environnemental,5
+SWZ,legal,28.801749765231406,Légal,6
+SWZ,investment,55.55648478846229,Score d'investissement,7
+SWZ,red_flags,1.0,Signaux d'alerte,8
+SXM,economic,33.99506455150238,Économique,2
+SXM,social,76.4786314641458,Social,3
+SXM,technological,67.95130099898479,Technologique,4
+SXM,environmental,100.0,Environnemental,5
+SXM,investment,68.65172304170302,Score d'investissement,7
+SXM,red_flags,1.0,Signaux d'alerte,8
+SYC,political,88.2862040173682,Politique,1
+SYC,economic,40.575627767258304,Économique,2
+SYC,social,67.98104937298193,Social,3
+SYC,technological,10.176044247525223,Technologique,4
+SYC,environmental,96.40806799388915,Environnemental,5
+SYC,legal,69.34276168522233,Légal,6
+SYC,investment,64.8655476904415,Score d'investissement,7
+SYC,red_flags,2.0,Signaux d'alerte,8
+SYR,political,31.98273194805102,Politique,1
+SYR,economic,13.34373227453205,Économique,2
+SYR,social,56.857290358463494,Social,3
+SYR,technological,6.062521790182663,Technologique,4
+SYR,environmental,70.48887342881879,Environnemental,5
+SYR,legal,8.95488317864058,Légal,6
+SYR,investment,32.78660178141236,Score d'investissement,7
+SYR,red_flags,1.0,Signaux d'alerte,8
+TCA,economic,12.95776481706763,Économique,2
+TCA,social,84.02497245684906,Social,3
+TCA,technological,48.287018611356835,Technologique,4
+TCA,environmental,100.0,Environnemental,5
+TCA,investment,54.18788906779229,Score d'investissement,7
+TCA,red_flags,0.0,Signaux d'alerte,8
+TCD,political,47.00908175413039,Politique,1
+TCD,economic,36.345488421612984,Économique,2
+TCD,social,3.9499930857754335,Social,3
+TCD,technological,4.611131870292742,Technologique,4
+TCD,environmental,33.44017930587827,Environnemental,5
+TCD,legal,21.83075191793759,Légal,6
+TCD,investment,34.80216644533508,Score d'investissement,7
+TCD,red_flags,0.0,Signaux d'alerte,8
+TGO,political,62.90524835700829,Politique,1
+TGO,economic,35.42293946637902,Économique,2
+TGO,social,39.01571560313828,Social,3
+TGO,technological,7.851958271796885,Technologique,4
+TGO,environmental,56.41744198663836,Environnemental,5
+TGO,legal,33.6245543800431,Légal,6
+TGO,investment,47.43842187193936,Score d'investissement,7
+TGO,red_flags,0.0,Signaux d'alerte,8
+THA,political,73.13945627303886,Politique,1
+THA,economic,38.974931761216716,Économique,2
+THA,social,73.32737740718682,Social,3
+THA,technological,26.737718838921836,Technologique,4
+THA,environmental,84.13811543635511,Environnemental,5
+THA,legal,39.26615480621144,Légal,6
+THA,investment,57.37040707693094,Score d'investissement,7
+THA,red_flags,0.0,Signaux d'alerte,8
+TJK,political,72.88897944350101,Politique,1
+TJK,economic,39.694211125375524,Économique,2
+TJK,social,53.62938368380452,Social,3
+TJK,technological,16.961117915308964,Technologique,4
+TJK,environmental,71.90260551600525,Environnemental,5
+TJK,legal,23.895371770417633,Légal,6
+TJK,investment,50.409179502000136,Score d'investissement,7
+TJK,red_flags,1.0,Signaux d'alerte,8
+TKM,political,46.21656322656927,Politique,1
+TKM,economic,35.31344986402895,Économique,2
+TKM,social,61.36366094260899,Social,3
+TKM,technological,17.32196301348558,Technologique,4
+TKM,environmental,77.43872699333998,Environnemental,5
+TKM,legal,14.188789351631584,Légal,6
+TKM,investment,42.04814793345461,Score d'investissement,7
+TKM,red_flags,0.0,Signaux d'alerte,8
+TLS,political,84.20680922736577,Politique,1
+TLS,economic,26.148386320904816,Économique,2
+TLS,social,55.984829032554,Social,3
+TLS,technological,8.30383330455196,Technologique,4
+TLS,environmental,90.24601213601278,Environnemental,5
+TLS,legal,43.90243902439025,Légal,6
+TLS,investment,53.512085518377326,Score d'investissement,7
+TLS,red_flags,1.0,Signaux d'alerte,8
+TON,political,71.12021791536979,Politique,1
+TON,economic,43.70187185755117,Économique,2
+TON,social,61.54930874842965,Social,3
+TON,technological,27.327115142437098,Technologique,4
+TON,environmental,98.56162278385085,Environnemental,5
+TON,legal,56.88648550134439,Légal,6
+TON,investment,64.11423346514118,Score d'investissement,7
+TON,red_flags,1.0,Signaux d'alerte,8
+TTO,political,82.32122799769061,Politique,1
+TTO,economic,38.04413470319962,Économique,2
+TTO,social,63.177789487804944,Social,3
+TTO,technological,14.946471544818884,Technologique,4
+TTO,environmental,91.06793757701183,Environnemental,5
+TTO,legal,44.42583341349363,Légal,6
+TTO,investment,67.04345857417191,Score d'investissement,7
+TTO,red_flags,0.0,Signaux d'alerte,8
+TUN,political,64.97979339523879,Politique,1
+TUN,economic,27.54650533781814,Économique,2
+TUN,social,58.61406105065037,Social,3
+TUN,technological,26.89415954236076,Technologique,4
+TUN,environmental,74.75820919987731,Environnemental,5
+TUN,legal,40.60817963127443,Légal,6
+TUN,investment,55.37825899833331,Score d'investissement,7
+TUN,red_flags,1.0,Signaux d'alerte,8
+TUR,political,69.1218768758812,Politique,1
+TUR,economic,31.7219248806489,Économique,2
+TUR,social,76.99577482505322,Social,3
+TUR,technological,22.33745544023471,Technologique,4
+TUR,environmental,81.97875857149405,Environnemental,5
+TUR,legal,32.395953560582385,Légal,6
+TUR,investment,51.95962185586056,Score d'investissement,7
+TUR,red_flags,1.0,Signaux d'alerte,8
+TUV,political,65.95599042247748,Politique,1
+TUV,economic,25.640461514431266,Économique,2
+TUV,social,57.707963394998366,Social,3
+TUV,technological,28.90945352399024,Technologique,4
+TUV,environmental,98.30960896837493,Environnemental,5
+TUV,legal,71.67742364437777,Légal,6
+TUV,investment,72.45110613942514,Score d'investissement,7
+TUV,red_flags,0.0,Signaux d'alerte,8
+TZA,political,70.35316221410625,Politique,1
+TZA,economic,26.937499999999996,Économique,2
+TZA,social,34.384636668156,Social,3
+TZA,technological,11.688199933617712,Technologique,4
+TZA,environmental,64.8052844686703,Environnemental,5
+TZA,legal,40.243902439024396,Légal,6
+TZA,investment,49.38523938931689,Score d'investissement,7
+TZA,red_flags,0.0,Signaux d'alerte,8
+UGA,political,60.37808778650212,Politique,1
+UGA,economic,36.20290125099813,Économique,2
+UGA,social,33.71388577264197,Social,3
+UGA,technological,2.2402549231475453,Technologique,4
+UGA,environmental,60.573073570285786,Environnemental,5
+UGA,legal,36.88776574058948,Légal,6
+UGA,investment,44.94144539232386,Score d'investissement,7
+UGA,red_flags,1.0,Signaux d'alerte,8
+UKR,political,19.058592002486854,Politique,1
+UKR,economic,28.39490844406796,Économique,2
+UKR,social,67.46640224686729,Social,3
+UKR,technological,30.374417637440228,Technologique,4
+UKR,environmental,85.65944699929071,Environnemental,5
+UKR,legal,33.939588458927155,Légal,6
+UKR,investment,55.808216128804524,Score d'investissement,7
+UKR,red_flags,1.0,Signaux d'alerte,8
+URY,political,89.98021736545509,Politique,1
+URY,economic,30.018608643567042,Économique,2
+URY,social,78.87790643906663,Social,3
+URY,technological,19.936334956170025,Technologique,4
+URY,environmental,88.82862088739802,Environnemental,5
+URY,legal,78.9211975237875,Légal,6
+URY,investment,70.70896915700872,Score d'investissement,7
+URY,red_flags,0.0,Signaux d'alerte,8
+USA,political,81.17697348739314,Politique,1
+USA,economic,35.99800709563906,Économique,2
+USA,social,76.71120488782665,Social,3
+USA,technological,54.27726426701158,Technologique,4
+USA,environmental,93.86274543066988,Environnemental,5
+USA,legal,74.3114979642041,Légal,6
+USA,investment,58.54301285874958,Score d'investissement,7
+USA,red_flags,1.0,Signaux d'alerte,8
+UZB,political,61.56646119115244,Politique,1
+UZB,economic,41.21639606068672,Économique,2
+UZB,social,60.15861912232019,Social,3
+UZB,technological,13.397190901622787,Technologique,4
+UZB,environmental,83.25122825416354,Environnemental,5
+UZB,legal,36.70056111367985,Légal,6
+UZB,investment,56.45543919478736,Score d'investissement,7
+UZB,red_flags,0.0,Signaux d'alerte,8
+VCT,political,72.25196253329871,Politique,1
+VCT,economic,27.85741165495136,Économique,2
+VCT,social,61.383261978240085,Social,3
+VCT,technological,12.997950369927027,Technologique,4
+VCT,environmental,91.55057495206742,Environnemental,5
+VCT,legal,64.90190015857253,Légal,6
+VCT,investment,71.4731285154381,Score d'investissement,7
+VCT,red_flags,2.0,Signaux d'alerte,8
+VEN,political,23.83643996619274,Politique,1
+VEN,economic,6.726424415931833,Économique,2
+VEN,social,61.35113715622504,Social,3
+VEN,technological,15.496495873615846,Technologique,4
+VEN,environmental,76.78522741200146,Environnemental,5
+VEN,legal,7.597237937651384,Légal,6
+VEN,investment,32.47612116497057,Score d'investissement,7
+VEN,red_flags,1.0,Signaux d'alerte,8
+VGB,social,49.03730688492393,Social,3
+VGB,technological,44.74284964567419,Technologique,4
+VGB,environmental,100.0,Environnemental,5
+VGB,investment,88.74692456024542,Score d'investissement,7
+VGB,red_flags,0.0,Signaux d'alerte,8
+VIR,political,72.22868413601755,Politique,1
+VIR,economic,31.595330146338483,Économique,2
+VIR,social,72.37029821418986,Social,3
+VIR,technological,21.353472394839994,Technologique,4
+VIR,environmental,97.57056057928396,Environnemental,5
+VIR,legal,70.77965900208218,Légal,6
+VIR,investment,57.33541643215981,Score d'investissement,7
+VIR,red_flags,0.0,Signaux d'alerte,8
+VNM,political,71.48441474480774,Politique,1
+VNM,economic,45.13548180163486,Économique,2
+VNM,social,64.10470991079072,Social,3
+VNM,technological,42.58634314155714,Technologique,4
+VNM,environmental,83.77972759047756,Environnemental,5
+VNM,legal,42.3544978510974,Légal,6
+VNM,investment,62.211811215600896,Score d'investissement,7
+VNM,red_flags,0.0,Signaux d'alerte,8
+VUT,political,58.525917785809725,Politique,1
+VUT,economic,37.81521392816995,Économique,2
+VUT,social,62.94011083288673,Social,3
+VUT,technological,16.892092863100437,Technologique,4
+VUT,environmental,63.53065539112052,Environnemental,5
+VUT,legal,51.21951219512195,Légal,6
+VUT,investment,59.29022560402033,Score d'investissement,7
+VUT,red_flags,1.0,Signaux d'alerte,8
+WSM,political,76.1038753735146,Politique,1
+WSM,economic,41.40240169766629,Économique,2
+WSM,social,53.89538851354205,Social,3
+WSM,technological,18.172078292961498,Technologique,4
+WSM,environmental,98.61329114798451,Environnemental,5
+WSM,legal,70.20670860591454,Légal,6
+WSM,investment,65.22095706562659,Score d'investissement,7
+WSM,red_flags,0.0,Signaux d'alerte,8
+XKX,political,73.16266183889559,Politique,1
+XKX,economic,38.54499972587345,Économique,2
+XKX,social,63.88727588867054,Social,3
+XKX,technological,58.021957187646755,Technologique,4
+XKX,environmental,82.90764660058456,Environnemental,5
+XKX,legal,54.770245485392344,Légal,6
+XKX,investment,56.57375624803039,Score d'investissement,7
+XKX,red_flags,1.0,Signaux d'alerte,8
+YEM,political,34.49290026537387,Politique,1
+YEM,economic,28.775345491523662,Économique,2
+YEM,social,28.075651854572158,Social,3
+YEM,technological,5.1484442320934,Technologique,4
+YEM,environmental,56.10539625618512,Environnemental,5
+YEM,legal,9.534762404218617,Légal,6
+YEM,investment,38.35479820149856,Score d'investissement,7
+YEM,red_flags,2.0,Signaux d'alerte,8
+ZAF,political,73.05513529724712,Politique,1
+ZAF,economic,32.05743729534875,Économique,2
+ZAF,social,58.950529835697374,Social,3
+ZAF,technological,9.870691191384164,Technologique,4
+ZAF,environmental,79.78060758539274,Environnemental,5
+ZAF,legal,50.9165184881192,Légal,6
+ZAF,investment,53.47144048763121,Score d'investissement,7
+ZAF,red_flags,2.0,Signaux d'alerte,8
+ZMB,political,75.10162794152886,Politique,1
+ZMB,economic,29.67889235030885,Économique,2
+ZMB,social,36.34110533665812,Social,3
+ZMB,technological,6.27991222594253,Technologique,4
+ZMB,environmental,59.857220107013575,Environnemental,5
+ZMB,legal,40.796835368020965,Légal,6
+ZMB,investment,50.98279776202157,Score d'investissement,7
+ZMB,red_flags,2.0,Signaux d'alerte,8
+ZWE,political,62.38469654074085,Politique,1
+ZWE,economic,18.694060211554113,Économique,2
+ZWE,social,32.764472345735626,Social,3
+ZWE,technological,6.92224618452868,Technologique,4
+ZWE,environmental,62.99762862065626,Environnemental,5
+ZWE,legal,23.65427965111155,Légal,6
+ZWE,investment,32.96425979251768,Score d'investissement,7
+ZWE,red_flags,1.0,Signaux d'alerte,8

@@ -1,0 +1,13 @@
+OK    Dim_Country                        217 rows  csv  0.03 MB
+OK    Dim_Time                            25 rows  csv  0.00 MB
+OK    Dim_Indicator                       58 rows  csv  0.01 MB
+OK    Dim_InvestmentWeights                8 rows  csv  0.00 MB
+OK    Fact_EconomicIndicators        241,627 rows  csv 10.35 MB
+OK    Fact_Scores                      1,711 rows  csv  0.08 MB
+OK    Fact_Similarity                  1,456 rows  csv  0.10 MB
+OK    Fact_CountryPca                    182 rows  csv  0.01 MB
+OK    Fact_IndicatorCoverage           1,399 rows  csv  0.06 MB
+OK    Fact_Resilience                    210 rows  csv  0.01 MB
+OK    Fact_ResilienceIndex             5,168 rows  csv  0.09 MB
+OK    Param_IndicatorX                    58 rows  csv  0.00 MB
+OK    Param_IndicatorY                    58 rows  csv  0.00 MB

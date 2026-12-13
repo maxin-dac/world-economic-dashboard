@@ -1,18 +1,3 @@
-"""
-World Bank API + Our World in Data (OWID) - Unified Data Extraction Script
-
-Retrieves 58 macroeconomic and social indicators for 217 countries (2000-2024),
-organized for PESTEL analysis:
-  - 56 indicators from the World Bank API v2
-  - 2 supplementary indicators from Our World in Data (HDI, Corruption Perceptions Index)
-
-NOTE: The Worldwide Governance Indicators (WGI) live in a separate World Bank
-database and require the "GOV_WGI_" prefix (e.g. GOV_WGI_GE.EST). The legacy
-unprefixed codes (GE.EST, RL.EST, ...) return empty payloads.
-
-Output: data/world_economic.csv  (single unified file)
-OWID data is licensed CC-BY. Source: https://ourworldindata.org
-"""
 
 import time
 import logging

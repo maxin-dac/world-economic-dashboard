@@ -1,13 +1,4 @@
-"""Write data/refresh_meta.json - the freshness metadata consumed by the app.
 
-Run by .github/workflows/update-data.yml right after the dataset fetch, so the
-dashboard pages (refresh badge on every page + pipeline panel on the Data page)
-can display when the data was last refreshed and when the next run is due.
-
-The workflow commits this file together with the refreshed CSV. Env vars set by
-GitHub Actions (GITHUB_SHA, GITHUB_RUN_ID, GITHUB_REPOSITORY, GITHUB_SERVER_URL)
-are used to build deep links; locally the file degrades gracefully.
-"""
 import datetime as dt
 import json
 import os

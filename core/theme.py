@@ -1,4 +1,4 @@
-"""Theme helpers shared by dashboard visualizations."""
+
 import html as _html
 
 import pandas as pd
@@ -7,7 +7,7 @@ import streamlit as st
 
 
 def palette(mode: str) -> dict:
-    """Theme-aware color tokens for annotations / traces outside style_plotly."""
+    
     dark = mode == "dark"
     return {
         "text": "#f8fafc" if dark else "#172033",
@@ -34,7 +34,7 @@ def style_plotly(fig: go.Figure, mode: str) -> go.Figure:
     if fig.layout.title.text:
         layout_style["title_font"] = dict(color=text)
     fig.update_layout(**layout_style)
-    # Polar charts (PESTEL radar): transparent background + themed grid.
+    
     if any(isinstance(trace, go.Scatterpolar) for trace in fig.data):
         fig.update_polars(
             bgcolor="rgba(0,0,0,0)",
@@ -54,18 +54,14 @@ def style_plotly(fig: go.Figure, mode: str) -> go.Figure:
 
 
 def _cell_style_for(col: str, styles) -> callable:
-    """Normalize a cell_styles entry into a per-cell callable.
-
-    Lists map to row positions (the caller passes one style per row, in the
-    same order as the dataframe); callables receive the raw cell value.
-    """
+    
     if styles is None:
         return lambda _idx, _v: ""
     if callable(styles):
         return lambda _idx, v: styles(v)
     if isinstance(styles, list):
         lookup = {i: s for i, s in enumerate(styles)}
-        counter = {"i": -1}  # called once per row, in order, for this column
+        counter = {"i": -1}  
 
         def _counted(_idx, _v):
             counter["i"] += 1
@@ -77,17 +73,7 @@ def _cell_style_for(col: str, styles) -> callable:
 def html_table(df: pd.DataFrame, *, cell_styles: dict | None = None,
                max_height: int = 520, align: dict | None = None,
                zebra: bool = True) -> None:
-    """Fully themed HTML table - looks identical in dark AND light mode.
-
-    st.dataframe renders inside an iframe that always follows the config.toml
-    base theme (dark), so it cannot follow the light-mode CSS overrides. This
-    renderer draws the table inline with the design-system CSS variables, which
-    both style.css and style-light.css redefine.
-
-    df: display-ready strings (format numbers before calling).
-    cell_styles: {column -> style string | list of style strings | callable}.
-    align: {column -> 'left'|'right'|'center'}; default: right if numeric.
-    """
+    
     columns = list(df.columns)
     col_styles = {c: _cell_style_for(c, (cell_styles or {}).get(c)) for c in columns}
     align_map = dict(align or {})

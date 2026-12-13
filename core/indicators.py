@@ -1,4 +1,4 @@
-"""Indicator metadata, interpretation and info banners."""
+
 import numpy as np
 import pandas as pd
 import streamlit as st

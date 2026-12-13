@@ -17,8 +17,7 @@ st.set_page_config(
     page_title="Global Economic Intelligence Dashboard",
     page_icon=":material/public:",
     layout="wide",
-    # "auto": sidebar expanded on desktop, collapsed by default on mobile
-    # (the toggle button stays available - never hidden again).
+    
     initial_sidebar_state="auto",
 )
 
@@ -65,14 +64,13 @@ if THEME_MODE_ACTIVE == "light":
             st.error(f"Error loading light CSS: {e}")
 
 GLOBE_PATH = ASSETS / "globe.png"
-# Watermark globe on BOTH themes: the source PNG is a bright image, so it
-# shows as-is on the dark canvas, and gets CSS-inverted on the light one.
+
 if GLOBE_PATH.exists():
     globe_data = base64.b64encode(GLOBE_PATH.read_bytes()).decode("ascii")
     if THEME_MODE_ACTIVE == "light":
         globe_extra = "filter: invert(1); opacity: 0.045;"
     else:
-        globe_extra = "opacity: 0.03;"
+        globe_extra = "opacity: 0.01;"
     st.markdown(
         f"""<style>
         .stApp::after {{
@@ -101,14 +99,14 @@ from views.common import svg_icon
 from views.favorites import render_favorites_menu
 
 
-# ----------------------------- Sidebar -----------------------------
+# Sidebar
 with st.sidebar:
     lang = st.radio("Language / Langue", ["EN", "FR"], horizontal=True,
                     index=0, key="lang_choice").lower()
-    # Expose for the view modules (they read st.session_state["lang"]).
+    
     st.session_state["lang"] = lang
 
-    # Light / dark mode toggle (persisted to the URL as ?theme=...)
+    
     if "theme_toggle" not in st.session_state:
         st.session_state["theme_toggle"] = st.session_state["theme_mode"]
     selected_mode = st.segmented_control(
@@ -126,8 +124,7 @@ with st.sidebar:
             pass
         st.rerun()
 
-    # Dataset line under the brand (public info only: coverage & sources,
-    # no technical pipeline details).
+    
     _df_meta = load_data()
     brand_sub = t("app_subtitle", lang,
                   n=_df_meta["country"].nunique(),
@@ -143,7 +140,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    # Country favorites menu (starred on the Country Profile page)
+
     render_favorites_menu(lang)
 
     st.markdown(
@@ -160,7 +157,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-# ----------------------------- Navigation -----------------------------
+# Navigation
 def _persist_url_state():
     """st.navigation link clicks rewrite the URL and drop query params;
     re-seed theme / language / favorites so reloads and shared links keep them."""

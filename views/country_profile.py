@@ -1,4 +1,4 @@
-"""Country Profile page: overview, mini-map, PESTEL radar, trade, mini-gauges + similar countries."""
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -56,8 +56,7 @@ else:
         favorite_star(lang, sel_country)
     section_head("01", "country_overview_title", lang)
 
-    # Uniform KPI cards: identical height across the row + "?" tooltip on every
-    # card (full label & context), so long labels/values never get truncated.
+    
     gdp_val = latest_c.get("gdp_per_capita", None)
     gdp_delta = safe_delta(gdp_val, prev_c.get("gdp_per_capita", None))
     inf_val = latest_c.get("inflation", None)

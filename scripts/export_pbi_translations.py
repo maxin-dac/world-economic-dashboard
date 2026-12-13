@@ -1,8 +1,3 @@
-"""
-Power BI Translation Exporter (Auto-Adaptive)
-Scans ALL keys from translations.py and generates a Tabular Translator JSON.
-No manual key mapping required: 100% of translations are exported.
-"""
 
 import json
 import sys
@@ -12,10 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from translations import TRANSLATIONS
 
 def classify_key(key: str) -> tuple:
-    """
-    Auto-classify a translation key into a Power BI object type.
-    Returns (objectType, objectId) based on key prefix heuristics.
-    """
+    
     key_lower = key.lower()
     
 

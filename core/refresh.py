@@ -1,14 +1,4 @@
-"""Dataset metadata loader (kept for tests and offline tooling).
 
-Historically this module also rendered a "data freshness" badge and a monthly
-pipeline panel in the UI; those technical elements were removed from the app:
-a general audience does not need GitHub Actions details. The workflow itself
-(update-data.yml, first Monday of each month 06:00 UTC) still refreshes
-`data/refresh_meta.json`; refresh_info() simply reads it when tools ask for it.
-
-Local development fallback: when refresh_meta.json is absent (workflow has not
-run yet), the metadata is derived from the local CSV so callers stay honest.
-"""
 import datetime as dt
 import json
 from pathlib import Path
@@ -29,13 +19,7 @@ SCHEDULE_HUMAN = {
 
 
 def next_first_monday_utc(now: dt.datetime | None = None) -> dt.datetime:
-    """Next effective run of update-data.yml (first Monday of a month, 06:00 UTC).
-
-    The cron fires weekly on Mondays but the workflow's gate only lets it run
-    during the first 7 days of the month, so the effective schedule is the
-    first Monday at 06:00 UTC. If that instant is in the future (relative to
-    `now`), it is the next run; otherwise the next month's first Monday.
-    """
+    
     now = now or dt.datetime.now(dt.timezone.utc)
     now = now.astimezone(dt.timezone.utc)
 
@@ -71,7 +55,7 @@ def _load_dataset_stats() -> dict:
 
 @st.cache_data(show_spinner=False)
 def refresh_info() -> dict:
-    """Normalized refresh metadata, always safe to call (never raises)."""
+    
     meta = {}
     if META_PATH.exists():
         try:
@@ -101,7 +85,7 @@ def refresh_info() -> dict:
     links = meta.get("links") or {}
 
     return {
-        "source": source,                              # "github-actions" | "local"
+        "source": source,                              
         "last_refresh": last,
         "next_refresh": nxt,
         "schedule_human": SCHEDULE_HUMAN,

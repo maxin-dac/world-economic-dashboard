@@ -104,17 +104,7 @@ def get_pestel_scores(df_target: pd.DataFrame, df_world: pd.DataFrame, year: int
 
 def metric_card(label: str, value: str, *, delta_text: str = "", delta_good: bool | None = None,
                 help_text: str = "", min_h: int = 140, text_value: bool = False) -> str:
-    """Uniform KPI card (same height across a row) with a hover/tap "?" tooltip.
-
-    Replaces st.metric so that:
-    - every card in a row shares the exact same height (min_h + flex layout),
-    - long labels/values never hide behind truncation: the tooltip always
-      carries the full label + value + explanation,
-    - the "?" info affordance is available on ALL cards (like PIB par habitant).
-
-    delta_good: True = favorable change (green pill), False = unfavorable (red),
-    None = neutral (no pill color / hidden).
-    """
+    
     tip_lines = [f"<b>{_html.escape(label)}</b>"]
     if value:
         tip_lines.append(f'<span class="tip-value">{_html.escape(value)}</span>')
@@ -156,7 +146,7 @@ def render_metric_row(cards_html: list[str]) -> None:
 
 
 def get_globals():
-    """Dataset + derived convenience lists (cheap, load_data is cached)."""
+    
     df_all = load_data()
     indicator_keys = [ind for pillar in PESTEL_PILLAR_ORDER
                       for ind in sorted(PESTEL_INDICATORS[pillar], key=_en_label)
@@ -171,17 +161,13 @@ def get_globals():
 
 
 def render_page_header(title_key: str, desc_key: str, lang: str):
-    """Page title + one-line description, on every page."""
+    
     st.markdown(f'<h1 class="page-title">{t(title_key, lang)}</h1>', unsafe_allow_html=True)
     st.markdown(f'<div class="page-desc">{t(desc_key, lang)}</div>', unsafe_allow_html=True)
 
 
 def render_filter_panel(lang: str):
-    """Global data filters (years / regions / income), rendered on every page.
-
-    Returns the filtered dataframe plus the selection context.
-    Years use a compact range slider; regions/income stay multiselects.
-    """
+    
     g = get_globals()
     all_years = g["all_years"]
     all_regions = g["all_regions"]
@@ -198,10 +184,7 @@ def render_filter_panel(lang: str):
                 t("years_label", lang), options=all_years,
                 value=(all_years[0], all_years[-1]), key="f_years_range")
             sel_years = list(range(int(year_lo), int(year_hi) + 1))
-        # Language-scoped widget keys: Streamlit's frontend keeps stale option
-        # labels when only format_func changes, so the key must change with the
-        # language. Selections are mirrored to a stable state slot to survive
-        # language switches.
+        
         with f2:
             prev_regions = st.session_state.get("f_regions_state", all_regions)
             sel_regions = st.multiselect(t("regions", lang), all_regions,
@@ -245,7 +228,7 @@ def render_filter_panel(lang: str):
 
 
 def render_kpi_strip(ctx):
-    """Headline metrics computed on the filtered selection (uniform cards)."""
+    
     from core.indicators import indicator_info
     lang = ctx["lang"]
     df_latest, df_prev = ctx["df_latest"], ctx["df_prev"]

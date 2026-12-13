@@ -1,4 +1,4 @@
-"""Trends & Correlations page: median evolution, annotated shocks, OLS scatter."""
+
 import plotly.express as px
 import streamlit as st
 
@@ -66,13 +66,12 @@ size_col = "gdp_total_bn" if "gdp_total_bn" in df_sc.columns else None
 if size_col:
     df_sc = df_sc.dropna(subset=[size_col])
 if not df_sc.empty:
-    use_trendline = ("ols" if (len(df_sc) >= 3 and df_sc[x_ind].nunique() > 1 and df_sc[y_ind].nunique() > 1) else None)
     df_sc["income_label"] = df_sc["income_group"].map(lambda x: t(x, lang))
     df_sc["_cname"] = df_sc["country"].map(lambda n: cname(n, lang))
     fig_sc = px.scatter(df_sc, x=x_ind, y=y_ind, color="income_label",
                         color_discrete_map={t(k, lang): v for k, v in INCOME_COLORS.items()},
                         category_orders={"income_label": [t(v, lang) for v in INCOME_ORDER]},
-                        size=size_col, size_max=45, hover_name="_cname", trendline=use_trendline,
+                        size=size_col, size_max=45, hover_name="_cname",
                         labels={x_ind: ind_label(x_ind, lang), y_ind: ind_label(y_ind, lang),
                                 "income_label": t("income_level", lang)},
                         title=t("scatter_chart_title", lang, xi=ind_label(x_ind, lang),

@@ -1,7 +1,7 @@
-"""Static configuration: orders, colors, geo style, PESTEL mapping."""
+
 INCOME_ORDER = ["High income", "Upper middle income", "Lower middle income", "Low income"]
 INCOME_COLORS = {"High income": "#1a9850", "Upper middle income": "#fee08b", "Lower middle income": "#f46d43", "Low income": "#d73027"}
-REGION_COLORS = {"East Asia & Pacific": "#1D9E75", "Europe & Central Asia": "#3778C2", "Latin America & Caribbean": "#E67E22", "Middle East & North Africa": "#9B59B6", "North America": "#17A589", "South Asia": "#F39C12", "Sub-Saharan Africa": "#E24B4A"}
+REGION_COLORS = {"East Asia & Pacific": "#1D9E75", "Europe & Central Asia": "#3778C2", "Latin America & Caribbean": "#E67E22", "Middle East & North Africa": "#9B59B6", "Middle East, North Africa, Afghanistan & Pakistan": "#9B59B6", "North America": "#17A589", "South Asia": "#F39C12", "Sub-Saharan Africa": "#E24B4A"}
 SECTOR_COLORS = {"Agriculture": "#1D9E75", "Industry": "#3778C2", "Services": "#E67E22"}
 SECTOR_LABEL_KEYS = {"agriculture_pct": "Agriculture", "industry_pct": "Industry", "services_pct": "Services"}
 GEO_STYLE = dict(showframe=False, showcoastlines=True, coastlinecolor="#64748b", coastlinewidth=0.6, showland=True, landcolor="rgba(0,0,0,0)", showocean=True, oceancolor="rgba(0,0,0,0)", showlakes=True, lakecolor="rgba(0,0,0,0)", showcountries=True, countrycolor="#64748b", countrywidth=0.45)

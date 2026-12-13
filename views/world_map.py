@@ -1,4 +1,4 @@
-"""World Map page: KPI overview + interactive world map + regional medians."""
+
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
