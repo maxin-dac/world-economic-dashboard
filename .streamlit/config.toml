@@ -1,9 +1,26 @@
 [theme]
-base = "dark"
-primaryColor = "#3B82F6"
-backgroundColor = "#0F172A"
-secondaryBackgroundColor = "#1E293B"
-textColor = "#F8FAFC"
+base = "light"
+primaryColor = "#0B57D0"
+backgroundColor = "#F8F9FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#202124"
+linkColor = "#0B57D0"
+linkUnderline = false
+borderColor = "#DADCE0"
+showWidgetBorder = true
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["28px", "22px", "18px", "15px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.5rem"
+metricValueFontWeight = 600
+paddingTop = "1.25rem"
+paddingBottom = "1.5rem"
+chartCategoricalColors = ["#0B57D0", "#B45309", "#146C2E", "#C5221F", "#7627BB", "#00796B", "#8A6D3B", "#27607B", "#9C4F5B", "#5B5F97", "#6B8E23", "#A35D6A"]
+chartSequentialColors = ["#F5F8FC", "#E3EDF9", "#C9DCF3", "#AACCEC", "#8CB8E0", "#6BA1D2", "#4D88C2", "#3270B1", "#1D56A0", "#0B57D0"]
+chartDivergingColors = ["#C5221F", "#D67265", "#E9A79D", "#F0D3CF", "#F1F3F4", "#C4D9F3", "#93B5E3", "#5A8FDB", "#3A74D4", "#0B57D0"]
 
 [server]
 headless = true

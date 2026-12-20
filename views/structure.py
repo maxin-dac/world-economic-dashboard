@@ -1,5 +1,5 @@
+"""Economic structure page: sector mix, disparities, rankings and income distribution."""
 
-import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -12,7 +12,7 @@ from core.constants import (
     SECTOR_COLORS,
 )
 from core.indicators import show_indicator_info
-from core.theme import style_plotly
+from core.theme import palette, style_plotly
 from translations import t
 from views.common import (
     cname,
@@ -25,14 +25,16 @@ from views.common import (
 )
 
 lang = st.session_state.get("lang", "en").lower()
+theme_mode = get_theme_mode()
+pal = palette(theme_mode)
+
 render_page_header("tab_struct", "page_struct_desc", lang)
 ctx = render_filter_panel(lang)
 df, df_all = ctx["df"], ctx["df_all"]
-sel_years, latest_year = ctx["sel_years"], ctx["latest_year"]
+sel_years = ctx["sel_years"]
 g = get_globals()
 
-# ---------- 00. Intro & reference year ----------
-intro_col, year_col = st.columns([3.2, 1], vertical_alignment="center")
+intro_col, year_col = st.columns([3.2, 1], vertical_alignment="top")
 with intro_col:
     st.markdown(
         f"""<div class="struct-intro">
@@ -42,12 +44,19 @@ with intro_col:
         unsafe_allow_html=True,
     )
 with year_col:
-    struct_year = st.selectbox(
-        t("ref_year", lang),
-        sorted(sel_years, reverse=True),
-        index=0,
-        key="struct_year",
-    )
+    with st.container(border=True, key="struct_controls"):
+        struct_year = st.selectbox(
+            t("ref_year", lang),
+            sorted(sel_years, reverse=True),
+            index=0,
+            key="struct_year",
+        )
+        use_latest_sect = st.toggle(
+            t("struct_latest_fallback", lang, y=struct_year),
+            value=False,
+            key="struct_sector_latest",
+            help=t("struct_latest_fallback_help", lang, y=struct_year),
+        )
 
 SECTOR_DEFS = [
     ("agriculture_pct", "Agriculture", SECTOR_COLORS["Agriculture"]),
@@ -57,7 +66,6 @@ SECTOR_DEFS = [
 
 
 def _fmt_val(v: float) -> str:
-    
     av = abs(v)
     if av >= 1000:
         return f"{v:,.0f}"
@@ -67,7 +75,6 @@ def _fmt_val(v: float) -> str:
 
 
 def _padded_bounds(series: pd.Series, pad_ratio: float = 0.18) -> list[float]:
-    
     lo = float(min(0.0, series.min()))
     hi = float(max(0.0, series.max()))
     span = hi - lo
@@ -78,25 +85,55 @@ def _padded_bounds(series: pd.Series, pad_ratio: float = 0.18) -> list[float]:
     return [lo - pad_lo, hi + pad_hi]
 
 
-df_year = df[df["year"] == struct_year]
-theme_mode = get_theme_mode()
+def _stacked_sector_bars(rows: pd.DataFrame, labels: list[str], title: str) -> go.Figure:
+    fig = go.Figure()
+    for key, label_key, color in SECTOR_DEFS:
+        if key not in rows.columns:
+            continue
+        vals = rows[key].fillna(0)
+        fig.add_trace(
+            go.Bar(
+                y=labels,
+                x=vals,
+                name=t(label_key, lang),
+                orientation="h",
+                marker=dict(color=color),
+                text=[f"{v:.0f}%" if v >= 8 else "" for v in vals],
+                textangle=0,
+                textposition="inside",
+                insidetextanchor="middle",
+                textfont=dict(color="#ffffff", size=11),
+                hovertemplate="%{y} · "
+                + t(label_key, lang)
+                + ": %{x:.1f}%<extra></extra>",
+            )
+        )
+    fig.update_layout(
+        title=dict(text=title),
+        barmode="stack",
+        height=350,
+        margin=dict(t=48, b=56, l=10, r=10),
+        legend=dict(orientation="h", y=-0.24, x=0.5, xanchor="center", font_size=11),
+        xaxis=dict(range=[0, 105], ticksuffix="%", showgrid=True),
+        yaxis=dict(autorange="reversed"),
+        bargap=0.3,
+    )
+    return fig
 
-# Global & income-group sector structure
+
+df_year = df[df["year"] == struct_year]
+
+# Sector structure
 section_head("01", "struct_s1_title", lang)
 st.markdown(f'<div class="page-desc">{t("struct_s1_desc", lang)}</div>', unsafe_allow_html=True)
-
-use_latest_sect = st.toggle(
-    t("struct_latest_fallback", lang, y=struct_year),
-    value=False,
-    key="struct_sector_latest",
-    help=t("struct_latest_fallback_help", lang, y=struct_year),
-)
 
 sect_cols = [k for k, _, _ in SECTOR_DEFS if k in df_year.columns]
 if sect_cols:
     if use_latest_sect:
         df_upto = df[df["year"] <= struct_year].sort_values("year")
-        df_sect_src = df_upto.groupby("country", as_index=False)[["income_group", "region"] + sect_cols].last()
+        df_sect_src = df_upto.groupby("country", as_index=False)[
+            ["income_group", "region"] + sect_cols
+        ].last()
         n_exact_sect = int(df_year[sect_cols].dropna(how="all").shape[0])
     else:
         df_sect_src = df_year[["country", "income_group", "region"] + sect_cols].copy()
@@ -125,45 +162,22 @@ if not df_reg.empty or not df_grp.empty:
 
     with col_region:
         if not df_reg.empty:
-            
             if "agriculture_pct" in df_reg.columns:
-                df_reg = df_reg.sort_values("agriculture_pct", ascending=False, na_position="last").reset_index(drop=True)
+                df_reg = df_reg.sort_values(
+                    "agriculture_pct", ascending=False, na_position="last"
+                ).reset_index(drop=True)
             region_labels = []
             for r in df_reg["region"]:
                 lbl = t(str(r), lang)
-                if len(lbl) > 28 and ", " in lbl:  
+                if len(lbl) > 28 and ", " in lbl:
                     head, _, tail = lbl.rpartition(", ")
                     lbl = head + ",<br>" + tail
                 region_labels.append(lbl)
 
-            fig_reg_mix = go.Figure()
-            for key, label_key, color in SECTOR_DEFS:
-                if key not in df_reg.columns:
-                    continue
-                vals = df_reg[key].fillna(0)
-                fig_reg_mix.add_trace(
-                    go.Bar(
-                        y=region_labels,
-                        x=vals,
-                        name=t(label_key, lang),
-                        orientation="h",
-                        marker=dict(color=color),
-                        text=[f"{v:.0f}%" if v >= 4 else "" for v in vals],
-                        textposition="inside",
-                        insidetextanchor="middle",
-                        textfont=dict(color="#0b1220", size=12),
-                        hovertemplate="%{y} · " + t(label_key, lang) + ": %{x:.1f}%<extra></extra>",
-                    )
-                )
-            fig_reg_mix.update_layout(
-                title=dict(text=t("sector_mix_by_region", lang, y=struct_year), font=dict(size=13)),
-                barmode="stack",
-                height=340,
-                margin=dict(t=48, b=24, l=10, r=10),
-                legend=dict(orientation="h", y=-0.12, x=0.5, xanchor="center", font_size=11),
-                xaxis=dict(range=[0, 105], ticksuffix="%", showgrid=True),
-                yaxis=dict(autorange="reversed"),  
-                bargap=0.32,
+            fig_reg_mix = _stacked_sector_bars(
+                df_reg,
+                region_labels,
+                t("sector_mix_by_region", lang, y=struct_year),
             )
             st.plotly_chart(style_plotly(fig_reg_mix, theme_mode), width="stretch", theme="streamlit")
             if use_latest_sect:
@@ -193,33 +207,10 @@ if not df_reg.empty or not df_grp.empty:
             df_grp["_o"] = df_grp["income_group"].map(order_map).fillna(99)
             df_grp = df_grp.sort_values("_o", ascending=False).drop(columns="_o").reset_index(drop=True)
 
-            fig_stack = go.Figure()
-            for key, label_key, color in SECTOR_DEFS:
-                if key not in df_grp.columns:
-                    continue
-                vals = df_grp[key].fillna(0)
-                fig_stack.add_trace(
-                    go.Bar(
-                        y=[t(ig, lang) for ig in df_grp["income_group"]],
-                        x=vals,
-                        name=t(label_key, lang),
-                        orientation="h",
-                        marker=dict(color=color),
-                        text=[f"{v:.0f}%" if v >= 4 else "" for v in vals],
-                        textposition="inside",
-                        insidetextanchor="middle",
-                        textfont=dict(color="#0b1220", size=12),
-                        hovertemplate="%{y} · " + t(label_key, lang) + ": %{x:.1f}%<extra></extra>",
-                    )
-                )
-            fig_stack.update_layout(
-                title=dict(text=t("sector_mix_by_income", lang, y=struct_year), font=dict(size=13)),
-                barmode="stack",
-                height=340,
-                margin=dict(t=48, b=24, l=10, r=10),
-                legend=dict(orientation="h", y=-0.12, x=0.5, xanchor="center", font_size=11),
-                xaxis=dict(range=[0, 105], ticksuffix="%", showgrid=True),
-                bargap=0.32,
+            fig_stack = _stacked_sector_bars(
+                df_grp,
+                [t(ig, lang) for ig in df_grp["income_group"]],
+                t("sector_mix_by_income", lang, y=struct_year),
             )
             st.plotly_chart(style_plotly(fig_stack, theme_mode), width="stretch", theme="streamlit")
             st.caption(t("sector_mix_caption", lang))
@@ -228,8 +219,7 @@ if not df_reg.empty or not df_grp.empty:
 else:
     st.info(t("struct_not_available", lang))
 
-# Group disparities & country rankings
-st.divider()
+# Group disparities and country rankings
 section_head("02", "struct_disparity_title", lang)
 st.markdown(f'<div class="page-desc">{t("struct_disparity_desc", lang)}</div>', unsafe_allow_html=True)
 
@@ -241,7 +231,9 @@ rank_ind = st.selectbox(
 )
 show_indicator_info(rank_ind, lang)
 direction_note = (
-    t("struct_rank_lower", lang) if rank_ind in INVERSE_INDICATORS else t("struct_rank_higher", lang)
+    t("struct_rank_lower", lang)
+    if rank_ind in INVERSE_INDICATORS
+    else t("struct_rank_higher", lang)
 )
 st.markdown(f'<div class="direction-note">{direction_note}</div>', unsafe_allow_html=True)
 
@@ -264,7 +256,7 @@ if not df_ind.empty:
             inc_med["_o"] = inc_med["income_group"].map(inc_order_map).fillna(99)
             inc_med = inc_med.sort_values("_o").drop(columns="_o")
             inc_labels = [t(ig, lang) for ig in inc_med["income_group"]]
-            inc_colors = [INCOME_COLORS.get(ig, "#3b82f6") for ig in inc_med["income_group"]]
+            inc_colors = [INCOME_COLORS.get(ig, pal["accent"]) for ig in inc_med["income_group"]]
 
             fig_inc = go.Figure(
                 go.Bar(
@@ -273,12 +265,13 @@ if not df_ind.empty:
                     marker=dict(color=inc_colors),
                     text=[_fmt_val(v) for v in inc_med[rank_ind]],
                     textposition="outside",
-                    textfont=dict(size=11),
+                    cliponaxis=False,
+                    textfont=dict(size=11, color=pal["muted"]),
                     hovertemplate="<b>%{x}</b><br>" + ilabel + ": %{y:,.2f}<extra></extra>",
                 )
             )
             fig_inc.update_layout(
-                title=dict(text=t("median_by_income_title", lang, y=struct_year), font=dict(size=13)),
+                title=dict(text=t("median_by_income_title", lang, y=struct_year)),
                 showlegend=False,
                 height=360,
                 margin=dict(t=48, b=30, l=10, r=10),
@@ -286,7 +279,7 @@ if not df_ind.empty:
                     title=ilabel,
                     range=_padded_bounds(inc_med[rank_ind]),
                     zeroline=True,
-                    zerolinewidth=1.5,
+                    zerolinewidth=1,
                 ),
                 xaxis=dict(tickangle=-15),
             )
@@ -302,7 +295,7 @@ if not df_ind.empty:
         )
         if not reg_med.empty:
             reg_labels = [t(r, lang) for r in reg_med["region"]]
-            reg_colors = [REGION_COLORS.get(r, "#3b82f6") for r in reg_med["region"]]
+            reg_colors = [REGION_COLORS.get(r, pal["accent"]) for r in reg_med["region"]]
 
             fig_reg = go.Figure(
                 go.Bar(
@@ -312,79 +305,72 @@ if not df_ind.empty:
                     marker=dict(color=reg_colors),
                     text=[_fmt_val(v) for v in reg_med[rank_ind]],
                     textposition="outside",
-                    textfont=dict(size=11),
+                    cliponaxis=False,
+                    textfont=dict(size=11, color=pal["muted"]),
                     hovertemplate="<b>%{y}</b><br>" + ilabel + ": %{x:,.2f}<extra></extra>",
                 )
             )
             fig_reg.update_layout(
-                title=dict(text=t("median_by_region_title", lang, y=struct_year), font=dict(size=13)),
+                title=dict(text=t("median_by_region_title", lang, y=struct_year)),
                 showlegend=False,
                 height=360,
-                margin=dict(t=48, b=24, l=10, r=45),
+                margin=dict(t=48, b=24, l=10, r=48),
                 xaxis=dict(
                     title=ilabel,
                     range=_padded_bounds(reg_med[rank_ind]),
                     zeroline=True,
-                    zerolinewidth=1.5,
+                    zerolinewidth=1,
                 ),
             )
             st.plotly_chart(style_plotly(fig_reg, theme_mode), width="stretch", theme="streamlit")
 
-    # Top 10 & Bottom 10 country rankings
     df_ind["_cname"] = df_ind["country"].map(lambda n: cname(n, lang))
     ascending = rank_ind in INVERSE_INDICATORS
     top10 = df_ind.sort_values(rank_ind, ascending=ascending).head(10)
     bottom10 = df_ind.sort_values(rank_ind, ascending=not ascending).head(10)
 
     r1, r2 = st.columns(2)
-    with r1:
-        fig_top = go.Figure(
+
+    def _rank_figure(data: pd.DataFrame, title: str, color: str) -> go.Figure:
+        fig = go.Figure(
             go.Bar(
-                x=top10[rank_ind][::-1],
-                y=top10["_cname"][::-1],
+                x=data[rank_ind][::-1],
+                y=data["_cname"][::-1],
                 orientation="h",
-                marker=dict(color="#3778C2"),
-                text=[_fmt_val(v) for v in top10[rank_ind][::-1]],
+                marker=dict(color=color),
+                text=[_fmt_val(v) for v in data[rank_ind][::-1]],
                 textposition="outside",
-                textfont=dict(size=11),
-                hovertemplate="<b>%{y}</b><br>%{x:,.2f}<extra></extra>",
+                cliponaxis=False,
+                textfont=dict(size=11, color=pal["muted"]),
+                hovertemplate="<b>%{y}</b><br>" + ilabel + ": %{x:,.2f}<extra></extra>",
             )
         )
-        fig_top.update_layout(
-            title=dict(text=t("top10", lang, ind=ilabel, y=struct_year), font=dict(size=13)),
+        fig.update_layout(
+            title=dict(text=title),
             showlegend=False,
-            margin=dict(t=48, b=20, l=10, r=60),
+            margin=dict(t=48, b=20, l=10, r=62),
             height=380,
             xaxis_title=ilabel,
+        )
+        return fig
+
+    with r1:
+        fig_top = _rank_figure(
+            top10, t("top10", lang, ind=ilabel, y=struct_year), pal["accent"]
         )
         st.plotly_chart(style_plotly(fig_top, theme_mode), width="stretch", theme="streamlit")
     with r2:
-        fig_bot = go.Figure(
-            go.Bar(
-                x=bottom10[rank_ind][::-1],
-                y=bottom10["_cname"][::-1],
-                orientation="h",
-                marker=dict(color="#5B7490"),
-                text=[_fmt_val(v) for v in bottom10[rank_ind][::-1]],
-                textposition="outside",
-                textfont=dict(size=11),
-                hovertemplate="<b>%{y}</b><br>%{x:,.2f}<extra></extra>",
-            )
-        )
-        fig_bot.update_layout(
-            title=dict(text=t("bottom10", lang, ind=ilabel, y=struct_year), font=dict(size=13)),
-            showlegend=False,
-            margin=dict(t=48, b=20, l=10, r=60),
-            height=380,
-            xaxis_title=ilabel,
+        fig_bot = _rank_figure(
+            bottom10,
+            t("bottom10", lang, ind=ilabel, y=struct_year),
+            pal["neutral"],
         )
         st.plotly_chart(style_plotly(fig_bot, theme_mode), width="stretch", theme="streamlit")
     st.caption(t("struct_rank_note", lang))
 else:
     st.info(t("no_data", lang))
 
-# Living standards & GDP per capita distribution
-st.divider()
+# Living standards and GDP per capita distribution
 section_head("03", "struct_s2_title", lang)
 st.markdown(f'<div class="page-desc">{t("struct_s2_desc", lang)}</div>', unsafe_allow_html=True)
 
@@ -403,11 +389,11 @@ if "gdp_per_capita" in df_year.columns:
             color = INCOME_COLORS[ig]
             med, lo, hi = sub.median(), sub.min(), sub.max()
             stat_html += f"""
-            <div class="income-stat" style="border-top-color:{color};">
+            <div class="income-stat">
               <div class="is-name"><span class="sc-dot" style="background:{color};"></span>{t(ig, lang)}</div>
               <div class="is-med">${med:,.0f}</div>
               <div class="is-caption">{t("struct_median", lang)}</div>
-              <div class="is-range">${lo:,.0f} – ${hi:,.0f}</div>
+              <div class="is-range">${lo:,.0f} - ${hi:,.0f}</div>
               <div class="is-caption">{t("struct_range", lang)}</div>
             </div>"""
         st.markdown(f'<div class="income-stats">{stat_html}</div>', unsafe_allow_html=True)
@@ -444,7 +430,11 @@ if "gdp_per_capita" in df_year.columns:
         df_lad["_cname"] = df_lad["country"].map(lambda n: cname(n, lang))
         df_lad["income_label"] = df_lad["income_group"].map(lambda x: t(x, lang))
         df_lad = df_lad.sort_values("gdp_per_capita", ascending=False)
-        df_lad = df_lad.head(n_show) if which == "richest" else df_lad.tail(n_show).sort_values("gdp_per_capita")
+        df_lad = (
+            df_lad.head(n_show)
+            if which == "richest"
+            else df_lad.tail(n_show).sort_values("gdp_per_capita")
+        )
         color_seq = {t(ig, lang): INCOME_COLORS[ig] for ig in INCOME_ORDER}
 
         if scale == "linear":
@@ -453,10 +443,11 @@ if "gdp_per_capita" in df_year.columns:
                     x=df_lad["gdp_per_capita"],
                     y=df_lad["_cname"],
                     orientation="h",
-                    marker=dict(color=[color_seq.get(v, "#64748b") for v in df_lad["income_label"]]),
+                    marker=dict(color=[color_seq.get(v, pal["neutral"]) for v in df_lad["income_label"]]),
                     text=[f"${v:,.0f}" for v in df_lad["gdp_per_capita"]],
                     textposition="outside",
-                    textfont=dict(size=11),
+                    cliponaxis=False,
+                    textfont=dict(size=11, color=pal["muted"]),
                     customdata=df_lad["income_label"],
                     hovertemplate="<b>%{y}</b><br>$%{x:,.0f}<br>%{customdata}<extra></extra>",
                 )
@@ -476,9 +467,9 @@ if "gdp_per_capita" in df_year.columns:
                         y=sub["_cname"],
                         mode="markers",
                         marker=dict(
-                            size=13,
-                            color=color_seq.get(ig_label, "#64748b"),
-                            line=dict(color="rgba(255,255,255,0.6)", width=1),
+                            size=12,
+                            color=color_seq.get(ig_label, pal["neutral"]),
+                            line=dict(color=pal["bg"], width=1),
                         ),
                         name=ig_label,
                         hovertemplate="<b>%{y}</b><br>$%{x:,.0f}<extra></extra>",
@@ -492,14 +483,19 @@ if "gdp_per_capita" in df_year.columns:
             )
 
         if pd.notna(world_med_gdp):
-            fig_lad.add_vline(x=world_med_gdp, line_dash="dash", line_color="#94a3b8", line_width=1.2)
+            fig_lad.add_vline(
+                x=world_med_gdp,
+                line_dash="dash",
+                line_color=pal["muted"],
+                line_width=1.2,
+            )
             fig_lad.add_annotation(
                 x=world_med_gdp,
                 y=1,
                 yref="paper",
                 showarrow=False,
                 text=t("struct_world_median_line", lang, v=world_med_gdp),
-                font=dict(size=10, color="#94a3b8"),
+                font=dict(size=10, color=pal["muted"]),
                 yanchor="bottom",
                 xanchor="left",
             )
@@ -509,7 +505,6 @@ if "gdp_per_capita" in df_year.columns:
     else:
         st.info(t("no_data", lang))
 
-# Resilience
 import resilience
 
 resilience.render(

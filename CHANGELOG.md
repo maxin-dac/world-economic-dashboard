@@ -2,6 +2,25 @@
 
 Monthly data refreshes are appended below automatically by the GitHub Actions pipeline.
 
+## 2026-12-20 - v4.1.0 Flat refinement: Streamlit font, zebra tables, one-line strips
+- Typography switched to Streamlit's default font: every font-family override removed from the stylesheets, the theme config and the Plotly layout, so the UI and all charts render in the platform's own Source Sans.
+- Table rows now alternate on a clearly visible grey band (#F1F3F4); the outer frame and the per-row separator lines are gone, leaving a grey header band under the sticky head and clean stripes.
+- Every decorative rule removed: the divider lines before each section, the underlines below the page title, section headers, country header, sidebar brand and credits blocks, the sidebar nav separator and the footer rule; sections are now separated by whitespace only, and charts float directly on the page without frames or card outlines.
+- Surface system inverted to a cleaner Google flat look: pure white page and sidebar, while KPI cards, income-group stats, the intro card and the analysis-period panel become filled light-grey (#F8F9FA) surfaces with no border; GitHub and LinkedIn buttons restyled as filled tonal chips.
+- World Map page: the world-overview KPI strip and the seven regional median cards hold a single line on desktop (equal widths, shared value baseline) and become a swipeable scroll strip on phones; no horizontal page scrollbar at any width.
+- Streamlit theme palettes fixed: chartSequentialColors and chartDivergingColors extended to the required ten values, silencing the config warnings printed at startup and on every rerun.
+- Country Profile: sector donut labels forced horizontal and uniformly sized so small-slice percentages hide instead of clipping; the country mini-map gains bottom breathing room.
+- 12/12 tests pass.
+
+## 2026-12-20 - v4.0.0 UI redesign: institutional flat design, mobile pass
+- Full visual overhaul on a Google-style flat design system: new color tokens (blue #0B57D0 on grey #F8F9FA surfaces, hairline #DADCE0 borders, 4-8px radii, no shadows or gradients), rewritten light and dark stylesheets and updated Plotly palettes, chart colors and Streamlit theme.
+- Country Profile page restructured: country name, income group and region now form a header band above the overview, which drops from seven cards to five (GDP/capita, inflation, growth, population, total GDP); the sector donut shows percentages only, with names in the legend.
+- Economic Structure page: reference year and the "fill missing countries" toggle grouped in a bordered controls card next to the intro; in-bar sector labels only shown for shares of 8% or more, horizontal and never rotated; chart legends moved below the axis labels.
+- Chart polish across all pages: dark tooltip surfaces, event annotations on Trends with a bordered background chip, wider right margins on line charts, map colorbar without a duplicated title.
+- Mobile pass: page content now starts below the expand button instead of sliding under it, tightened paddings, KPI grid and segmented controls resized for small screens, slider bounds recolored.
+- Multiselect value chips and segmented controls restyled; KPI labels reserve two lines so values align across cards; the "Median" prefix moved to the strip caption.
+- 12/12 tests pass.
+
 ## 2026-12-13 - v3.3.2 Economic Structure: sector mix by region, medians only
 - Section 01 of the Economic Structure page: the world sector-mix donut is replaced by "Sector mix by region" - horizontal stacked bars of the median Agriculture/Industry/Services shares for each region, ordered by agriculture share (descending) like the Power BI report page, next to the existing income-group chart. Long region names wrap on two lines; values stay available on hover (no in-bar labels), mirroring the Power BI visual.
 - Median/Mean aggregation choice removed from the page: sector mixes are now computed with medians only, and every related caption states it. Dead translation keys (donut, aggregation control, mean label) removed from both languages.

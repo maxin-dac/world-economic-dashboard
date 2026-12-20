@@ -1,13 +1,5 @@
-"""
-Global Economic Intelligence Dashboard
-Real World Bank + Our World in Data · 217 countries · 2000-2024
-Code is 100% in English. All user-facing text is bilingual (EN/FR).
+"""Global Economic Intelligence Dashboard."""
 
-Entry point: sidebar navigation (st.navigation), language + theme toggles,
-country favorites menu and credits.
-Each analytical view lives in views/*.py and shares context via views.common.
-"""
-import base64
 import pathlib
 
 import pandas as pd
@@ -17,154 +9,43 @@ st.set_page_config(
     page_title="Global Economic Intelligence Dashboard",
     page_icon=":material/public:",
     layout="wide",
-    
     initial_sidebar_state="auto",
 )
 
-# ----------------------------- Theme bootstrap -----------------------------
-# Dark is the default; a ?theme=light query param (set by the toggle, survives
-# reloads and shareable links) or a previous in-session choice wins.
-_qp_theme = None
-try:
-    _qp_theme = st.query_params.get("theme")
-except Exception:
-    _qp_theme = None
-if _qp_theme in ("dark", "light") and "theme_mode" not in st.session_state:
-    st.session_state["theme_mode"] = _qp_theme
-st.session_state.setdefault("theme_mode", "dark")
+_qp = st.query_params
+if "theme_mode" not in st.session_state:
+    st.session_state["theme_mode"] = "dark" if _qp.get("theme") == "dark" else "light"
+if "lang_choice" not in st.session_state:
+    _qp_lang = _qp.get("lang")
+    st.session_state["lang_choice"] = _qp_lang if _qp_lang in ("EN", "FR") else "EN"
 THEME_MODE_ACTIVE = st.session_state["theme_mode"]
 
-# Language choice can also ride in the URL (?lang=FR) so links keep it.
-try:
-    _qp_lang = st.query_params.get("lang")
-except Exception:
-    _qp_lang = None
-if _qp_lang in ("EN", "FR") and "lang_choice" not in st.session_state:
-    st.session_state["lang_choice"] = _qp_lang
-
 ASSETS = pathlib.Path(__file__).parent / "assets"
-CSS_PATH = ASSETS / "style.css"
-if CSS_PATH.exists():
-    try:
-        css_content = CSS_PATH.read_text(encoding="utf-8")
-        st.markdown(f"<style>{css_content}</style>", unsafe_allow_html=True)
-    except Exception as e:
-        st.error(f"Error loading CSS: {e}")
-else:
-    st.error(f"CSS file not found at: {CSS_PATH}")
-    st.info("Expected location: assets/style.css")
-
-if THEME_MODE_ACTIVE == "light":
-    LIGHT_CSS_PATH = ASSETS / "style-light.css"
-    if LIGHT_CSS_PATH.exists():
-        try:
-            st.markdown(f"<style>{LIGHT_CSS_PATH.read_text(encoding='utf-8')}</style>",
-                        unsafe_allow_html=True)
-        except Exception as e:
-            st.error(f"Error loading light CSS: {e}")
-
-GLOBE_PATH = ASSETS / "globe.png"
-
-if GLOBE_PATH.exists():
-    globe_data = base64.b64encode(GLOBE_PATH.read_bytes()).decode("ascii")
-    if THEME_MODE_ACTIVE == "light":
-        globe_extra = "filter: invert(1); opacity: 0.045;"
+STYLESHEETS = ("style.css", "style-dark.css") if THEME_MODE_ACTIVE == "dark" else ("style.css",)
+for _css_name in STYLESHEETS:
+    _css_path = ASSETS / _css_name
+    if _css_path.exists():
+        st.markdown(
+            f"<style>{_css_path.read_text(encoding='utf-8')}</style>",
+            unsafe_allow_html=True,
+        )
     else:
-        globe_extra = "opacity: 0.01;"
-    st.markdown(
-        f"""<style>
-        .stApp::after {{
-            content: "";
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/png;base64,{globe_data}");
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: 130vw auto;
-            {globe_extra}
-            pointer-events: none;
-            z-index: 0;
-        }}
-        .stApp section.main {{ position: relative; z-index: 1; }}
-        @media (max-width: 768px) {{
-            .stApp::after {{ display: none; }}
-        }}
-        </style>""",
-        unsafe_allow_html=True,
-    )
+        st.error(f"Missing stylesheet: {_css_path.name}")
 
 from core.data import load_data
+from core.icons import svg
 from translations import t
-from views.common import svg_icon
 from views.favorites import render_favorites_menu
 
 
-# Sidebar
-with st.sidebar:
-    lang = st.radio("Language / Langue", ["EN", "FR"], horizontal=True,
-                    index=0, key="lang_choice").lower()
-    
-    st.session_state["lang"] = lang
-
-    
-    if "theme_toggle" not in st.session_state:
-        st.session_state["theme_toggle"] = st.session_state["theme_mode"]
-    selected_mode = st.segmented_control(
-        t("theme_label", lang), ["dark", "light"],
-        format_func=lambda m: t(f"theme_{m}", lang),
-        key="theme_toggle")
-    if selected_mode and selected_mode != st.session_state["theme_mode"]:
-        st.session_state["theme_mode"] = selected_mode
-        try:
-            if selected_mode == "light":
-                st.query_params["theme"] = "light"
-            else:
-                st.query_params.pop("theme", None)
-        except Exception:
-            pass
-        st.rerun()
-
-    
-    _df_meta = load_data()
-    brand_sub = t("app_subtitle", lang,
-                  n=_df_meta["country"].nunique(),
-                  ymin=int(_df_meta["year"].min()), ymax=int(_df_meta["year"].max()))
-    st.markdown(
-        f'''<div class="brand-card">
-        <div class="brand-mark">{svg_icon("globe", 26)}</div>
-        <div class="brand-text">
-        <div class="brand-name">{t("app_title", lang)}</div>
-        <div class="brand-sub">{brand_sub}</div>
-        </div>
-        </div>''',
-        unsafe_allow_html=True,
-    )
-
-
-    render_favorites_menu(lang)
-
-    st.markdown(
-        f'''<div class="side-card side-card-credits">
-        <div class="sidebar-credit">
-        © {pd.Timestamp.now().year} <b>Maxime NDACLEU</b>
-        </div>
-        <div style="margin-top:10px;">
-        <a class="social-btn" href="https://github.com/maxin-dac" target="_blank">{svg_icon("github")}GitHub</a>
-        <a class="social-btn" href="https://www.linkedin.com/in/maximendacleu" target="_blank">{svg_icon("linkedin")}LinkedIn</a>
-        </div>
-        </div>
-        <div class="sidebar-source">{t("source", lang)}</div>''',
-        unsafe_allow_html=True,
-    )
-
-# Navigation
-def _persist_url_state():
-    """st.navigation link clicks rewrite the URL and drop query params;
-    re-seed theme / language / favorites so reloads and shared links keep them."""
+def _persist_url_state() -> None:
     try:
         qp = st.query_params
-        if st.session_state.get("theme_mode") == "light" and qp.get("theme") != "light":
-            qp["theme"] = "light"
+        if st.session_state.get("theme_mode") == "dark":
+            if qp.get("theme") != "dark":
+                qp["theme"] = "dark"
+        elif "theme" in qp:
+            qp.pop("theme", None)
         cur_lang = st.session_state.get("lang_choice", "EN")
         if qp.get("lang") != cur_lang:
             qp["lang"] = cur_lang
@@ -174,6 +55,68 @@ def _persist_url_state():
     except Exception:
         pass
 
+
+with st.sidebar:
+    lang = st.session_state.get("lang_choice", "EN").lower()
+    st.session_state["lang"] = lang
+    _df_meta = load_data()
+    brand_sub = t(
+        "app_subtitle",
+        lang,
+        n=_df_meta["country"].nunique(),
+        ymin=int(_df_meta["year"].min()),
+        ymax=int(_df_meta["year"].max()),
+    )
+    st.markdown(
+        f'''<div class="brand-card">
+        <div class="brand-mark">{svg("globe", 19)}</div>
+        <div class="brand-text">
+        <div class="brand-name">{t("app_title", lang)}</div>
+        <div class="brand-sub">{brand_sub}</div>
+        </div>
+        </div>''',
+        unsafe_allow_html=True,
+    )
+
+    lang = st.radio(
+        "Language / Langue",
+        ["EN", "FR"],
+        horizontal=True,
+        index=0,
+        key="lang_choice",
+    ).lower()
+    st.session_state["lang"] = lang
+
+    if "theme_toggle" not in st.session_state:
+        st.session_state["theme_toggle"] = st.session_state["theme_mode"]
+    selected_mode = st.segmented_control(
+        t("theme_label", lang),
+        ["light", "dark"],
+        format_func=lambda m: t(f"theme_{m}", lang),
+        key="theme_toggle",
+        width="stretch",
+    )
+    if selected_mode and selected_mode != st.session_state["theme_mode"]:
+        st.session_state["theme_mode"] = selected_mode
+        if selected_mode == "dark":
+            st.query_params["theme"] = "dark"
+        else:
+            st.query_params.pop("theme", None)
+        st.rerun()
+
+    render_favorites_menu(lang)
+
+    st.markdown(
+        f'''<div class="side-card side-card-credits">
+        <div class="sidebar-credit">© {pd.Timestamp.now().year} <b>Maxime NDACLEU</b></div>
+        <div class="social-row">
+        <a class="social-btn" href="https://github.com/maxin-dac" target="_blank" rel="noopener">{svg("github", 13)}<span>GitHub</span></a>
+        <a class="social-btn" href="https://www.linkedin.com/in/maximendacleu" target="_blank" rel="noopener">{svg("linkedin", 13)}<span>LinkedIn</span></a>
+        </div>
+        </div>
+        <div class="sidebar-source">{t("source", lang)}</div>''',
+        unsafe_allow_html=True,
+    )
 
 _persist_url_state()
 
@@ -185,11 +128,14 @@ page_defs = [
     ("views/structure.py", "tab_struct", ":material/donut_small:", False),
     ("views/data_explorer.py", "tab_data", ":material/table_chart:", False),
 ]
-pages = [st.Page(path, title=t(key, lang), icon=icon, default=default)
-         for path, key, icon, default in page_defs]
+pages = [
+    st.Page(path, title=t(key, lang), icon=icon, default=default)
+    for path, key, icon, default in page_defs
+]
 nav = st.navigation(pages)
 nav.run()
 
-st.divider()
-st.markdown(f'<div class="app-footer">{svg_icon("globe", 13)}<span>{t("footer", lang)}</span></div>',
-            unsafe_allow_html=True)
+st.markdown(
+    f'<div class="app-footer">{svg("globe", 13)}<span>{t("footer", lang)}</span></div>',
+    unsafe_allow_html=True,
+)

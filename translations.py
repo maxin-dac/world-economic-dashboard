@@ -1,8 +1,4 @@
-"""
-Bilingual translations module (English / French).
-All keys are consolidated for complete UI and indicator coverage.
-Every user-facing string in app.py must go through the t() function.
-"""
+"""English and French interface strings for the dashboard."""
 
 TRANSLATIONS = {
     "en": {
@@ -49,7 +45,7 @@ TRANSLATIONS = {
         "bubble": "Bubble map",
         "ref_year": "Reference year",
         "bubble_size_label": "Bubble size",
-        "median_by_region": "**Median « {ind} » by region - {y}**",
+        "median_by_region": "Median « {ind} » by region - {y}",
 
         "indicator": "Indicator",
         "group_by": "Group by",
@@ -59,6 +55,8 @@ TRANSLATIONS = {
         "trend_title": "{ind} - Median by {grp} ({y0}-{y1})",
         "trend_evolution_title": "Median evolution by group",
         "trend_scatter_title": "Correlations & scatter plots",
+        "kpi_strip_title": "World overview",
+        "kpi_strip_meta": "Median across {n} countries · {y} vs {py}",
         "scatter_title": "Relationship between two indicators",
         "x_axis": "X axis",
         "y_axis": "Y axis",
@@ -97,6 +95,8 @@ TRANSLATIONS = {
         "select_least_one": "Please select at least one country.",
         "ranking_title": "Ranking - {ind} ({y})",
         "summary_table": "Summary table ({y})",
+        "compare_evolution_title": "Indicator over time",
+        "compare_ranking_title": "Latest ranking",
         "rank": "Rank",
         "value": "Value",
         "delta": "Change",
@@ -224,12 +224,9 @@ TRANSLATIONS = {
         "filter_panel_hint": "These filters apply to every page of the dashboard.",
         "filter_summary": "{n} countries · {y0}-{y1} · latest year: {ly}",
 
-        # Theme (light / dark mode)
-        "theme_label": "Theme",
         "theme_dark": "Dark",
         "theme_light": "Light",
 
-        # Country favorites
         "fav_title": "My countries",
         "fav_empty": "No favorites yet - open a country profile and tap the star.",
         "fav_add_help": "Add to favorites",
@@ -237,7 +234,6 @@ TRANSLATIONS = {
         "fav_open_help": "Open the country profile",
         "fav_switch_hint": "Quick switch between your favorite countries",
 
-        # Card help texts (uniform KPI cards with "?" tooltips)
         "help_income_group": "World Bank income classification, based on GNI per capita: Low, Lower middle, Upper middle or High income.",
         "help_region": "Geographic region of the World Bank regional tables used throughout the dashboard.",
         "region_median_help": "{region} - median across countries, {y}.",
@@ -256,7 +252,7 @@ TRANSLATIONS = {
         "struct_intro_title": "What is Economic Structure?",
         "struct_intro": "This page gives a macro view of how the world economy is organized. It combines four perspectives: sector structure by region and income group, disparities across income groups and regions with top/bottom country rankings, GDP per capita distribution, and resilience to major shocks (2008, 2020).",
         "struct_s1_title": "Sector structure by region & income group",
-        "struct_s1_desc": "Every economy combines three broad sectors — Agriculture (farming, forestry, fishing), Industry (manufacturing, mining, energy, construction) and Services (trade, transport, finance, health, education). Together they represent 100% of value added.",
+        "struct_s1_desc": "Every economy combines three broad sectors: Agriculture (farming, forestry, fishing), Industry (manufacturing, mining, energy, construction) and Services (trade, transport, finance, health, education). Together they represent 100% of value added.",
         "struct_latest_fallback": "Fill missing countries with latest data (≤ {y})",
         "struct_latest_fallback_help": "Some economies (e.g. United States, Canada) have a reporting lag for the latest year. Enable this to include their most recent available sector split.",
         "struct_not_available": "Sector data is not available for the selected filters and year.",
@@ -325,7 +321,7 @@ TRANSLATIONS = {
         "tab_compare": "Comparaison",
         "tab_struct": "Structure économique",
         "tab_data": "Données",
-        "tab_dq": "Qualite des donnees",
+        "tab_dq": "Qualité des données",
         "tab_sim": "Pays similaires",
 
         "map_indicator": "Indicateur à cartographier",
@@ -334,7 +330,7 @@ TRANSLATIONS = {
         "bubble": "Carte à bulles",
         "ref_year": "Année de référence",
         "bubble_size_label": "Taille des bulles",
-        "median_by_region": "**Médiane « {ind} » par région - {y}**",
+        "median_by_region": "Médiane « {ind} » par région - {y}",
 
         "indicator": "Indicateur",
         "group_by": "Grouper par",
@@ -344,6 +340,8 @@ TRANSLATIONS = {
         "trend_title": "{ind} - Médiane par {grp} ({y0}-{y1})",
         "trend_evolution_title": "Évolution médiane par groupe",
         "trend_scatter_title": "Corrélations & nuages de points",
+        "kpi_strip_title": "Vue d'ensemble mondiale",
+        "kpi_strip_meta": "Médiane sur {n} pays · {y} vs {py}",
         "scatter_title": "Relation entre deux indicateurs",
         "x_axis": "Axe X",
         "y_axis": "Axe Y",
@@ -382,6 +380,8 @@ TRANSLATIONS = {
         "select_least_one": "Veuillez sélectionner au moins un pays.",
         "ranking_title": "Classement - {ind} ({y})",
         "summary_table": "Tableau de synthèse ({y})",
+        "compare_evolution_title": "Évolution dans le temps",
+        "compare_ranking_title": "Classement le plus récent",
         "rank": "Rang",
         "value": "Valeur",
         "delta": "Variation",
@@ -716,18 +716,7 @@ TRANSLATIONS = {
         "Zambia": "Zambie",
         "Zimbabwe": "Zimbabwe",
 
-        "East Asia & Pacific": "Asie de l'Est et Pacifique",
-        "Europe & Central Asia": "Europe et Asie centrale",
-        "Latin America & Caribbean": "Amérique latine et Caraïbes",
         "Middle East, North Africa, Afghanistan & Pakistan": "Moyen-Orient, Afrique du Nord, Afghanistan et Pakistan",
-        "North America": "Amérique du Nord",
-        "South Asia": "Asie du Sud",
-        "Sub-Saharan Africa": "Afrique subsaharienne",
-
-        "High income": "Revenu élevé",
-        "Low income": "Faible revenu",
-        "Lower middle income": "Revenu intermédiaire inférieur",
-        "Upper middle income": "Revenu intermédiaire supérieur",
         "tab_data_explorer_title": "Explorateur de données",
         "tab_data_quality_title": "Qualité & couverture des données",
         "export_xlsx": "Télécharger Excel ({n} pays - {y})",
@@ -740,12 +729,9 @@ TRANSLATIONS = {
         "filter_panel_hint": "Ces filtres s'appliquent à toutes les pages du tableau de bord.",
         "filter_summary": "{n} pays · {y0}-{y1} · dernière année : {ly}",
 
-        # Thème (mode clair / sombre)
-        "theme_label": "Thème",
         "theme_dark": "Sombre",
         "theme_light": "Clair",
 
-        # Favoris de pays
         "fav_title": "Mes pays",
         "fav_empty": "Aucun favori - ouvrez une fiche pays et touchez l'étoile.",
         "fav_add_help": "Ajouter aux favoris",
@@ -753,7 +739,6 @@ TRANSLATIONS = {
         "fav_open_help": "Ouvrir la fiche pays",
         "fav_switch_hint": "Passage rapide entre vos pays favoris",
 
-        # Aides des cartes (cartes KPI uniformes avec infobulle "?")
         "help_income_group": "Classification des revenus de la Banque mondiale, basée sur le RNB par habitant : faible, intermédiaire (tranche inférieure), intermédiaire (tranche supérieure) ou élevé.",
         "help_region": "Région géographique des tables régionales de la Banque mondiale, utilisée dans tout le tableau de bord.",
         "region_median_help": "{region} - médiane des pays, {y}.",
@@ -808,11 +793,7 @@ TRANSLATIONS = {
 }
 
 def t(key: str, lang: str = "en", **kwargs) -> str:
-    """Return translated string, safely formatting arguments if present.
-
-    Falls back to English, then to the raw key, so the app never crashes
-    on a missing translation.
-    """
+    """Localized string for a key, formatted with any keyword arguments."""
     lang = (lang or "en").lower().strip()
     text = TRANSLATIONS.get(lang, {}).get(key)
     if text is None:
@@ -825,7 +806,7 @@ def t(key: str, lang: str = "en", **kwargs) -> str:
     return text
 
 def validate_translations() -> dict:
-    """Return a report of missing / dirty translation keys (dev helper)."""
+    """Report missing keys and malformed keys across both languages."""
     en = set(TRANSLATIONS.get("en", {}).keys())
     fr = set(TRANSLATIONS.get("fr", {}).keys())
     return {

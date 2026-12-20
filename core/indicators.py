@@ -1,10 +1,10 @@
+"""Indicator descriptions, value interpretation and info banners."""
 
 import numpy as np
-import pandas as pd
 import streamlit as st
-from core.icons import info_banner, span
-from translations import t
+
 from core.constants import INVERSE_INDICATORS
+from core.icons import info_banner, span
 
 INDICATOR_INFO = {
     "gdp_per_capita": ("Average economic output per person.", "Higher = wealthier population.", "Production économique moyenne par personne.", "Plus élevé = population plus riche."),
@@ -25,7 +25,7 @@ INDICATOR_INFO = {
     "reserves_months_imports": ("Foreign exchange reserves expressed in months of imports.", "3+ months is a common safety threshold.", "Réserves de change exprimées en mois d'importations.", "3 mois et plus = seuil de sécurité courant."),
     "exchange_rate": ("Local currency units per US dollar.", "Context-dependent; not comparable as good/bad on its own.", "Unités de monnaie locale pour un dollar US.", "Dépend du contexte ; pas interprétable seul comme bon/mauvais."),
     "agriculture_pct": ("Agriculture share of GDP.", "High share often signals a developing economy.", "Part de l'agriculture dans le PIB.", "Une part élevée signale souvent une économie en développement."),
-    "industry_pct": ("Industry share of GDP (manufacturing, mining, construction).", "Reflects industrialization level.", "Part de l'industrie dans le PIB (manufacture, mines, construction).", "Reflette le niveau d'industrialisation."),
+    "industry_pct": ("Industry share of GDP (manufacturing, mining, construction).", "Reflects industrialization level.", "Part de l'industrie dans le PIB (manufacture, mines, construction).", "Reflète le niveau d'industrialisation."),
     "services_pct": ("Services share of GDP.", "Dominant in advanced, service-based economies.", "Part des services dans le PIB.", "Dominante dans les économies avancées tertiarisées."),
     "life_expectancy": ("Average number of years a newborn is expected to live.", "Higher = better health & living conditions.", "Nombre moyen d'années qu'un nouveau-né est censé vivre.", "Plus élevé = meilleure santé et conditions de vie."),
     "literacy_rate": ("Share of adults (15+) who can read and write.", "Higher = more educated population.", "Part des adultes (15 ans+) sachant lire et écrire.", "Plus élevé = population plus instruite."),

@@ -1,19 +1,34 @@
+"""Data explorer page: searchable indicator table, exports and data quality."""
 
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.colors as mcolors
-import matplotlib.pyplot as plt
 import streamlit as st
 
-from core.constants import (PESTEL_LABEL_KEYS, PESTEL_PILLAR_ORDER, PESTEL_INDICATORS,
-                            INVERSE_INDICATORS)
-from core.theme import html_table
+from core.constants import (
+    INCOME_COLORS,
+    INVERSE_INDICATORS,
+    PESTEL_INDICATORS,
+    PESTEL_LABEL_KEYS,
+    PESTEL_PILLAR_ORDER,
+    SEQUENTIAL_BLUE,
+    SEQUENTIAL_WARM,
+)
+from core.theme import html_table, mix_hex, palette
 from translations import t
-from views.common import get_theme_mode, cname, get_globals, ind_label, render_filter_panel, render_page_header, section_head
+from views.common import (
+    cname,
+    get_globals,
+    get_theme_mode,
+    ind_label,
+    render_filter_panel,
+    render_page_header,
+    section_head,
+)
 
 lang = st.session_state.get("lang", "en").lower()
+mode_now = get_theme_mode()
+pal = palette(mode_now)
+
 render_page_header("tab_data", "page_data_desc", lang)
 ctx = render_filter_panel(lang)
 df = ctx["df"]
@@ -21,19 +36,32 @@ sel_years = ctx["sel_years"]
 g = get_globals()
 
 section_head("01", "tab_data_explorer_title", lang)
-d1, d2, d3, d4 = st.columns(4)
+d1, d2, d3, d4 = st.columns([1.15, 1.25, 0.75, 0.95], vertical_alignment="bottom")
 with d1:
-    search = st.text_input(t("search_country", lang), "")
+    search = st.text_input(t("search_country", lang), "", key=f"dt_search_{lang}")
 with d2:
-    filter_reg = st.multiselect(t("filter_region", lang), g["all_regions"], default=[],
-                                key=f"dt_reg_{lang}", format_func=lambda x: t(x, lang))
+    filter_reg = st.multiselect(
+        t("filter_region", lang),
+        g["all_regions"],
+        default=[],
+        key=f"dt_reg_{lang}",
+        format_func=lambda x: t(x, lang),
+    )
 with d3:
-    data_year = st.selectbox(t("year_label", lang), sorted(sel_years, reverse=True), index=0, key="dt_yr")
+    data_year = st.selectbox(
+        t("year_label", lang), sorted(sel_years, reverse=True), index=0, key="dt_yr"
+    )
 with d4:
     pestel_options = ["all"] + PESTEL_PILLAR_ORDER
-    pestel_choice = st.selectbox(t("pestel_pillar_label", lang), pestel_options,
-                                 format_func=lambda x: t("pestel_all", lang) if x == "all" else t(PESTEL_LABEL_KEYS[x], lang),
-                                 index=0)
+    pestel_choice = st.selectbox(
+        t("pestel_pillar_label", lang),
+        pestel_options,
+        format_func=lambda x: t("pestel_all", lang)
+        if x == "all"
+        else t(PESTEL_LABEL_KEYS[x], lang),
+        index=0,
+        key=f"dt_pestel_{lang}",
+    )
 
 df_view = df[df["year"] == data_year].copy()
 if search:
@@ -48,21 +76,34 @@ else:
 
 display_cols = ["country", "region", "income_group"] + selected_keys
 label_mapping = {k: ind_label(k, lang) for k in g["indicator_keys"]}
-label_mapping.update({"country": t("col_country", lang), "region": t("col_region", lang),
-                      "income_group": t("income_level", lang)})
-
+label_mapping.update(
+    {
+        "country": t("col_country", lang),
+        "region": t("col_region", lang),
+        "income_group": t("income_level", lang),
+    }
+)
 
 sort_keys = [k for k in (["country", "region", "income_group"] + selected_keys) if k in df_view.columns]
 sort_default = "gdp_per_capita" if "gdp_per_capita" in sort_keys else sort_keys[0]
-s1, s2, s3 = st.columns([1.6, 1, 1.4])
+s1, s2, s3 = st.columns([1.6, 1, 1.4], vertical_alignment="bottom")
 with s1:
-    sort_key = st.selectbox(t("sort_by", lang), sort_keys, index=sort_keys.index(sort_default),
-                            format_func=lambda k: label_mapping.get(k, k), key="dt_sort_col")
+    sort_key = st.selectbox(
+        t("sort_by", lang),
+        sort_keys,
+        index=sort_keys.index(sort_default),
+        format_func=lambda k: label_mapping.get(k, k),
+        key="dt_sort_col",
+    )
 with s2:
-    sort_dir = st.radio(t("sort_order", lang), ["desc", "asc"],
-                        format_func=lambda x: t(f"sort_{x}", lang), horizontal=True, key="dt_sort_dir")
+    sort_dir = st.radio(
+        t("sort_order", lang),
+        ["desc", "asc"],
+        format_func=lambda x: t(f"sort_{x}", lang),
+        horizontal=True,
+        key="dt_sort_dir",
+    )
 with s3:
-    st.write("")  
     st.caption(t("sort_hint", lang))
 
 df_view = df_view.sort_values(sort_key, ascending=(sort_dir == "asc"), na_position="last")
@@ -70,21 +111,23 @@ df_display = df_view[display_cols].rename(columns=label_mapping).reset_index(dro
 country_col = t("col_country", lang)
 if country_col in df_display.columns:
     df_display[country_col] = df_display[country_col].map(lambda n: cname(n, lang))
-
 for _col in (t("col_region", lang), t("income_level", lang)):
     if _col in df_display.columns:
         df_display[_col] = df_display[_col].map(lambda v: t(v, lang))
 st.caption(t("showing", lang, n=len(df_display), y=data_year))
 
 all_indicator_keys = [k for k in g["indicator_keys"] if k in df_view.columns]
-num_cols = [label_mapping[k] for k in all_indicator_keys if label_mapping[k] in df_display.columns]
-inverse_labels = {ind_label(k, lang) for k in INVERSE_INDICATORS if k in g["indicator_keys"]}
+num_cols = [
+    label_mapping[k] for k in all_indicator_keys if label_mapping[k] in df_display.columns
+]
+inverse_labels = {
+    ind_label(k, lang) for k in INVERSE_INDICATORS if k in g["indicator_keys"]
+}
 pos_cols = [c for c in num_cols if c not in inverse_labels]
 neg_cols = [c for c in num_cols if c in inverse_labels]
-mode_now = get_theme_mode()
-null_bg = "#1e293b" if mode_now == "dark" else "#f1f5f9"
-null_fg = "#94a3b8" if mode_now == "dark" else "#64748b"
-NULL_STYLE = f"background-color: {null_bg}; color: {null_fg}; font-style: italic;"
+NULL_STYLE = f"background-color: {pal['null_bg']}; color: {pal['muted']}; font-style: italic;"
+TINT_WEIGHT = 0.30 if mode_now != "dark" else 0.42
+
 
 def _is_null(val) -> bool:
     if val is None:
@@ -100,52 +143,57 @@ def _is_null(val) -> bool:
         return True
     return False
 
-def gradient_skip_nulls(series: pd.Series, cmap: str = "YlGnBu") -> list:
+
+def _hex_to_rgb(color: str) -> tuple[int, int, int]:
+    h = color.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def _sample_scale(colors: list[str], ratio: float) -> str:
+    pos = min(max(ratio, 0.0), 1.0) * (len(colors) - 1)
+    idx = min(int(pos), len(colors) - 2)
+    frac = pos - idx
+    c1 = _hex_to_rgb(colors[idx])
+    c2 = _hex_to_rgb(colors[idx + 1])
+    mixed = tuple(round(c1[i] * (1 - frac) + c2[i] * frac) for i in range(3))
+    return "#" + "".join(f"{c:02x}" for c in mixed)
+
+
+def gradient_styles(series: pd.Series, scale_colors: list[str]) -> list[str]:
     numeric = pd.to_numeric(series, errors="coerce")
     valid = numeric.dropna()
     if valid.empty:
         return [NULL_STYLE] * len(series)
     vmin, vmax = valid.min(), valid.max()
-    norm = mcolors.Normalize(vmin=vmin, vmax=vmax)
-    cmap_fn = plt.get_cmap(cmap)
+    span = vmax - vmin if vmax > vmin else 1.0
     result = []
     for val in numeric:
         if pd.isna(val):
             result.append(NULL_STYLE)
         else:
-            rgba = cmap_fn(norm(val))
-            bg = mcolors.to_hex(rgba)
-            lum = 0.299 * rgba[0] + 0.587 * rgba[1] + 0.114 * rgba[2]
-            fg = "#172033" if lum > 0.45 else "#ffffff"
-            result.append(f"background-color: {bg}; color: {fg}; font-weight: 500;")
+            tint = _sample_scale(scale_colors, (val - vmin) / span)
+            bg = mix_hex(tint, pal["bg"], TINT_WEIGHT)
+            result.append(
+                f"background-color: {bg}; color: {pal['text']}; font-weight: 500;"
+            )
     return result
+
+
+income_color_map = {}
+for _k, _v in INCOME_COLORS.items():
+    income_color_map[t(_k, "en").lower()] = _v
+    income_color_map[t(_k, "fr").lower()] = _v
+
 
 def style_income_group(val) -> str:
     if _is_null(val):
         return NULL_STYLE
-    s_lower = str(val).lower()
-    hi_labels = {t("High income", "en").lower(), t("High income", "fr").lower()}
-    um_labels = {t("Upper middle income", "en").lower(), t("Upper middle income", "fr").lower()}
-    lm_labels = {t("Lower middle income", "en").lower(), t("Lower middle income", "fr").lower()}
-    lo_labels = {t("Low income", "en").lower(), t("Low income", "fr").lower()}
-    if mode_now == "dark":
-        if any(l in s_lower for l in hi_labels) or "high" in s_lower:
-            return "background-color:#064e3b;color:#a7f3d0;font-weight:600;"
-        if any(l in s_lower for l in um_labels) or "upper" in s_lower:
-            return "background-color:#78350f;color:#fde68a;font-weight:600;"
-        if any(l in s_lower for l in lm_labels) or "lower" in s_lower:
-            return "background-color:#7c2d12;color:#fed7aa;font-weight:600;"
-        if any(l in s_lower for l in lo_labels) or s_lower == "low income":
-            return "background-color:#7f1d1d;color:#fecaca;font-weight:600;"
-    if any(l in s_lower for l in hi_labels) or "high" in s_lower:
-        return "background-color:#d1fae5;color:#065f46;font-weight:600;"
-    if any(l in s_lower for l in um_labels) or "upper" in s_lower:
-        return "background-color:#fef3c7;color:#92400e;font-weight:600;"
-    if any(l in s_lower for l in lm_labels) or "lower" in s_lower:
-        return "background-color:#ffedd5;color:#9a3412;font-weight:600;"
-    if any(l in s_lower for l in lo_labels) or s_lower == "low income":
-        return "background-color:#fee2e2;color:#991b1b;font-weight:600;"
-    return ""
+    color = income_color_map.get(str(val).lower())
+    if not color:
+        return ""
+    bg = mix_hex(color, pal["bg"], 0.18 if mode_now != "dark" else 0.24)
+    return f"background-color: {bg}; color: {pal['text']}; font-weight: 600;"
+
 
 def style_text_cells(val) -> str:
     return NULL_STYLE if _is_null(val) else ""
@@ -153,9 +201,9 @@ def style_text_cells(val) -> str:
 
 cell_styles = {}
 for col in pos_cols:
-    cell_styles[col] = gradient_skip_nulls(df_display[col], cmap="YlGnBu")
+    cell_styles[col] = gradient_styles(df_display[col], SEQUENTIAL_BLUE)
 for col in neg_cols:
-    cell_styles[col] = gradient_skip_nulls(df_display[col], cmap="YlOrRd")
+    cell_styles[col] = gradient_styles(df_display[col], SEQUENTIAL_WARM)
 income_col = label_mapping.get("income_group", "")
 if income_col and income_col in df_display.columns:
     cell_styles[income_col] = style_income_group
@@ -168,15 +216,28 @@ for col in num_cols:
         df_str[col] = df_str[col].map(lambda v: "-" if _is_null(v) else f"{v:,.2f}")
 html_table(df_str, cell_styles=cell_styles, max_height=560)
 
-st.divider()
-section_head("02", "tab_data_quality_title", lang)
-from exports import export_excel
-xlsx_bytes = export_excel(df_display, data_year, lang)
-st.download_button(
-    t("export_xlsx", lang, n=len(df_display), y=data_year),
-    data=xlsx_bytes,
-    file_name=f"world_economic_{data_year}.xlsx",
-    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+from exports import export_excel, export_pdf
+
+e1, e2 = st.columns(2)
+with e1:
+    st.download_button(
+        t("export_xlsx", lang, n=len(df_display), y=data_year),
+        data=lambda: export_excel(df_display, data_year, lang),
+        file_name=f"world_economic_{data_year}.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        width="stretch",
+        key=f"dl_xlsx_{lang}_{data_year}",
+    )
+with e2:
+    st.download_button(
+        t("export_pdf", lang, n=len(df_display), y=data_year),
+        data=lambda: export_pdf(df_display, data_year, lang),
+        file_name=f"world_economic_{data_year}.pdf",
+        mime="application/pdf",
+        width="stretch",
+        key=f"dl_pdf_{lang}_{data_year}",
+    )
 
 import dataquality
+
 dataquality.render(df, lang, theme_mode=mode_now)

@@ -1,36 +1,26 @@
-"""Shared context for all dashboard pages.
+"""Shared helpers for page layout, filters, metrics and labels."""
 
-Provides:
-- ISO3_TO_FR / cname(): localized country names
-- ind_label / svg_icon / section_head: display helpers
-- metric_card(): uniform KPI card with hover tooltip (replaces st.metric)
-- get_globals(): dataset + derived lists (cached load)
-- render_filter_panel(): global data filters rendered at the top of every page
-- render_kpi_strip(): headline metrics (World Map page)
-"""
 import html as _html
 
 import numpy as np
 import pandas as pd
 import streamlit as st
-from translations import t, TRANSLATIONS
 
+from core.constants import (
+    INDICATOR_TO_PILLAR,
+    INVERSE_INDICATORS,
+    PESTEL_INDICATORS,
+    PESTEL_LABEL_KEYS,
+    PESTEL_PILLAR_ORDER,
+)
 from core.data import load_data
-from core.icons import ICONS, esc, svg, span
-from core.constants import (INCOME_ORDER, PESTEL_PILLAR_ORDER, PESTEL_LABEL_KEYS,
-    PESTEL_INDICATORS, INDICATOR_TO_PILLAR, INVERSE_INDICATORS)
+from core.icons import svg
+from core.indicators import indicator_info
+from translations import TRANSLATIONS, t
+
 
 def get_theme_mode() -> str:
-    """Active theme mode ('dark' | 'light'), driven by the sidebar toggle."""
-    return st.session_state.get("theme_mode", "dark")
-
-
-SVG_ICONS = ICONS
-
-
-def svg_icon(name: str, size: int = 18) -> str:
-    """Return SVG icon with custom size (kept for backward compatibility)."""
-    return span(name, size)
+    return st.session_state.get("theme_mode", "light")
 
 
 ISO3_TO_FR = {
@@ -75,8 +65,13 @@ def safe_delta(current, previous):
     return None
 
 
-def section_head(num, key, lang):
-    st.markdown(f'<div class="section-head"><span class="sh-num">{num}</span><span class="sh-title">{t(key, lang)}</span></div>', unsafe_allow_html=True)
+def section_head(num, key, lang, *, raw: bool = False):
+    title = key if raw else t(key, lang)
+    st.markdown(
+        f'<div class="section-head"><span class="sh-num">{num}</span>'
+        f'<span class="sh-title">{_html.escape(str(title))}</span></div>',
+        unsafe_allow_html=True,
+    )
 
 
 @st.cache_data(show_spinner=False)
@@ -103,54 +98,56 @@ def get_pestel_scores(df_target: pd.DataFrame, df_world: pd.DataFrame, year: int
 
 
 def metric_card(label: str, value: str, *, delta_text: str = "", delta_good: bool | None = None,
-                help_text: str = "", min_h: int = 140, text_value: bool = False) -> str:
-    
+                help_text: str = "", min_h: int = 124, text_value: bool = False) -> str:
     tip_lines = [f"<b>{_html.escape(label)}</b>"]
     if value:
         tip_lines.append(f'<span class="tip-value">{_html.escape(value)}</span>')
     if help_text:
         tip_lines.append(f'<span class="tip-desc">{_html.escape(help_text)}</span>')
-    tip_html = "".join(f"<div>{ln}</div>" for ln in tip_lines)
+    tip_html = "".join(f"<div>{line}</div>" for line in tip_lines)
 
-    help_html = (f'<span class="kpi-help" tabindex="0" role="note" aria-label="{_html.escape(label)}">'
-                 f'{svg("help", 12)}'
-                 f'<span class="kpi-tip">{tip_html}</span></span>') if help_text else ""
+    help_html = (
+        f'<span class="kpi-help" tabindex="0" role="note" aria-label="{_html.escape(label)}">'
+        f'{svg("help", 12)}<span class="kpi-tip">{tip_html}</span></span>'
+    ) if help_text else ""
 
     delta_html = ""
     if delta_text:
-        direction = "up" if delta_text.startswith(("+", "\u2191")) else "down"
+        rising = delta_text.startswith(("+", "\u2191"))
+        arrow = svg("arrow_up", 10) if rising else svg("arrow_down", 10)
         if delta_good is None:
             cls = "neutral"
-            arrow = svg("arrow_up", 11) if direction == "up" else svg("arrow_down", 11)
         else:
             cls = "good" if delta_good else "bad"
-            arrow = svg("arrow_up", 11) if direction == "up" else svg("arrow_down", 11)
-        delta_html = (f'<div class="kpi-delta"><span class="kpi-pill {cls}">'
-                      f'{arrow}<span>{_html.escape(delta_text)}</span></span></div>')
+        delta_html = (
+            f'<div class="kpi-delta"><span class="kpi-delta-text {cls}">'
+            f'{arrow}<span>{_html.escape(delta_text)}</span></span></div>'
+        )
 
     value_cls = "kpi-value kpi-value--text" if text_value else "kpi-value"
     empty_delta = '<div class="kpi-delta kpi-delta--empty"></div>'
-    return (f'<div class="kpi-card" style="min-height:{min_h}px;">'
-            f'<div class="kpi-top"><span class="kpi-label">{_html.escape(label)}</span>{help_html}</div>'
-            f'<div class="{value_cls}">{_html.escape(value)}</div>'
-            f'{delta_html or empty_delta}'
-            f'</div>')
+    return (
+        f'<div class="kpi-card" style="min-height:{int(min_h)}px;">'
+        f'<div class="kpi-top"><span class="kpi-label">{_html.escape(label)}</span>{help_html}</div>'
+        f'<div class="{value_cls}">{_html.escape(value)}</div>'
+        f'{delta_html or empty_delta}'
+        f'</div>'
+    )
 
 
-def render_metric_row(cards_html: list[str]) -> None:
-    """Render metric_card() outputs inside equally-sized columns."""
-    cols = st.columns(len(cards_html))
-    for col, card in zip(cols, cards_html):
-        with col:
-            st.markdown(card, unsafe_allow_html=True)
+def render_metric_row(cards_html: list[str], *, one_line: bool = False) -> None:
+    cls = "kpi-row" if one_line else "kpi-grid"
+    st.markdown(f'<div class="{cls}">{"".join(cards_html)}</div>', unsafe_allow_html=True)
 
 
 def get_globals():
-    
     df_all = load_data()
-    indicator_keys = [ind for pillar in PESTEL_PILLAR_ORDER
-                      for ind in sorted(PESTEL_INDICATORS[pillar], key=_en_label)
-                      if ind in df_all.columns]
+    indicator_keys = [
+        ind
+        for pillar in PESTEL_PILLAR_ORDER
+        for ind in sorted(PESTEL_INDICATORS[pillar], key=_en_label)
+        if ind in df_all.columns
+    ]
     return {
         "df_all": df_all,
         "indicator_keys": indicator_keys,
@@ -161,60 +158,53 @@ def get_globals():
 
 
 def render_page_header(title_key: str, desc_key: str, lang: str):
-    
-    st.markdown(f'<h1 class="page-title">{t(title_key, lang)}</h1>', unsafe_allow_html=True)
-    st.markdown(f'<div class="page-desc">{t(desc_key, lang)}</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<header class="page-head">'
+        f'<h1 class="page-title">{_html.escape(t(title_key, lang))}</h1>'
+        f'<p class="page-desc">{_html.escape(t(desc_key, lang))}</p>'
+        f'</header>',
+        unsafe_allow_html=True,
+    )
 
 
 def render_filter_panel(lang: str):
-    
     g = get_globals()
-    all_years = g["all_years"]
-    all_regions = g["all_regions"]
-
-    with st.container(border=False):
-        st.markdown(
-            f'<div class="filter-panel-head"><span class="fp-icon">{svg_icon("filter", 15)}</span>'
-            f'<span>{t("filter_panel_title", lang)}</span>'
-            f'<span class="fp-hint">· {t("filter_panel_hint", lang)}</span></div>',
-            unsafe_allow_html=True)
-        f1, f2, f3 = st.columns([1, 1.4, 1.4])
-        with f1:
-            year_lo, year_hi = st.select_slider(
-                t("years_label", lang), options=all_years,
-                value=(all_years[0], all_years[-1]), key="f_years_range")
-            sel_years = list(range(int(year_lo), int(year_hi) + 1))
-        
-        with f2:
-            prev_regions = st.session_state.get("f_regions_state", all_regions)
-            sel_regions = st.multiselect(t("regions", lang), all_regions,
-                                         default=prev_regions, key=f"f_regions_{lang}",
-                                         format_func=lambda x: t(x, lang))
-            st.session_state["f_regions_state"] = list(sel_regions)
-        with f3:
-            prev_income = st.session_state.get("f_income_state", INCOME_ORDER)
-            sel_income = st.multiselect(t("income_levels", lang), INCOME_ORDER,
-                                        default=prev_income, key=f"f_income_{lang}",
-                                        format_func=lambda x: t(x, lang))
-            st.session_state["f_income_state"] = list(sel_income)
-    if not sel_regions or not sel_income:
-        st.warning(t("no_data", lang))
-        st.stop()
-
     df_all = g["df_all"]
-    mask = (df_all["year"].isin(sel_years)
-            & df_all["region"].isin(sel_regions)
-            & df_all["income_group"].isin(sel_income))
-    df = df_all[mask].copy()
-    if df.empty:
-        st.warning(t("no_data", lang))
-        st.stop()
+    all_years = [int(y) for y in g["all_years"]]
+    first_year, last_year = all_years[0], all_years[-1]
 
-    latest_year = int(df["year"].max())
-    prev_year = previous_year(sorted(sel_years), latest_year)
-    summary_txt = t("filter_summary", lang, n=df["country"].nunique(),
-                    y0=min(sel_years), y1=max(sel_years), ly=latest_year)
-    st.markdown(f'<div class="filter-summary">{summary_txt}</div>', unsafe_allow_html=True)
+    with st.container(border=True, key="global_filters"):
+        f1, f2 = st.columns([1.55, 1], vertical_alignment="center")
+        with f1:
+            year_lo, year_hi = st.slider(
+                t("period", lang),
+                min_value=first_year,
+                max_value=last_year,
+                value=(first_year, last_year),
+                step=1,
+                key="f_years_range",
+            )
+        df = df_all[df_all["year"].between(int(year_lo), int(year_hi))].copy()
+        sel_years = sorted(int(y) for y in df["year"].unique())
+        if not sel_years:
+            st.warning(t("no_data", lang))
+            st.stop()
+        latest_year = max(sel_years)
+        prev_year = previous_year(sel_years, latest_year)
+        summary_txt = t(
+            "filter_summary",
+            lang,
+            n=df["country"].nunique(),
+            y0=min(sel_years),
+            y1=max(sel_years),
+            ly=latest_year,
+        )
+        with f2:
+            st.markdown(
+                f'<div class="filter-summary">{_html.escape(summary_txt)}</div>',
+                unsafe_allow_html=True,
+            )
+
     return {
         "df": df,
         "df_all": df_all,
@@ -227,11 +217,10 @@ def render_filter_panel(lang: str):
     }
 
 
-def render_kpi_strip(ctx):
-    
-    from core.indicators import indicator_info
+def render_kpi_strip(ctx, *, one_line: bool = False):
     lang = ctx["lang"]
     df_latest, df_prev = ctx["df_latest"], ctx["df_prev"]
+    latest_year, prev_year = ctx["latest_year"], ctx["prev_year"]
 
     def med(col):
         v = df_latest[col].median() if col in df_latest else None
@@ -239,18 +228,39 @@ def render_kpi_strip(ctx):
         return v, safe_delta(v, p)
 
     specs = [
-        ("gdp_per_capita", "${:,.0f}", "+{:,.0f}", False),
-        ("inflation", "{:.1f}%", "+{:.1f} pp", True),
-        ("debt_pct_gdp", "{:.1f}%", "+{:.1f} pp", True),
-        ("unemployment_pct", "{:.1f}%", "+{:.1f} pp", True),
-        ("life_expectancy", "{:.1f}", "+{:.1f}", False),
+        ("gdp_per_capita", "${:,.0f}", "{:+,.0f}", False),
+        ("inflation", "{:.1f}%", "{:+.1f} pp", True),
+        ("debt_pct_gdp", "{:.1f}%", "{:+.1f} pp", True),
+        ("unemployment_pct", "{:.1f}%", "{:+.1f} pp", True),
+        ("life_expectancy", "{:.1f}", "{:+.1f}", False),
     ]
     cards = []
     for key, fmt, dfmt, inverse in specs:
         v, d = med(key)
-        delta_txt = dfmt.format(d) if d is not None else ""
-        delta_good = (None if d is None or d == 0 else (d < 0) == inverse)
+        has_delta = d is not None and abs(d) > 1e-9
+        delta_txt = dfmt.format(d) if has_delta else ""
+        delta_good = None if not has_delta else ((d < 0) == inverse)
         help_txt = indicator_info(key, lang, "tip") or indicator_info(key, lang, "desc")
-        cards.append(metric_card(ind_label(key, lang), fmt.format(v) if pd.notna(v) else "N/A",
-                                 delta_text=delta_txt, delta_good=delta_good, help_text=help_txt))
-    render_metric_row(cards)
+        cards.append(
+            metric_card(
+                ind_label(key, lang),
+                fmt.format(v) if pd.notna(v) else "N/A",
+                delta_text=delta_txt,
+                delta_good=delta_good,
+                help_text=help_txt,
+            )
+        )
+
+    meta = t(
+        "kpi_strip_meta",
+        lang,
+        n=df_latest["country"].nunique(),
+        y=latest_year,
+        py=prev_year,
+    )
+    st.markdown(
+        f'<div class="kpi-strip-head"><span class="ksh-title">{_html.escape(t("kpi_strip_title", lang))}</span>'
+        f'<span class="ksh-meta">{_html.escape(meta)}</span></div>',
+        unsafe_allow_html=True,
+    )
+    render_metric_row(cards, one_line=one_line)

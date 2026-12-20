@@ -1,0 +1,117 @@
+/* Dark theme tokens for Global Economic Intelligence Dashboard */
+
+:root {
+  --bg-page: #131314;
+  --bg-surface: #1e1f20;
+  --bg-card: #1e1f20;
+  --bg-muted: #282a2c;
+  --hover-bg: #2d2f31;
+  --border: #444746;
+  --border-strong: #5f6368;
+  --text: #e3e3e3;
+  --text-secondary: #c4c7c5;
+  --text-muted: #9aa0a6;
+  --primary: #8ab4f8;
+  --primary-hover: #a8c7fa;
+  --primary-fg: #062e6f;
+  --primary-tint: rgba(138, 180, 248, 0.14);
+  --accent: #8ab4f8;
+  --accent-warm: #f2994a;
+  --good: #81c995;
+  --good-bg: rgba(129, 201, 149, 0.16);
+  --bad: #f28b82;
+  --bad-bg: rgba(242, 139, 130, 0.16);
+  --warning: #fdd663;
+  --warning-bg: rgba(253, 214, 99, 0.14);
+  --tooltip-bg: #e3e3e3;
+  --tooltip-fg: #202124;
+  color-scheme: dark;
+}
+
+body input[type="radio"],
+body input[type="checkbox"],
+body input[type="range"] {
+  color-scheme: dark;
+  accent-color: var(--accent);
+}
+
+/* Radio options */
+body label[data-testid="stRadioOption"] > div > div > div:first-child {
+  background: var(--bg-surface) !important;
+  border: 2px solid var(--border-strong) !important;
+}
+body label[data-testid="stRadioOption"][data-selected="true"] > div > div > div:first-child {
+  background: var(--primary) !important;
+  border: 2px solid var(--primary) !important;
+}
+body label[data-testid="stRadioOption"][data-selected="true"] > div > div > div:first-child > div {
+  background: var(--primary-fg) !important;
+}
+body label[data-testid="stRadioOption"]:not([data-selected="true"]) > div > div > div:first-child > div {
+  background: var(--bg-surface) !important;
+}
+
+/* Sidebar on the dark page */
+[data-testid="stSidebar"] {
+  background: var(--bg-surface) !important;
+  border-right: 1px solid #2a2c2e !important;
+}
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+  background: var(--bg-page);
+}
+
+/* Slider, toggle and checkbox accents */
+[data-testid="stSlider"] [role="slider"] {
+  border-color: var(--accent) !important;
+  background: var(--bg-surface) !important;
+}
+[data-testid="stSlider"] [data-baseweb="slider"] div[style*="background"] {
+  color: var(--accent);
+}
+[data-testid="stCheckbox"] label span,
+[data-testid="stToggle"] label span {
+  border-color: var(--border-strong) !important;
+}
+
+/* Tooltip surfaces */
+.kpi-tip {
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  border: none;
+}
+.kpi-tip .tip-desc {
+  opacity: 0.75;
+}
+
+/* Segmented control */
+[data-testid="stButtonGroup"] [role="radiogroup"] {
+  background: var(--bg-muted);
+}
+[data-testid="stButtonGroup"] [role="radio"] {
+  color: var(--text-secondary) !important;
+}
+[data-testid="stButtonGroup"] [role="radio"]:hover {
+  color: var(--text) !important;
+}
+[data-testid="stButtonGroup"] [role="radio"][aria-checked="true"] {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--accent) !important;
+}
+[data-testid="stButtonGroup"] [role="radio"][aria-checked="true"] * {
+  color: var(--accent) !important;
+}
+
+/* Download and primary buttons */
+.stDownloadButton > button,
+[data-testid="stBaseButton-primary"] {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-fg) !important;
+}
+.stDownloadButton > button:hover,
+[data-testid="stBaseButton-primary"]:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
