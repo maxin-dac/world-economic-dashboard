@@ -3,9 +3,9 @@
 :root {
   --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --bg-card: #f8f9fa;
-  --bg-muted: #f1f3f4;
-  --hover-bg: #e8eaed;
+  --bg-card: #e9edf2;
+  --bg-muted: #dde2e8;
+  --hover-bg: #cfd6de;
   --border: #dadce0;
   --border-strong: #bdc1c6;
   --text: #202124;
@@ -14,7 +14,7 @@
   --primary: #0b57d0;
   --primary-hover: #0a4cbb;
   --primary-fg: #ffffff;
-  --primary-tint: #e8f0fe;
+  --primary-tint: #cfe0fa;
   --accent: #0b57d0;
   --accent-warm: #b45309;
   --good: #146c2e;
@@ -703,10 +703,10 @@ h4 {
 
 /* Charts and data tables */
 [data-testid="stPlotlyChart"] {
-  background: transparent !important;
-  border: none !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 6px 8px 2px !important;
   max-width: 100% !important;
 }
 .js-plotly-plot .modebar {

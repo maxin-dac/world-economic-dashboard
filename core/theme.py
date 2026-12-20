@@ -82,6 +82,9 @@ def style_plotly(fig: go.Figure, mode: str) -> go.Figure:
     axis_style = dict(
         gridcolor=grid,
         linecolor=t["axis"],
+        linewidth=1,
+        showline=True,
+        mirror=True,
         zerolinecolor=t["zero"],
         tickfont=dict(color=muted, size=11),
         title_font=dict(color=muted, size=11),
@@ -106,7 +109,8 @@ def style_plotly(fig: go.Figure, mode: str) -> go.Figure:
         yaxis=axis_style,
         coloraxis=dict(
             colorbar=dict(
-                outlinewidth=0,
+                outlinewidth=1,
+                outlinecolor=t["axis"],
                 thickness=12,
                 tickfont=dict(color=muted, size=10),
                 title=dict(font=dict(color=muted, size=11)),
@@ -127,12 +131,14 @@ def style_plotly(fig: go.Figure, mode: str) -> go.Figure:
             radialaxis=dict(
                 gridcolor=grid,
                 linecolor=grid,
+                linewidth=1,
                 tickfont=dict(color=muted, size=10),
                 title_font=dict(color=muted, size=11),
             ),
             angularaxis=dict(
                 gridcolor=grid,
                 linecolor=t["axis"],
+                linewidth=1,
                 tickfont=dict(color=text, size=11),
             ),
         )

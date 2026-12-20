@@ -3,9 +3,9 @@
 :root {
   --bg-page: #131314;
   --bg-surface: #1e1f20;
-  --bg-card: #1e1f20;
-  --bg-muted: #282a2c;
-  --hover-bg: #2d2f31;
+  --bg-card: #1a1b1d;
+  --bg-muted: #232527;
+  --hover-bg: #292b2e;
   --border: #444746;
   --border-strong: #5f6368;
   --text: #e3e3e3;
@@ -14,7 +14,7 @@
   --primary: #8ab4f8;
   --primary-hover: #a8c7fa;
   --primary-fg: #062e6f;
-  --primary-tint: rgba(138, 180, 248, 0.14);
+  --primary-tint: rgba(138, 180, 248, 0.20);
   --accent: #8ab4f8;
   --accent-warm: #f2994a;
   --good: #81c995;
