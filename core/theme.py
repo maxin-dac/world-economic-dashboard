@@ -8,7 +8,7 @@ import streamlit as st
 
 from core.constants import CATEGORICAL_COLORS
 
-FONT_STACK = '"Source Sans", sans-serif'
+FONT_STACK = '"Segoe UI", system-ui, sans-serif'
 
 _THEMES = {
     "light": {

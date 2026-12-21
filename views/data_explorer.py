@@ -216,27 +216,16 @@ for col in num_cols:
         df_str[col] = df_str[col].map(lambda v: "-" if _is_null(v) else f"{v:,.2f}")
 html_table(df_str, cell_styles=cell_styles, max_height=560)
 
-from exports import export_excel, export_pdf
+from exports import export_excel
 
-e1, e2 = st.columns(2)
-with e1:
-    st.download_button(
-        t("export_xlsx", lang, n=len(df_display), y=data_year),
-        data=lambda: export_excel(df_display, data_year, lang),
-        file_name=f"world_economic_{data_year}.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        width="stretch",
-        key=f"dl_xlsx_{lang}_{data_year}",
-    )
-with e2:
-    st.download_button(
-        t("export_pdf", lang, n=len(df_display), y=data_year),
-        data=lambda: export_pdf(df_display, data_year, lang),
-        file_name=f"world_economic_{data_year}.pdf",
-        mime="application/pdf",
-        width="stretch",
-        key=f"dl_pdf_{lang}_{data_year}",
-    )
+st.download_button(
+    t("export_xlsx", lang, n=len(df_display), y=data_year),
+    data=lambda: export_excel(df_display, data_year, lang),
+    file_name=f"world_economic_{data_year}.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    width="content",
+    key=f"dl_xlsx_{lang}_{data_year}",
+)
 
 import dataquality
 

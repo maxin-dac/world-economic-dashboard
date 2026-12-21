@@ -215,7 +215,6 @@ TRANSLATIONS = {
         "tab_data_explorer_title": "Data Explorer",
         "tab_data_quality_title": "Data Quality & Coverage",
         "export_xlsx": "Download Excel ({n} countries - {y})",
-        "export_pdf": "Download PDF ({n} countries - {y})",
         "country_similar_title": "Similar Countries",
 
         "nav_section": "Navigation",
@@ -720,7 +719,6 @@ TRANSLATIONS = {
         "tab_data_explorer_title": "Explorateur de données",
         "tab_data_quality_title": "Qualité & couverture des données",
         "export_xlsx": "Télécharger Excel ({n} pays - {y})",
-        "export_pdf": "Télécharger PDF ({n} pays - {y})",
         "country_similar_title": "Pays similaires",
 
         "nav_section": "Navigation",

@@ -10,6 +10,7 @@ borderColor = "#DADCE0"
 showWidgetBorder = true
 baseRadius = "0.25rem"
 buttonRadius = "0.25rem"
+font = "Segoe UI, system-ui, sans-serif"
 baseFontSize = 15
 baseFontWeight = 400
 headingFontSizes = ["28px", "22px", "18px", "15px", "14px", "12px"]
